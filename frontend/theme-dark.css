@@ -1,0 +1,142 @@
+/* ═══════════════════════════════════════════════════
+   dodo Security — theme-dark.css
+   الثيم الداكن الأصلي (Terminal / Hacker)
+   الألوان: أخضر نيون على خلفيات سوداء عميقة
+═══════════════════════════════════════════════════ */
+
+:root {
+  /* ── Accent ── */
+  --accent:          #00ff88;
+  --accent-dim:      #00c96a;
+  --accent-ice:      #7af0ff;
+  --accent-amber:    #ffb020;
+  --accent-danger:   #ff3b3b;
+
+  /* ── Backgrounds ── */
+  --bg0: #060809;
+  --bg1: #090c0f;
+  --bg2: #0d1117;
+  --bg3: #131920;
+  --bg4: #1a2230;
+
+  /* ── Text ── */
+  --t0: #e4ede5;
+  --t1: #8a9e8c;
+  --t2: #3f5241;
+
+  /* ── Pixel logo ── */
+  --px-off: #131920;
+
+  /* ── Nav ── */
+  --nav-active-bg:     rgba(0,255,136,0.05);
+  --nav-active-border: rgba(0,255,136,0.14);
+
+  /* ── Gradient text ── */
+  --grad-text: linear-gradient(130deg, #00ff88 0%, #6effb8 50%, #7af0ff 100%);
+
+  /* ── Grid ── */
+  --grid-line: rgba(0,255,136,0.025);
+
+  /* ── Dot grid ── */
+  --dot-color: rgba(0,255,136,0.13);
+
+  /* ── Hero floor lines ── */
+  --floor-line-v: rgba(0,255,136,0.045);
+  --floor-line-h: rgba(0,255,136,0.03);
+
+  /* ── Scanline ── */
+  --scanline-color: rgba(0,255,136,0.22);
+
+  /* ── Pulse rings ── */
+  --ring-color1: rgba(0,255,136,0.18);
+  --ring-color2: rgba(0,255,136,0.10);
+
+  /* ── 3D cards ── */
+  --tcard-hover-border: rgba(0,255,136,0.3);
+  --tcard-hover-glow:   rgba(0,255,136,0.07);
+  --tcard-top-line:     rgba(0,255,136,0.3);
+  --tcard-corner:       rgba(0,255,136,0.2);
+  --tcard-corner-hover: rgba(0,255,136,0.5);
+  --card-glow-color:    rgba(0,255,136,0.07);
+
+  /* ── Tabs ── */
+  --tab-bg:          rgba(0,255,136,0.1);
+  --tab-border:      rgba(0,255,136,0.3);
+  --tab-ice-bg:      rgba(122,240,255,0.1);
+  --tab-ice-border:  rgba(122,240,255,0.3);
+
+  /* ── Form inputs ── */
+  --input-bg:           #090c0f;
+  --input-border:       rgba(0,255,136,0.12);
+  --input-focus-border: rgba(0,255,136,0.35);
+  --input-focus-glow:   rgba(0,255,136,0.07);
+
+  /* ── Dropzone ── */
+  --dropzone-border:   rgba(0,255,136,0.2);
+  --dropzone-hover:    rgba(0,255,136,0.45);
+  --dropzone-hover-bg: rgba(0,255,136,0.04);
+
+  /* ── Progress bar ── */
+  --bar-fill: linear-gradient(90deg,#00c96a,#00ff88,#7af0ff);
+  --bar-glow: rgba(0,255,136,0.5);
+
+  /* ── Risk badges ── */
+  --risk-low-bg:     rgba(0,255,136,0.1);
+  --risk-low-border: rgba(0,255,136,0.2);
+
+  /* ── Threat rows ── */
+  --threat-low-bg: rgba(0,255,136,0.05);
+
+  /* ── Recommendations ── */
+  --rec-border: rgba(0,255,136,0.4);
+  --rec-bg:     rgba(0,255,136,0.04);
+
+  /* ── Table ── */
+  --table-head-bg:   #0d1117;
+  --table-border:    rgba(0,255,136,0.07);
+  --table-row-border:rgba(255,255,255,0.03);
+  --table-hover:     rgba(0,255,136,0.025);
+
+  /* ── Loading ring ── */
+  --loading-track: rgba(0,255,136,0.12);
+
+  /* ── Mode cards ── */
+  --card-light-bg:     rgba(0,255,136,0.04);
+  --card-light-border: rgba(0,255,136,0.12);
+  --card-light-line:   rgba(0,255,136,0.3);
+  --card-light-hover:  rgba(0,255,136,0.28);
+  --card-light-glow:   rgba(0,255,136,0.06);
+
+  /* ── Buttons ── */
+  --btn-light-bg:     rgba(0,255,136,0.1);
+  --btn-light-border: rgba(0,255,136,0.28);
+  --btn-light-hover:  rgba(0,255,136,0.2);
+  --btn-light-glow:   rgba(0,255,136,0.2);
+
+  /* ── Scrollbar ── */
+  --scrollbar-thumb:       rgba(0,255,136,0.15);
+  --scrollbar-thumb-hover: rgba(0,255,136,0.30);
+
+  /* ── Toggle button ── */
+  --toggle-bg:           rgba(9,12,15,0.85);
+  --toggle-border:       rgba(0,255,136,0.2);
+  --toggle-color:        #8a9e8c;
+  --toggle-shadow:       rgba(0,255,136,0.08);
+  --toggle-hover-bg:     rgba(0,255,136,0.06);
+  --toggle-hover-border: rgba(0,255,136,0.4);
+  --toggle-hover-shadow: rgba(0,255,136,0.18);
+}
+
+/* ── Apply backgrounds & text to Tailwind utility classes ── */
+body { background-color: var(--bg0); color: var(--t0); }
+
+.bg-bg0 { background-color: var(--bg0) !important; }
+.bg-bg1 { background-color: var(--bg1) !important; }
+.bg-bg2 { background-color: var(--bg2) !important; }
+.bg-bg3 { background-color: var(--bg3) !important; }
+.bg-bg4 { background-color: var(--bg4) !important; }
+.text-t0 { color: var(--t0) !important; }
+.text-t1 { color: var(--t1) !important; }
+.text-t2 { color: var(--t2) !important; }
+.text-fg  { color: var(--accent) !important; }
+.text-ice { color: var(--accent-ice) !important; }

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dodo Analyzer — تحليل الذكاء الاصطناعي</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600;700&family=Noto+Kufi+Arabic:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- ══ dodo Theme System ══ -->
+<link id="theme-link" rel="stylesheet" href="/static/theme-dark.css">
+<link rel="stylesheet" href="/static/shared.css">
+
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        kufi: ['Noto Kufi Arabic','sans-serif'],
+        mono: ['IBM Plex Mono','monospace'],
+      },
+      colors: {
+        fg:      '#00ff88',
+        'fg-dim':'#00c96a',
+        ice:     '#7af0ff',
+        amber:   '#ffb020',
+        danger:  '#ff3b3b',
+        bg0:     '#060809',
+        bg1:     '#090c0f',
+        bg2:     '#0d1117',
+        bg3:     '#131920',
+        bg4:     '#1a2230',
+        t0:      '#e4ede5',
+        t1:      '#8a9e8c',
+        t2:      '#3f5241',
+      },
+      animation: {
+        'blink':     'blink 2s ease infinite',
+        'px':        'px 3.5s ease infinite',
+        'rise0':     'rise 0.7s ease both',
+        'rise1':     'rise 0.7s ease 0.08s both',
+        'rise2':     'rise 0.7s ease 0.16s both',
+        'rise3':     'rise 0.7s ease 0.24s both',
+        'rise4':     'rise 0.7s ease 0.32s both',
+        'rise5':     'rise 0.7s ease 0.40s both',
+        'fadein':    'fadein 0.5s ease both',
+        'vscan':     'vscan 6s linear infinite',
+        'spin-slow': 'spin 3s linear infinite',
+        'score-in':  'score-in 1s cubic-bezier(.23,.95,.45,1) 0.3s both',
+        'bar-grow':  'bar-grow 1.2s cubic-bezier(.23,.95,.45,1) 0.5s both',
+      },
+      keyframes: {
+        blink:      {'0%,100%':{opacity:'1'},'50%':{opacity:'0.15'}},
+        px:         {'0%,75%,100%':{background:'#131920'},'40%':{background:'#00ff88',boxShadow:'0 0 5px #00ff88'}},
+        rise:       {from:{opacity:'0',transform:'translateY(18px)'},to:{opacity:'1',transform:'translateY(0)'}},
+        fadein:     {from:{opacity:'0'},to:{opacity:'1'}},
+        vscan:      {'0%':{transform:'scaleY(0.3) translateY(-200%)'},'100%':{transform:'scaleY(0.3) translateY(400%)'}},
+        'score-in': {from:{strokeDashoffset:'283'},to:{}},
+        'bar-grow': {from:{width:'0%'},to:{}},
+      }
+    }
+  }
+}
+</script>
+
+
+</head>
+<body class="bg-bg0 text-t0 overflow-x-hidden">
+<div class="flex min-h-screen">
+
+<!-- ═══════════════════
+     SIDEBAR
+═══════════════════ -->
+<aside class="sidebar-vscan w-60 bg-bg1 border-l border-white/[0.06] fixed top-0 right-0 h-screen flex flex-col z-50">
+
+  <!-- Logo -->
+  <div class="flex items-center gap-3 px-5 py-6 border-b border-white/[0.06]">
+    <div class="logo-px grid grid-cols-4 gap-0.5 w-9 h-9 flex-shrink-0">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div>
+      <div class="font-mono font-bold text-[0.9rem] text-t0 tracking-wide">dodo Security</div>
+      <div class="font-mono text-[0.52rem] text-fg opacity-60 tracking-widest mt-1">FORENSICS SUITE</div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+    <div class="section-label px-2 pb-1.5 pt-1">main</div>
+    <a href="/home" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-white/[0.03] hover:text-t0 hover:border-white/[0.06] transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0"><i class="fa-solid fa-house"></i></div>
+      الرئيسية
+    </a>
+
+    <div class="section-label px-2 pb-1.5 pt-3">analysis</div>
+    <a href="/analyzer" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-white/[0.03] hover:text-t0 hover:border-white/[0.06] transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0"><i class="fa-solid fa-magnifying-glass"></i></div>
+      التحليل (Analyzer)
+    </a>
+    <a href="/acquisition" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-white/[0.03] hover:text-t0 hover:border-white/[0.06] transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0"><i class="fa-solid fa-download"></i></div>
+      الالتقاط (Acquisition)
+    </a>
+    <a href="#" class="nav-active relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[0.85rem] font-medium transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-ice/10 text-ice flex-shrink-0"><i class="fa-solid fa-robot"></i></div>
+      تحليل الذكاء الاصطناعي
+    </a>
+  </nav>
+
+  <!-- Footer -->
+  <div class="px-4 py-3.5 border-t border-white/[0.06]">
+    <div class="flex items-center gap-2 mb-2.5">
+      <div class="w-1.5 h-1.5 rounded-full bg-fg shadow-[0_0_6px_#00ff88] animate-blink flex-shrink-0"></div>
+      <div class="font-mono text-[0.6rem] text-t1">النظام يعمل <span class="block text-t2 text-[0.52rem] mt-0.5">System Online</span></div>
+    </div>
+    <div class="flex justify-between items-center">
+      <span class="font-mono text-[0.54rem] text-t2">dodo / main</span>
+      <span class="font-mono text-[0.52rem] px-2 py-0.5 rounded-sm bg-fg/[0.07] border border-fg/[0.15] text-fg">v2026</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════
+     MAIN
+═══════════════════ -->
+<main class="flex-1 mr-60 min-h-screen flex flex-col bg-bg0">
+
+  <!-- Page header -->
+  <div class="sticky top-0 z-40 bg-bg0/90 backdrop-blur-md border-b border-white/[0.05] px-8 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-ice/10 flex items-center justify-center text-ice text-sm">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+      <div>
+        <div class="font-kufi font-bold text-[1.05rem]">dodo <span class="grad-text-ai">AI Analyzer</span></div>
+        <div class="font-mono text-t2 text-[0.55rem] tracking-widest">// ai_memory_analysis.module — ID: <span id="hdr-id" class="text-ice">—</span></div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/analyzer" class="flex items-center gap-1.5 font-mono text-t1 text-[0.65rem] px-3 py-1.5 rounded border border-white/[0.07] hover:border-fg/20 hover:text-fg transition-all">
+        <i class="fa-solid fa-arrow-right text-xs"></i> العودة
+      </a>
+      <div class="flex items-center gap-2">
+        <div class="w-1.5 h-1.5 rounded-full bg-ice animate-blink shadow-[0_0_5px_#7af0ff]"></div>
+        <span class="font-mono text-t2 text-[0.6rem]">AI ENGINE</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex-1 grid-bg p-8">
+    <div class="max-w-5xl mx-auto space-y-6">
+
+      <!-- ─── LOADING STATE ─── -->
+      <div id="loading-state" class="animate-fadein flex flex-col items-center justify-center py-24 gap-5">
+        <div class="relative">
+          <div class="loading-ring"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <i class="fa-solid fa-robot text-ice text-sm"></i>
+          </div>
+        </div>
+        <div class="text-center">
+          <div class="font-kufi text-t0 text-[0.95rem] mb-1">جارٍ تحميل تحليل الذكاء الاصطناعي</div>
+          <div class="font-mono text-t2 text-[0.65rem]">// loading ai_result...</div>
+        </div>
+      </div>
+
+      <!-- ─── MAIN CONTENT (hidden until loaded) ─── -->
+      <div id="main-content" class="hidden space-y-6">
+
+        <!-- ── RISK SCORE HERO ── -->
+        <div class="animate-rise0 bg-bg1 border border-ice/[0.12] rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.05]">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-ice/10 flex items-center justify-center text-ice text-sm">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <div class="font-kufi font-bold text-[0.95rem]">نتيجة الخطر الكلية</div>
+                <div class="font-mono text-t2 text-[0.58rem] mt-0.5">// ai_risk_score.computed</div>
+              </div>
+            </div>
+            <span id="risk-badge" class="font-mono text-[0.65rem] px-3 py-1 rounded border">—</span>
+          </div>
+
+          <div class="p-6 flex flex-col sm:flex-row items-center gap-8">
+            <!-- SVG Ring -->
+            <div class="relative flex-shrink-0 w-36 h-36">
+              <svg class="w-full h-full" viewBox="0 0 100 100">
+                <!-- track -->
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8"/>
+                <!-- glow ring bg -->
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(0,255,136,0.04)" stroke-width="12"/>
+                <!-- value ring -->
+                <circle id="score-ring-circle" class="score-ring" cx="50" cy="50" r="42"
+                  fill="none" stroke="#00ff88" stroke-width="7"
+                  stroke-linecap="round"
+                  stroke-dasharray="283"
+                  stroke-dashoffset="283"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="score-num" class="font-mono font-bold text-4xl text-t0">0</span>
+                <span class="font-mono text-t2 text-[0.55rem] tracking-widest">/ 100</span>
+              </div>
+            </div>
+
+            <!-- Info -->
+            <div class="flex-1 space-y-4 w-full">
+              <div>
+                <div class="font-kufi font-bold text-[1.1rem]" id="risk-level-label">—</div>
+                <div class="font-mono text-t2 text-[0.65rem] mt-0.5">مستوى الخطر المحدد بالذكاء الاصطناعي</div>
+              </div>
+              <!-- Confidence bar -->
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="font-mono text-[0.62rem] text-t2 tracking-widest uppercase">ثقة التحليل</span>
+                  <span id="conf-label" class="font-mono text-fg font-bold text-[0.82rem]">—</span>
+                </div>
+                <div class="h-2 bg-bg3 rounded-full overflow-hidden">
+                  <div id="conf-bar" class="conf-fill h-full rounded-full"
+                    style="background:linear-gradient(90deg,#00c96a,#00ff88,#7af0ff);box-shadow:0 0 10px rgba(0,255,136,0.4);width:0%"></div>
+                </div>
+              </div>
+              <!-- Mini stats row -->
+              <div class="flex gap-4 flex-wrap">
+                <div class="bg-bg2 border border-white/[0.05] rounded-lg px-4 py-2.5 flex-1 min-w-[100px]">
+                  <div class="font-mono text-t2 text-[0.55rem] uppercase tracking-widest mb-1">التهديدات</div>
+                  <div id="stat-threats" class="font-mono font-bold text-xl text-danger">0</div>
+                </div>
+                <div class="bg-bg2 border border-white/[0.05] rounded-lg px-4 py-2.5 flex-1 min-w-[100px]">
+                  <div class="font-mono text-t2 text-[0.55rem] uppercase tracking-widest mb-1">عمليات مشبوهة</div>
+                  <div id="stat-procs" class="font-mono font-bold text-xl text-amber">0</div>
+                </div>
+                <div class="bg-bg2 border border-white/[0.05] rounded-lg px-4 py-2.5 flex-1 min-w-[100px]">
+                  <div class="font-mono text-t2 text-[0.55rem] uppercase tracking-widest mb-1">اتصالات</div>
+                  <div id="stat-conns" class="font-mono font-bold text-xl text-ice">0</div>
+                </div>
+                <div class="bg-bg2 border border-white/[0.05] rounded-lg px-4 py-2.5 flex-1 min-w-[100px]">
+                  <div class="font-mono text-t2 text-[0.55rem] uppercase tracking-widest mb-1">مناطق خطرة</div>
+                  <div id="stat-regions" class="font-mono font-bold text-xl text-fg">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SUMMARY ── -->
+        <div class="animate-rise1 bg-bg1 border border-white/[0.06] rounded-xl overflow-hidden">
+          <div class="flex items-center gap-3 px-6 py-4 border-b border-white/[0.05]">
+            <div class="w-8 h-8 rounded-lg bg-fg/10 flex items-center justify-center text-fg text-sm">
+              <i class="fa-solid fa-chart-bar"></i>
+            </div>
+            <div>
+              <div class="font-kufi font-bold text-[0.95rem]">ملخص التحليل</div>
+              <div class="font-mono text-t2 text-[0.58rem] mt-0.5">// ai_explanation.summary</div>
+            </div>
+          </div>
+          <div class="px-6 py-5">
+            <p id="ai-explanation" class="text-t1 text-[0.88rem] leading-loose border-r-2 border-fg/30 pr-4">—</p>
+          </div>
+        </div>
+
+        <!-- ── THREATS + RECOMMENDATIONS ── -->
+        <div class="animate-rise2 grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+          <!-- Threats -->
+          <div class="bg-bg1 border border-white/[0.06] rounded-xl overflow-hidden">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-white/[0.05]">
+              <div class="w-8 h-8 rounded-lg bg-danger/10 flex items-center justify-center text-danger text-sm">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div>
+                <div class="font-kufi font-bold text-[0.93rem]">التهديدات المكتشفة</div>
+                <div class="font-mono text-t2 text-[0.57rem] mt-0.5">// threats_detected</div>
+              </div>
+            </div>
+            <div id="threats-list" class="p-4 space-y-2.5 max-h-80 overflow-y-auto">
+              <p class="text-center font-mono text-t2 text-[0.7rem] py-6">لا توجد تهديدات</p>
+            </div>
+          </div>
+
+          <!-- Recommendations -->
+          <div class="bg-bg1 border border-white/[0.06] rounded-xl overflow-hidden">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-white/[0.05]">
+              <div class="w-8 h-8 rounded-lg bg-fg/10 flex items-center justify-center text-fg text-sm">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <div>
+                <div class="font-kufi font-bold text-[0.93rem]">التوصيات</div>
+                <div class="font-mono text-t2 text-[0.57rem] mt-0.5">// ai_recommendations</div>
+              </div>
+            </div>
+            <div id="recs-list" class="p-4 space-y-2.5 max-h-80 overflow-y-auto">
+              <p class="text-center font-mono text-t2 text-[0.7rem] py-6">لا توجد توصيات</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PROCESSES + CONNECTIONS ── -->
+        <div class="animate-rise3 grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+          <!-- Suspicious Processes -->
+          <div class="bg-bg1 border border-white/[0.06] rounded-xl overflow-hidden">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-white/[0.05]">
+              <div class="w-8 h-8 rounded-lg bg-amber/10 flex items-center justify-center text-amber text-sm">
+                <i class="fa-solid fa-gears"></i>
+              </div>
+              <div>
+                <div class="font-kufi font-bold text-[0.93rem]">العمليات المشبوهة</div>
+                <div class="font-mono text-t2 text-[0.57rem] mt-0.5">// suspicious_processes</div>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="dtable w-full text-right">
+                <thead>
+                  <tr>
+                    <th>العملية</th>
+                    <th>PID</th>
+                    <th>الفئة</th>
+                  </tr>
+                </thead>
+                <tbody id="procs-table">
+                  <tr><td colspan="3" class="text-center py-6 text-t2 font-mono text-[0.68rem]">لا توجد عمليات</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Suspicious Connections -->
+          <div class="bg-bg1 border border-white/[0.06] rounded-xl overflow-hidden">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-white/[0.05]">
+              <div class="w-8 h-8 rounded-lg bg-ice/10 flex items-center justify-center text-ice text-sm">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <div>
+                <div class="font-kufi font-bold text-[0.93rem]">الاتصالات الشبكية المشبوهة</div>
+                <div class="font-mono text-t2 text-[0.57rem] mt-0.5">// suspicious_connections</div>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="dtable w-full text-right">
+                <thead>
+                  <tr>
+                    <th>العنوان</th>
+                    <th>المنفذ</th>
+                    <th>الخطر</th>
+                    <th>العملية</th>
+                  </tr>
+                </thead>
+                <tbody id="conns-table">
+                  <tr><td colspan="4" class="text-center py-6 text-t2 font-mono text-[0.68rem]">لا توجد اتصالات</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── HIGH RISK MEMORY REGIONS ── -->
+        <div class="animate-rise4 bg-bg1 border border-white/[0.06] rounded-xl overflow-hidden">
+          <div class="flex items-center gap-3 px-6 py-4 border-b border-white/[0.05]">
+            <div class="w-8 h-8 rounded-lg bg-danger/10 flex items-center justify-center text-danger text-sm">
+              <i class="fa-solid fa-flask"></i>
+            </div>
+            <div>
+              <div class="font-kufi font-bold text-[0.95rem]">مناطق الذاكرة عالية الخطورة</div>
+              <div class="font-mono text-t2 text-[0.58rem] mt-0.5">// high_risk_memory_regions</div>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="dtable w-full text-right">
+              <thead>
+                <tr>
+                  <th>العنوان</th>
+                  <th>مستوى الخطر</th>
+                  <th>الحجم (bytes)</th>
+                  <th>الإنتروبيا</th>
+                  <th>PID</th>
+                </tr>
+              </thead>
+              <tbody id="regions-table">
+                <tr><td colspan="5" class="text-center py-8 text-t2 font-mono text-[0.68rem]">لا توجد مناطق عالية الخطورة</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /main-content -->
+
+      <!-- ─── ERROR STATE ─── -->
+      <div id="error-state" class="hidden animate-fadein">
+        <div class="bg-bg1 border border-danger/20 rounded-xl p-8 flex flex-col items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-danger/10 flex items-center justify-center text-danger text-xl">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="text-center">
+            <div class="font-kufi font-bold text-t0 text-[1rem] mb-1">فشل تحميل تحليل الذكاء الاصطناعي</div>
+            <div id="error-msg" class="font-mono text-danger text-[0.72rem]">خطأ غير معروف</div>
+          </div>
+          <button onclick="loadAIAnalysis()"
+            class="flex items-center gap-2 font-mono text-[0.75rem] px-4 py-2 rounded-lg border border-fg/20 text-fg bg-fg/5 hover:bg-fg/10 transition-all">
+            <i class="fa-solid fa-rotate text-xs"></i> إعادة المحاولة
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /max-w -->
+  </div><!-- /content -->
+</main>
+</div>
+
+<script>
+/* ── helpers ── */
+const $ = id => document.getElementById(id);
+
+function riskClass(level) {
+  return ({ low:'risk-low', medium:'risk-medium', high:'risk-high', critical:'risk-critical' })[level?.toLowerCase()] || 'risk-medium';
+}
+function threatBorderClass(conf) {
+  if(conf>=0.85) return 'threat-critical';
+  if(conf>=0.7)  return 'threat-high';
+  if(conf>=0.5)  return 'threat-medium';
+  return 'threat-low';
+}
+function ringColor(score) {
+  if(score>=75) return '#ff3b3b';
+  if(score>=50) return '#f97316';
+  if(score>=25) return '#ffb020';
+  return '#00ff88';
+}
+
+/* ── get analysis ID from URL ── */
+const pathParts = window.location.pathname.split('/');
+const analysisId = pathParts[pathParts.length - 1] || 'DEMO';
+$('hdr-id').textContent = analysisId;
+
+/* ── display results ── */
+function displayResults(r) {
+  $('loading-state').classList.add('hidden');
+  $('main-content').classList.remove('hidden');
+
+  /* score ring */
+  const score = r.ai_risk_score ?? 0;
+  const dashOffset = 283 - (283 * score / 100);
+  const ring = $('score-ring-circle');
+  const color = ringColor(score);
+  ring.style.stroke = color;
+  ring.style.filter = `drop-shadow(0 0 6px ${color}88)`;
+  setTimeout(() => { ring.style.strokeDashoffset = dashOffset; }, 80);
+
+  /* counter animation */
+  let current = 0;
+  const scoreEl = $('score-num');
+  const interval = setInterval(() => {
+    current = Math.min(current + Math.ceil(score / 40), score);
+    scoreEl.textContent = current;
+    if(current >= score) clearInterval(interval);
+  }, 28);
+
+  /* risk badge */
+  const level = (r.ai_risk_level || '').toLowerCase();
+  const badge = $('risk-badge');
+  badge.textContent = r.ai_risk_level || '—';
+  badge.className = `font-mono text-[0.65rem] px-3 py-1 rounded border ${riskClass(level)}`;
+
+  $('risk-level-label').textContent = r.ai_risk_level || '—';
+
+  /* confidence */
+  const conf = (r.ai_confidence ?? 0) * 100;
+  $('conf-label').textContent = conf.toFixed(0) + '%';
+  setTimeout(() => { $('conf-bar').style.width = conf + '%'; }, 200);
+
+  /* explanation */
+  $('ai-explanation').textContent = r.ai_explanation || '—';
+
+  /* mini stats */
+  $('stat-threats').textContent  = (r.threats_detected?.length ?? 0);
+  $('stat-procs').textContent    = (r.suspicious_processes?.length ?? 0);
+  $('stat-conns').textContent    = (r.suspicious_connections?.length ?? 0);
+  $('stat-regions').textContent  = (r.high_risk_regions?.length ?? 0);
+
+  /* threats */
+  if(r.threats_detected?.length) {
+    $('threats-list').innerHTML = r.threats_detected.map(t => `
+      <div class="rounded-lg p-3.5 ${threatBorderClass(t.confidence)}">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="font-mono text-[0.62rem] uppercase tracking-widest text-danger">${(t.category||'').replace(/_/g,' ')}</span>
+          <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded bg-white/[0.05] text-t2">${((t.confidence||0)*100).toFixed(0)}% ثقة</span>
+        </div>
+        <div class="font-kufi text-t0 text-[0.82rem] mb-1.5 leading-relaxed">${t.description||''}</div>
+        <div class="flex gap-3 font-mono text-[0.62rem] text-t2 flex-wrap">
+          ${t.process_name ? `<span><i class="fa-solid fa-gear text-[0.55rem] ml-1"></i>${t.process_name}</span>` : ''}
+          ${t.affected_pid  ? `<span>PID: ${t.affected_pid}</span>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* recommendations */
+  if(r.recommendations?.length) {
+    $('recs-list').innerHTML = r.recommendations.map((rec,i) => `
+      <div class="rec-item rounded-lg px-4 py-3 flex items-start gap-3">
+        <div class="w-5 h-5 rounded-full bg-fg/10 text-fg flex-shrink-0 flex items-center justify-center font-mono text-[0.6rem] mt-0.5">${i+1}</div>
+        <p class="font-kufi text-t0 text-[0.82rem] leading-relaxed">${rec}</p>
+      </div>
+    `).join('');
+  }
+
+  /* processes table */
+  if(r.suspicious_processes?.length) {
+    $('procs-table').innerHTML = r.suspicious_processes.map(p => `
+      <tr>
+        <td class="font-mono text-t0 font-medium">${p.name||'—'}</td>
+        <td class="text-center font-mono text-[0.68rem] text-amber">${p.pid||'—'}</td>
+        <td><span class="font-mono text-[0.62rem] px-2 py-0.5 rounded bg-amber/10 text-amber border border-amber/20">${p.category||'—'}</span></td>
+      </tr>
+    `).join('');
+  }
+
+  /* connections table */
+  if(r.suspicious_connections?.length) {
+    $('conns-table').innerHTML = r.suspicious_connections.map(c => {
+      const isHigh = (c.risk||'').toUpperCase()==='HIGH';
+      const cls = isHigh ? 'text-danger' : 'text-amber';
+      const bgCls = isHigh ? 'bg-danger/10 text-danger border-danger/20' : 'bg-amber/10 text-amber border-amber/20';
+      return `
+        <tr>
+          <td class="font-mono text-[0.72rem] text-ice">${c.remote_address||'—'}</td>
+          <td class="text-center font-mono text-[0.7rem] ${cls}">${c.remote_port||'—'}</td>
+          <td><span class="font-mono text-[0.62rem] px-2 py-0.5 rounded border ${bgCls}">${c.risk||'—'}</span></td>
+          <td class="font-mono text-[0.7rem] text-t1">${c.process_name||'—'}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  /* regions table */
+  if(r.high_risk_regions?.length) {
+    $('regions-table').innerHTML = r.high_risk_regions.map(reg => {
+      const isH = (reg.risk||'').toUpperCase()==='HIGH';
+      const bc = isH ? 'bg-danger/10 text-danger border-danger/20' : 'bg-amber/10 text-amber border-amber/20';
+      return `
+        <tr>
+          <td class="font-mono text-[0.68rem] text-ice">${reg.address||'—'}</td>
+          <td><span class="font-mono text-[0.62rem] px-2 py-0.5 rounded border ${bc}">${reg.risk||'—'}</span></td>
+          <td class="font-mono text-[0.7rem] text-t1 text-center">${reg.size??'—'}</td>
+          <td class="font-mono text-[0.7rem] text-amber text-center">${typeof reg.entropy==='number'?reg.entropy.toFixed(2):'—'}</td>
+          <td class="font-mono text-[0.68rem] text-t2 text-center">${reg.pid||'—'}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+}
+
+/* ── error ── */
+function showError(msg) {
+  $('loading-state').classList.add('hidden');
+  $('main-content').classList.add('hidden');
+  $('error-state').classList.remove('hidden');
+  $('error-msg').textContent = msg;
+}
+
+/* ── fetch ── */
+async function loadAIAnalysis() {
+  $('loading-state').classList.remove('hidden');
+  $('main-content').classList.add('hidden');
+  $('error-state').classList.add('hidden');
+
+  /* DEMO MODE — remove when backend is ready */
+  if(analysisId === 'DEMO' || isNaN(analysisId)) {
+    setTimeout(() => displayResults(DEMO_DATA), 1200);
+    return;
+  }
+
+  try {
+    let res = await fetch(`/api/ai/result/${analysisId}`);
+    if(res.ok) {
+      const d = await res.json();
+      if(d.status==='success'){ displayResults(d.ai_result); return; }
+    }
+    /* try trigger */
+    const ar = await fetch(`/api/ai/analyze/${analysisId}`, { method:'POST' });
+    if(ar.ok) {
+      const ad = await ar.json();
+      if(ad.status==='success'){ displayResults(ad.ai_result); return; }
+    }
+    showError('فشل تحميل بيانات التحليل من السيرفر');
+  } catch(e) {
+    showError(`خطأ في الشبكة: ${e.message}`);
+  }
+}
+
+/* ── demo data ── */
+const DEMO_DATA = {
+  ai_risk_score: 78,
+  ai_risk_level: 'Critical',
+  ai_confidence: 0.92,
+  ai_explanation: 'تم اكتشاف نشاط مريب عالي الخطورة في الذاكرة. يشير التحليل إلى وجود عملية مخفية تقوم بالاتصال بخوادم خارجية، مع علامات واضحة على حقن الكود في العمليات الحيوية للنظام. يُنصح باتخاذ إجراءات عاجلة وعزل الجهاز فوراً.',
+  threats_detected: [
+    { category: 'process_injection', description: 'تم اكتشاف حقن كود في عملية svchost.exe عبر تقنية Process Hollowing', confidence: 0.91, process_name: 'svchost.exe', affected_pid: 1234 },
+    { category: 'c2_communication', description: 'اتصال مشبوه بخادم تحكم وسيطرة خارجي على المنفذ 4444', confidence: 0.85, process_name: 'explorer.exe', affected_pid: 5678 },
+    { category: 'rootkit_behavior', description: 'مؤشرات على إخفاء الملفات والعمليات من قِبل برنامج rootkit', confidence: 0.73 },
+  ],
+  recommendations: [
+    'عزل الجهاز فوراً عن الشبكة لمنع الانتشار والتسرب',
+    'إجراء فحص شامل باستخدام أدوات متخصصة مثل Volatility و Rekall',
+    'مراجعة سجلات جدار الحماية للكشف عن الاتصالات الخارجية المشبوهة',
+    'تغيير جميع بيانات الاعتماد المرتبطة بالنظام المخترق',
+    'إجراء تحليل جنائي رقمي كامل قبل إعادة تشغيل النظام',
+  ],
+  suspicious_processes: [
+    { name: 'svchost.exe', pid: 1234, category: 'Injected', description: 'عملية نظام تعرضت للاختراق' },
+    { name: 'explorer.exe', pid: 5678, category: 'C2 Beacon', description: 'يرسل نبضات لخادم خارجي' },
+    { name: 'rundll32.exe', pid: 9101, category: 'Suspicious', description: 'تحميل مكتبة مجهولة المصدر' },
+  ],
+  suspicious_connections: [
+    { remote_address: '185.220.101.45', remote_port: 4444, risk: 'HIGH', process_name: 'explorer.exe', category: 'Tor Exit Node' },
+    { remote_address: '103.27.108.89',  remote_port: 8080, risk: 'HIGH', process_name: 'svchost.exe',  category: 'Known Malware C2' },
+    { remote_address: '45.33.32.156',   remote_port: 443,  risk: 'MEDIUM', process_name: 'rundll32.exe', category: 'Suspicious TLS' },
+  ],
+  high_risk_regions: [
+    { address: '0x7FFE0000', risk: 'HIGH',   size: 65536, entropy: 7.82, pid: 1234 },
+    { address: '0x00400000', risk: 'HIGH',   size: 32768, entropy: 7.61, pid: 5678 },
+    { address: '0xC0000000', risk: 'MEDIUM', size: 4096,  entropy: 6.94, pid: 9101 },
+  ]
+};
+
+/* ── init ── */
+loadAIAnalysis();
+</script>
+
+<script src="/static/theme.js"></script>
+</body>
+</html>

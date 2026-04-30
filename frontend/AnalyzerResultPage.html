@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dodo Security — تفاصيل التحليل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600;700&family=Noto+Kufi+Arabic:wght@300;400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════════
+   THEME SYSTEM — CSS VARIABLES
+═══════════════════════════════════════════════ */
+:root {
+  --radius: 10px;
+  --row-h: 36px;
+  --sidebar-w: 240px;
+  --topbar-h: 64px;
+  --transition: 0.2s ease;
+}
+
+/* ── DARK THEME (default) ── */
+[data-theme="dark"] {
+  --fg:        #00ff88;
+  --fg-dim:    #00c96a;
+  --fg-glow:   rgba(0,255,136,0.15);
+  --fg-trace:  rgba(0,255,136,0.07);
+  --ice:       #7af0ff;
+  --amber:     #ffb020;
+  --danger:    #ff3b3b;
+  --violet:    #a78bfa;
+  --cyan:      #22d3ee;
+  --pink:      #f472b6;
+
+  --bg0:   #04060a;
+  --bg1:   #070a0e;
+  --bg2:   #0b0f16;
+  --bg3:   #111720;
+  --bg4:   #182030;
+  --bg5:   #1e2a3a;
+
+  --t0:    #ddeee0;
+  --t1:    #7a9080;
+  --t2:    #364840;
+
+  --border:    rgba(255,255,255,0.05);
+  --border-fg: rgba(0,255,136,0.15);
+  --shadow:    0 4px 24px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.7);
+
+  --scrollbar-track: #0b0f16;
+  --scrollbar-thumb: #1e2a3a;
+  --scrollbar-thumb-hover: #00c96a;
+
+  --toggle-bg:     #111720;
+  --toggle-knob:   #00ff88;
+  --toggle-icon-dark: opacity(1);
+  --toggle-icon-light: opacity(0.3);
+}
+
+/* ── LIGHT THEME ── */
+[data-theme="light"] {
+  --fg:        #00875a;
+  --fg-dim:    #006644;
+  --fg-glow:   rgba(0,135,90,0.12);
+  --fg-trace:  rgba(0,135,90,0.06);
+  --ice:       #0891b2;
+  --amber:     #d97706;
+  --danger:    #dc2626;
+  --violet:    #7c3aed;
+  --cyan:      #0284c7;
+  --pink:      #db2777;
+
+  --bg0:   #f8fafc;
+  --bg1:   #ffffff;
+  --bg2:   #f1f5f9;
+  --bg3:   #e2e8f0;
+  --bg4:   #cbd5e1;
+  --bg5:   #94a3b8;
+
+  --t0:    #0f172a;
+  --t1:    #475569;
+  --t2:    #94a3b8;
+
+  --border:    rgba(0,0,0,0.08);
+  --border-fg: rgba(0,135,90,0.2);
+  --shadow:    0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #00875a;
+
+  --toggle-bg:     #e2e8f0;
+  --toggle-knob:   #ffffff;
+  --toggle-icon-dark: opacity(0.3);
+  --toggle-icon-light: opacity(1);
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; }
+
+body {
+  background: var(--bg0);
+  color: var(--t0);
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+}
+
+[data-theme="dark"] body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+
+/* ═══════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════ */
+.layout { display: flex; min-height: 100vh; }
+
+/* ═══════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════ */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg1);
+  border-left: 1px solid var(--border);
+  position: fixed; top: 0; right: 0;
+  height: 100vh;
+  display: flex; flex-direction: column;
+  z-index: 100; overflow: hidden;
+  transition: background var(--transition), border-color var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.sidebar-logo {
+  display: flex; align-items: center; gap: 12px;
+  padding: 20px 18px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-grid {
+  display: grid; grid-template-columns: repeat(4, 8px);
+  grid-template-rows: repeat(4, 8px); gap: 2px; flex-shrink: 0;
+}
+.logo-grid span { width: 8px; height: 8px; background: var(--bg4); border-radius: 1px; transition: background 0.3s; }
+.logo-grid span.active { background: var(--fg); }
+.sidebar-logo:hover .logo-grid span { background: var(--fg); }
+
+.logo-name { font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--t0); }
+.logo-sub  { font-family: 'IBM Plex Mono', monospace; font-size: 0.5rem; color: var(--fg); letter-spacing: 0.2em; opacity: 0.7; }
+
+.nav { flex: 1; padding: 12px 10px; overflow-y: auto; }
+.nav-section { font-family: 'IBM Plex Mono', monospace; font-size: 0.5rem; color: var(--t2); letter-spacing: 0.2em; text-transform: uppercase; padding: 12px 10px 6px; }
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 7px; text-decoration: none;
+  color: var(--t1); font-size: 0.82rem; transition: all 0.15s;
+  border: 1px solid transparent; cursor: pointer; background: none; width: 100%; text-align: right;
+}
+.nav-item:hover { background: var(--fg-trace); color: var(--t0); border-color: var(--border); }
+.nav-item.active { background: var(--fg-glow); color: var(--fg); border-color: var(--border-fg); }
+
+.nav-icon { width: 28px; height: 28px; border-radius: 6px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; flex-shrink: 0; transition: background var(--transition); }
+.nav-item.active .nav-icon { background: var(--fg-glow); color: var(--fg); }
+
+.sidebar-footer {
+  padding: 12px 18px 16px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 8px var(--fg); animation: pulse 2s ease infinite; flex-shrink: 0; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+.status-text { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; color: var(--t1); }
+
+/* ═══════════════════════════════════════════════
+   THEME TOGGLE BUTTON
+═══════════════════════════════════════════════ */
+.theme-toggle {
+  position: relative;
+  width: 52px; height: 26px;
+  background: var(--toggle-bg);
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  display: flex; align-items: center;
+  padding: 3px;
+  transition: background 0.3s, border-color 0.3s;
+  flex-shrink: 0;
+}
+.theme-toggle-knob {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--toggle-knob);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1), background 0.3s;
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px;
+}
+[data-theme="dark"]  .theme-toggle-knob { transform: translateX(0);    background: var(--fg); color: #04060a; }
+[data-theme="light"] .theme-toggle-knob { transform: translateX(24px); background: #f59e0b;  color: #fff; }
+
+.theme-toggle-icons {
+  position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: space-between;
+  padding: 0 5px; pointer-events: none;
+}
+.theme-toggle-icons i { font-size: 0.6rem; transition: opacity 0.2s; }
+[data-theme="dark"]  .ti-moon  { opacity: 0.2; color: var(--t2); }
+[data-theme="dark"]  .ti-sun   { opacity: 0.7; color: var(--fg); }
+[data-theme="light"] .ti-moon  { opacity: 0.7; color: var(--amber); }
+[data-theme="light"] .ti-sun   { opacity: 0.2; color: var(--t2); }
+
+/* ═══════════════════════════════════════════════
+   MAIN AREA
+═══════════════════════════════════════════════ */
+.main { flex: 1; margin-right: var(--sidebar-w); min-height: 100vh; display: flex; flex-direction: column; position: relative; z-index: 1; }
+
+/* ═══════════════════════════════════════════════
+   TOP BAR
+═══════════════════════════════════════════════ */
+.topbar {
+  position: sticky; top: 0; z-index: 50; height: var(--topbar-h);
+  background: var(--bg1);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  box-shadow: var(--shadow);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.topbar-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--fg-glow); display: flex; align-items: center; justify-content: center; color: var(--fg); font-size: 1.1rem; flex-shrink: 0; }
+.topbar-title { font-weight: 900; font-size: 1.1rem; line-height: 1.2; }
+.topbar-title span { color: var(--fg); }
+.topbar-meta { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; color: var(--t2); }
+.topbar-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--t2); }
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ═══════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: 8px; font-size: 0.72rem;
+  font-family: 'IBM Plex Mono', monospace; cursor: pointer;
+  transition: all 0.15s; border: 1px solid; text-decoration: none; white-space: nowrap;
+}
+.btn-ai     { background: var(--fg-glow); border-color: var(--border-fg); color: var(--fg); }
+.btn-ai:hover { background: rgba(0,255,136,0.2); box-shadow: 0 0 16px rgba(0,255,136,0.15); transform: translateY(-1px); }
+.btn-violet { background: rgba(167,139,250,0.12); border-color: rgba(167,139,250,0.3); color: var(--violet); }
+.btn-violet:hover { background: rgba(167,139,250,0.2); transform: translateY(-1px); }
+.btn-export { background: var(--bg3); border-color: var(--border); color: var(--t1); }
+.btn-export:hover { color: var(--t0); border-color: var(--border-fg); }
+.btn-back   { background: transparent; border-color: var(--border); color: var(--t1); }
+.btn-back:hover { color: var(--t0); border-color: var(--border-fg); }
+
+/* ═══════════════════════════════════════════════
+   CONTENT
+═══════════════════════════════════════════════ */
+.content { padding: 24px 28px; flex: 1; }
+
+/* ═══════════════════════════════════════════════
+   SUMMARY CARDS
+═══════════════════════════════════════════════ */
+.summary-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
+@media(max-width:1100px){.summary-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:700px){.summary-grid{grid-template-columns:1fr;}}
+
+.card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+[data-theme="dark"] .card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg,rgba(255,255,255,.02) 0%,transparent 60%);
+  pointer-events: none;
+}
+.card:hover { border-color: var(--border-fg); box-shadow: var(--shadow); }
+
+.card-label { display: flex; align-items: center; gap: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; color: var(--t2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+.card-value { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--t0); }
+.card-sub { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--t2); margin-top: 4px; }
+.card-big { font-family: 'IBM Plex Mono', monospace; font-size: 2rem; font-weight: 700; line-height: 1; }
+.risk-bar { height: 4px; background: var(--bg4); border-radius: 2px; overflow: hidden; margin-top: 10px; }
+.risk-bar-fill { height: 100%; background: linear-gradient(90deg,var(--fg),var(--amber),var(--danger)); border-radius: 2px; transition: width 0.8s cubic-bezier(.4,0,.2,1); }
+
+/* ═══════════════════════════════════════════════
+   BADGES
+═══════════════════════════════════════════════ */
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; font-weight: 600; border: 1px solid; white-space: nowrap; }
+.badge-critical { background: rgba(255,59,59,0.12);  color: var(--danger); border-color: rgba(255,59,59,0.3);  }
+.badge-high     { background: rgba(255,176,32,0.12); color: var(--amber);  border-color: rgba(255,176,32,0.3); }
+.badge-medium   { background: rgba(122,240,255,0.10);color: var(--ice);   border-color: rgba(122,240,255,0.2);}
+.badge-low      { background: rgba(0,255,136,0.10);  color: var(--fg);    border-color: rgba(0,255,136,0.2);  }
+.badge-success  { background: rgba(0,255,136,0.10);  color: var(--fg);    border-color: rgba(0,255,136,0.2);  }
+.badge-error    { background: rgba(255,59,59,0.12);  color: var(--danger); border-color: rgba(255,59,59,0.3); }
+
+/* ═══════════════════════════════════════════════
+   VIEW TOGGLE & NAV PILLS
+═══════════════════════════════════════════════ */
+.view-toggle { display: flex; align-items: center; gap: 8px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 14px; margin-bottom: 16px; flex-wrap: wrap; transition: background var(--transition); }
+.view-toggle-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--t2); margin-left: 8px; }
+.toggle-btn { padding: 6px 16px; border-radius: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 700; border: 1px solid; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
+.toggle-btn.active-raw       { background: rgba(34,211,238,0.12); border-color: rgba(34,211,238,0.3); color: var(--cyan); }
+.toggle-btn.active-detection { background: rgba(255,59,59,0.12);  border-color: rgba(255,59,59,0.3);  color: var(--danger); }
+.toggle-btn.inactive         { background: transparent; border-color: var(--border); color: var(--t1); }
+.toggle-btn.inactive:hover   { border-color: var(--border-fg); color: var(--t0); }
+
+.nav-pills { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 20px; transition: background var(--transition); }
+.pill { padding: 4px 12px; border-radius: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; border: 1px solid transparent; cursor: pointer; transition: all 0.15s; background: var(--bg3); color: var(--t1); white-space: nowrap; }
+.pill:hover { color: var(--t0); border-color: var(--border-fg); background: var(--fg-trace); }
+
+/* ═══════════════════════════════════════════════
+   SECTION
+═══════════════════════════════════════════════ */
+.section { margin-bottom: 28px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+.section-title  { display: flex; align-items: center; gap: 10px; }
+.section-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0; }
+.icon-ice    { background: rgba(122,240,255,0.1); color: var(--ice);    }
+.icon-fg     { background: rgba(0,255,136,0.1);  color: var(--fg);     }
+.icon-amber  { background: rgba(255,176,32,0.1); color: var(--amber);  }
+.icon-violet { background: rgba(167,139,250,0.1);color: var(--violet); }
+.icon-cyan   { background: rgba(34,211,238,0.1); color: var(--cyan);   }
+.icon-pink   { background: rgba(244,114,182,0.1);color: var(--pink);   }
+.icon-danger { background: rgba(255,59,59,0.1);  color: var(--danger); }
+.section-name { font-size: 0.95rem; font-weight: 700; }
+.row-count    { font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; color: var(--t2); }
+.section-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.filter-wrap { position: relative; }
+.filter-wrap i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--t2); font-size: 0.6rem; pointer-events: none; }
+.filter-input { background: var(--bg3); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px 6px 28px; color: var(--t0); font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; width: 160px; transition: all 0.15s; direction: ltr; }
+.filter-input:focus { outline: none; border-color: var(--border-fg); background: var(--bg4); }
+.filter-input::placeholder { color: var(--t2); }
+
+.btn-sm { padding: 5px 10px; font-size: 0.62rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg3); color: var(--t1); cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 5px; font-family: 'IBM Plex Mono', monospace; }
+.btn-sm:hover { color: var(--fg); border-color: var(--border-fg); }
+
+/* ═══════════════════════════════════════════════
+   HIGH-PERFORMANCE VIRTUAL TABLE
+   ── KEY DESIGN:
+   • Outer wrapper = fixed height + both-axis overflow
+   • Header is SEPARATE sticky row above scroll area
+   • Cells have min-width to prevent collapse
+   • First col left-sticky, last col right-sticky
+   • No grid → flex rows so horizontal scroll works
+═══════════════════════════════════════════════ */
+.vtable-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+/* Container that handles BOTH scroll axes together */
+.vtable-container {
+  position: relative;
+  overflow: auto;           /* both axes */
+  max-height: 380px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Sticky header lives inside the scroll container so it scrolls horizontally
+   but is sticky vertically */
+.vtable-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  background: var(--bg0);
+  border-bottom: 1px solid var(--border-fg);
+  /* min-width is set via JS to match content */
+}
+
+[data-theme="light"] .vtable-head {
+  background: var(--bg3);
+}
+
+.vtable-head-cell {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.57rem; font-weight: 600;
+  color: var(--fg);
+  padding: 9px 10px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  white-space: nowrap; cursor: pointer; user-select: none;
+  display: flex; align-items: center; gap: 4px;
+  border-left: 1px solid rgba(255,255,255,0.04);
+  flex-shrink: 0;
+  transition: background 0.1s, color 0.1s;
+}
+[data-theme="light"] .vtable-head-cell { border-left-color: rgba(0,0,0,0.06); }
+.vtable-head-cell:first-child { border-left: none; }
+.vtable-head-cell:hover { background: var(--fg-trace); color: var(--t0); }
+
+/* Left-sticky: first column */
+.vtable-head-cell.sticky-l,
+.vcell.sticky-l {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background: var(--bg0);
+  box-shadow: 3px 0 8px rgba(0,0,0,0.25);
+}
+[data-theme="light"] .vtable-head-cell.sticky-l,
+[data-theme="light"] .vcell.sticky-l { background: var(--bg3); box-shadow: 3px 0 6px rgba(0,0,0,0.08); }
+
+/* Right-sticky: last column */
+.vtable-head-cell.sticky-r,
+.vcell.sticky-r {
+  position: sticky;
+  right: 0;
+  z-index: 10;
+  background: var(--bg0);
+  box-shadow: -3px 0 8px rgba(0,0,0,0.25);
+}
+[data-theme="light"] .vtable-head-cell.sticky-r,
+[data-theme="light"] .vcell.sticky-r { background: var(--bg3); box-shadow: -3px 0 6px rgba(0,0,0,0.08); }
+
+/* Rows container — virtual scroll spacer trick */
+.vtable-body { position: relative; }
+
+.vrow {
+  display: flex; align-items: center;
+  height: var(--row-h);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  transition: background 0.08s;
+  cursor: pointer;
+}
+[data-theme="light"] .vrow { border-bottom-color: rgba(0,0,0,0.05); }
+.vrow:hover { background: var(--fg-trace); }
+.vrow:hover .vcell.sticky-l,
+.vrow:hover .vcell.sticky-r { background: var(--bg4); }
+.vrow.suspicious { border-right: 3px solid var(--danger); background: rgba(255,59,59,0.035); }
+.vrow.suspicious:hover { background: rgba(255,59,59,0.07); }
+.vrow.selected { background: var(--fg-glow) !important; outline: 1px inset rgba(0,255,136,0.25); }
+
+.vcell {
+  padding: 0 10px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.67rem;
+  color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-left: 1px solid rgba(255,255,255,0.02);
+  height: 100%; display: flex; align-items: center;
+  flex-shrink: 0; background: inherit;
+  transition: background 0.08s;
+}
+[data-theme="light"] .vcell { border-left-color: rgba(0,0,0,0.04); color: var(--t1); }
+.vcell:first-child { border-left: none; }
+
+.vcell-ice    { color: var(--ice) !important;    }
+.vcell-fg     { color: var(--fg) !important;     }
+.vcell-amber  { color: var(--amber) !important;  }
+.vcell-violet { color: var(--violet) !important; }
+.vcell-danger { color: var(--danger) !important; font-weight: 600; }
+.vcell-t0     { color: var(--t0) !important;     }
+.vcell-cyan   { color: var(--cyan) !important;   }
+.vcell-pink   { color: var(--pink) !important;   }
+
+.vtable-loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 40px; color: var(--t1); font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; }
+.vtable-empty   { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 40px; color: var(--t2); }
+.vtable-empty i { font-size: 1.5rem; opacity: 0.3; }
+.vtable-empty span { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; }
+
+.vtable-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 12px; border-top: 1px solid var(--border);
+  background: var(--bg1); font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem; color: var(--t2);
+  transition: background var(--transition), border-color var(--transition);
+}
+.vtable-footer .shown { color: var(--fg); }
+
+.scroll-hint {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem;
+  color: var(--t2); padding: 4px;
+  background: var(--bg1); border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
+  opacity: 0.6;
+}
+
+/* Sort icons */
+.sort-icon { font-size: 0.5rem; opacity: 0.35; }
+.sort-asc  .sort-icon { opacity: 1; color: var(--fg); }
+.sort-desc .sort-icon { opacity: 1; color: var(--fg); }
+
+/* ═══════════════════════════════════════════════
+   COLUMN TOGGLE PANEL
+═══════════════════════════════════════════════ */
+.col-toggle-wrap { position: relative; }
+.col-toggle-panel {
+  position: absolute; top: calc(100% + 6px); left: 0;
+  background: var(--bg3); border: 1px solid var(--border-fg);
+  border-radius: var(--radius); padding: 10px; z-index: 300;
+  min-width: 190px; display: none;
+  box-shadow: var(--shadow-lg);
+}
+.col-toggle-panel.open { display: block; }
+.col-toggle-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--fg); margin-bottom: 8px; }
+.col-toggle-item  { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 5px; cursor: pointer; }
+.col-toggle-item:hover { background: var(--fg-trace); }
+.col-toggle-item label { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--t1); cursor: pointer; user-select: none; }
+.col-checkbox { width: 13px; height: 13px; appearance: none; border: 1px solid var(--t2); border-radius: 3px; background: var(--bg4); cursor: pointer; flex-shrink: 0; }
+.col-checkbox:checked { background: var(--fg); border-color: var(--fg); }
+
+/* ═══════════════════════════════════════════════
+   ROW DETAIL DRAWER
+═══════════════════════════════════════════════ */
+.drawer-overlay {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s;
+}
+.drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+.drawer {
+  position: fixed; top: 0; left: 0;
+  width: 500px; max-width: 92vw;
+  height: 100vh; z-index: 401;
+  background: var(--bg1);
+  border-right: 1px solid var(--border-fg);
+  display: flex; flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.28s cubic-bezier(.4,0,.2,1);
+  box-shadow: 6px 0 40px rgba(0,0,0,0.5);
+}
+.drawer.open { transform: translateX(0); }
+
+.drawer-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px; border-bottom: 1px solid var(--border);
+  flex-shrink: 0; background: var(--bg2);
+}
+.drawer-title { font-size: 0.9rem; font-weight: 700; color: var(--fg); display: flex; align-items: center; gap: 8px; }
+.drawer-close { width: 30px; height: 30px; border-radius: 7px; background: var(--bg3); border: 1px solid var(--border); color: var(--t1); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; transition: all 0.15s; }
+.drawer-close:hover { color: var(--t0); border-color: var(--border-fg); background: var(--fg-trace); }
+
+.drawer-body { flex: 1; overflow-y: auto; padding: 0 20px 20px; }
+
+.drawer-section-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem;
+  color: var(--fg); letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 16px 0 6px; opacity: 0.7; border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.drawer-row {
+  display: grid; grid-template-columns: 140px 1fr;
+  gap: 6px 12px; align-items: start;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+[data-theme="light"] .drawer-row { border-bottom-color: rgba(0,0,0,0.05); }
+.drawer-row:last-child { border-bottom: none; }
+.drawer-key { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--t2); text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
+.drawer-val { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--t0); word-break: break-all; white-space: pre-wrap; }
+.drawer-val.flag-danger { color: var(--danger); font-weight: 700; }
+.drawer-val.flag-ok     { color: var(--fg); }
+.drawer-val.flag-amber  { color: var(--amber); }
+
+.drawer-suspicious-banner {
+  background: rgba(255,59,59,0.1); border: 1px solid rgba(255,59,59,0.25);
+  border-radius: 8px; padding: 10px 14px; margin: 16px 0 8px;
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--danger);
+}
+
+/* ═══════════════════════════════════════════════
+   RECOMMENDATIONS
+═══════════════════════════════════════════════ */
+.recommendations { background: rgba(255,176,32,0.06); border: 1px solid rgba(255,176,32,0.18); border-radius: var(--radius); padding: 16px; margin-bottom: 20px; }
+[data-theme="light"] .recommendations { background: rgba(217,119,6,0.06); border-color: rgba(217,119,6,0.2); }
+.rec-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--amber); font-weight: 700; font-size: 0.88rem; }
+.rec-list { display: flex; flex-direction: column; gap: 6px; }
+.rec-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.78rem; color: var(--t1); }
+.rec-item i { color: var(--fg); margin-top: 2px; flex-shrink: 0; font-size: 0.65rem; }
+
+/* ═══════════════════════════════════════════════
+   TIMELINE VISUAL
+═══════════════════════════════════════════════ */
+.timeline-visual { background: rgba(244,114,182,0.04); border: 1px solid rgba(244,114,182,0.15); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; overflow-x: auto; }
+.timeline-visual-title { display: flex; align-items: center; gap: 8px; color: var(--pink); font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; margin-bottom: 12px; }
+.timeline-track { display: flex; align-items: flex-start; gap: 0; min-width: max-content; padding: 4px 0; }
+.tl-event { display: flex; flex-direction: column; align-items: center; }
+.tl-connector { display: flex; align-items: center; padding-top: 6px; }
+.tl-line { width: 40px; height: 2px; background: linear-gradient(90deg,rgba(255,59,59,0.4),rgba(255,140,0,0.4)); }
+.tl-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid; background: var(--bg0); z-index: 1; flex-shrink: 0; }
+.tl-dot-critical { border-color: var(--danger); box-shadow: 0 0 8px rgba(255,59,59,0.5); }
+.tl-dot-high     { border-color: var(--amber);  }
+.tl-dot-medium   { border-color: var(--ice);    }
+.tl-dot-low      { border-color: var(--fg);     }
+.tl-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; margin-top: 8px; min-width: 100px; max-width: 130px; text-align: center; }
+.tl-time { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; color: var(--t2); margin-bottom: 2px; }
+.tl-type { font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; font-weight: 700; margin-bottom: 2px; }
+.tl-desc { font-size: 0.6rem; color: var(--t2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 110px; }
+
+/* ═══════════════════════════════════════════════
+   DETECTION
+═══════════════════════════════════════════════ */
+.detection-divider { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.detection-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg,rgba(255,59,59,0.3),transparent); }
+.detection-divider-line.left { background: linear-gradient(270deg,rgba(255,59,59,0.3),transparent); }
+.detection-divider-text { display: flex; align-items: center; gap: 8px; color: var(--danger); font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; white-space: nowrap; }
+.det-section { margin-bottom: 20px; }
+.det-section-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+
+/* ═══════════════════════════════════════════════
+   MISC
+═══════════════════════════════════════════════ */
+.alert { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--radius); margin-bottom: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; }
+.alert-danger  { background: rgba(255,59,59,0.08); border: 1px solid rgba(255,59,59,0.2); color: var(--danger); }
+.alert-loading { background: rgba(255,176,32,0.08); border: 1px solid rgba(255,176,32,0.2); color: var(--amber); }
+.flag-yes { color: var(--danger); font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; font-weight: 700; }
+.flag-no  { color: var(--t2); font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; }
+
+.hidden { display: none !important; }
+
+/* ═══ PERFORMANCE: GPU-accelerate rows ═══ */
+.vrow { will-change: background; }
+
+/* ═══ Light mode adjustments ═══ */
+[data-theme="light"] .vcell { color: var(--t1); }
+[data-theme="light"] .vtable-head-cell { color: var(--fg); }
+[data-theme="light"] .badge-critical { background: rgba(220,38,38,0.1); }
+[data-theme="light"] .badge-low { background: rgba(0,135,90,0.1); }
+[data-theme="light"] .recommendations { background: rgba(217,119,6,0.05); }
+[data-theme="light"] .tl-dot { background: var(--bg1); }
+[data-theme="light"] .timeline-visual { background: rgba(219,39,119,0.04); }
+[data-theme="light"] .drawer { background: var(--bg1); }
+[data-theme="light"] .col-toggle-panel { background: var(--bg2); }
+[data-theme="light"] .card-big { color: var(--t0); }
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<!-- ═══════ SIDEBAR ═══════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-grid">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span class="active"></span><span class="active"></span><span></span>
+      <span></span><span class="active"></span><span class="active"></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div>
+      <div class="logo-name">dodo Security</div>
+      <div class="logo-sub">FORENSICS SUITE</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-section">main</div>
+    <a href="/home" class="nav-item">
+      <div class="nav-icon"><i class="fa-solid fa-house"></i></div>الرئيسية
+    </a>
+    <div class="nav-section" style="margin-top:8px">analysis</div>
+    <a href="/analyzer" class="nav-item active">
+      <div class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></div>التحليل
+    </a>
+    <a href="/acquisition" class="nav-item">
+      <div class="nav-icon"><i class="fa-solid fa-download"></i></div>الالتقاط
+    </a>
+    <div class="nav-section" style="margin-top:8px">learn</div>
+    <a href="/learn" class="nav-item">
+      <div class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></div>أكاديمية الجنائيات
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="status-dot"></div>
+      <span class="status-text">النظام يعمل</span>
+    </div>
+    <!-- THEME TOGGLE -->
+    <button class="theme-toggle" id="themeToggle" title="تبديل الثيم" onclick="toggleTheme()">
+      <div class="theme-toggle-icons">
+        <i class="fa-solid fa-moon ti-moon"></i>
+        <i class="fa-solid fa-sun ti-sun"></i>
+      </div>
+      <div class="theme-toggle-knob">
+        <i class="fa-solid fa-moon" id="themeKnobIcon"></i>
+      </div>
+    </button>
+  </div>
+</aside>
+
+<!-- ═══════ MAIN ═══════ -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-icon"><i class="fa-solid fa-microscope"></i></div>
+      <div>
+        <div class="topbar-title">نتائج <span>التحليل الجنائي</span></div>
+        <div class="topbar-meta">
+          <span id="analysisId">ID: —</span><span class="dot"></span>
+          <span id="analysisTime">—</span>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-violet" onclick="redirectToCorrelation()"><i class="fa-solid fa-link"></i><span>عرض نتائج الربط</span></button>
+      <a href="#" class="btn btn-ai"><i class="fa-solid fa-microchip"></i><span>تحليل AI</span></a>
+      <button onclick="exportAllData()" class="btn btn-export"><i class="fa-solid fa-download"></i><span>تصدير الكل</span></button>
+      <a href="/analyzer" class="btn btn-back"><i class="fa-solid fa-arrow-right"></i><span>عودة</span></a>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div id="alertBox" class="alert alert-loading hidden">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <span id="alertText">جاري تحميل بيانات التحليل...</span>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-grid">
+      <div class="card">
+        <div class="card-label"><i class="fa-regular fa-file-lines"></i> SOURCE FILE</div>
+        <div class="card-value" id="fileName">—</div>
+        <div class="card-sub" id="scanName">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label"><i class="fa-regular fa-clock"></i> STATUS &amp; DURATION</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="badge" id="status">—</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.85rem;color:var(--ice)" id="duration">—</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label"><i class="fa-solid fa-shield-halved"></i> RISK LEVEL</div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="card-big" id="riskLevel">—</span>
+          <span class="card-big" style="color:var(--amber)" id="overallScore">—</span>
+        </div>
+        <div class="risk-bar"><div class="risk-bar-fill" id="meterFill" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-label"><i class="fa-solid fa-bug"></i> THREAT INDICATORS</div>
+        <div class="card-big" style="color:var(--fg)" id="totalIndicators">—</div>
+        <div class="card-sub">إجمالي المؤشرات المكتشفة</div>
+      </div>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <div id="recommendationsSection" class="recommendations hidden">
+      <div class="rec-header"><i class="fa-solid fa-lightbulb"></i> التوصيات الأمنية</div>
+      <ul id="recommendationsList" class="rec-list"></ul>
+    </div>
+
+    <!-- VIEW TOGGLE -->
+    <div class="view-toggle">
+      <span class="view-toggle-label">طريقة العرض:</span>
+      <button class="toggle-btn active-raw" id="btn-raw" onclick="switchView('raw')">
+        <i class="fa-solid fa-database"></i> البيانات الخام
+      </button>
+      <button class="toggle-btn inactive" id="btn-detection" onclick="switchView('detection')">
+        <i class="fa-solid fa-shield-halved"></i> نتائج الكشف
+      </button>
+    </div>
+
+    <!-- NAV PILLS - RAW -->
+    <div id="nav-raw" class="nav-pills">
+      <button class="pill" onclick="scrollToSec('processes')">العمليات</button>
+      <button class="pill" onclick="scrollToSec('network')">الشبكة</button>
+      <button class="pill" onclick="scrollToSec('dlls')">المكتبات</button>
+      <button class="pill" onclick="scrollToSec('services')">الخدمات</button>
+      <button class="pill" onclick="scrollToSec('handles')">المقابض</button>
+      <button class="pill" onclick="scrollToSec('registry')">السجل</button>
+      <button class="pill" onclick="scrollToSec('autoruns')">التشغيل التلقائي</button>
+      <button class="pill" onclick="scrollToSec('entropy')">Entropy</button>
+      <button class="pill" onclick="scrollToSec('strings')">السلاسل</button>
+      <button class="pill" onclick="scrollToSec('vad')">VAD</button>
+      <button class="pill" onclick="scrollToSec('threads')">الخيوط</button>
+      <button class="pill" onclick="scrollToSec('crypto')">التشفير</button>
+      <button class="pill" onclick="scrollToSec('modscan')">ModScan</button>
+      <button class="pill" onclick="scrollToSec('filescan')">FileScan</button>
+      <button class="pill" onclick="scrollToSec('yarascan')">YARA</button>
+      <button class="pill" onclick="scrollToSec('mbrscan')">Bootkit</button>
+      <button class="pill" onclick="scrollToSec('privileges')">الصلاحيات</button>
+      <button class="pill" onclick="scrollToSec('mft')">MFT</button>
+      <button class="pill" onclick="scrollToSec('idt')">IDT</button>
+      <button class="pill" onclick="scrollToSec('gdt')">GDT</button>
+      <button class="pill" onclick="scrollToSec('shimcache')">ShimCache</button>
+      <button class="pill" onclick="scrollToSec('userassist')">UserAssist</button>
+      <button class="pill" onclick="scrollToSec('modules')">Kernel Modules</button>
+      <button class="pill" onclick="scrollToSec('callbacks')">Callbacks</button>
+      <button class="pill" onclick="scrollToSec('ssdt')">SSDT</button>
+      <button class="pill" onclick="scrollToSec('drivers')">Drivers</button>
+      <button class="pill" onclick="scrollToSec('timers')">Timers</button>
+      <button class="pill" onclick="scrollToSec('scheduled_tasks')">Scheduled Tasks</button>
+      <button class="pill" onclick="scrollToSec('dns_cache')">DNS Cache</button>
+      <button class="pill" onclick="scrollToSec('arp_cache')">ARP Cache</button>
+      <button class="pill" onclick="scrollToSec('env_vars')">Env Vars</button>
+    </div>
+
+    <!-- NAV PILLS - DETECTION -->
+    <div id="nav-detection" class="nav-pills hidden">
+      <button class="pill" onclick="scrollToSec('hidden')">العمليات المخفية</button>
+      <button class="pill" onclick="scrollToSec('advanced')">التهديدات المتقدمة</button>
+    </div>
+
+    <!-- ═══ RAW SECTIONS — generated via JS ═══ -->
+    <div id="rawSections"></div>
+
+    <!-- ═══ DETECTION SECTIONS ═══ -->
+    <div id="detectionSections" class="hidden">
+      <section id="hidden" class="section">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-icon icon-danger"><i class="fa-solid fa-user-secret"></i></div>
+            <span class="section-name">العمليات المخفية</span>
+            <span class="row-count" id="hiddenCount">(0)</span>
+          </div>
+          <div class="section-controls">
+            <div class="filter-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="hiddenFilter" class="filter-input" placeholder="فلترة..." oninput="VT.filter('hidden')"></div>
+          </div>
+        </div>
+        <div id="hidden_vtable"></div>
+      </section>
+
+      <section id="advanced" class="section">
+        <div class="detection-divider">
+          <div class="detection-divider-line"></div>
+          <div class="detection-divider-text"><i class="fa-solid fa-skull"></i> تهديدات متقدمة</div>
+          <div class="detection-divider-line left"></div>
+        </div>
+        <div id="advancedContent"></div>
+      </section>
+    </div>
+
+  </div><!-- /content -->
+</main>
+</div>
+
+<!-- ROW DETAIL DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="drawer-title"><i class="fa-solid fa-circle-info"></i> <span id="drawerTitle">تفاصيل الصف</span></div>
+    <button class="drawer-close" onclick="closeDrawer()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   THEME MANAGER
+═══════════════════════════════════════════════ */
+(function(){
+  const saved = localStorage.getItem('dodo-theme-v2') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+})();
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('dodo-theme-v2', next);
+  const icon = document.getElementById('themeKnobIcon');
+  if (icon) icon.className = next === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+}
+
+/* ═══════════════════════════════════════════════
+   HIGH-PERFORMANCE VIRTUAL TABLE ENGINE v3
+   
+   Key design decisions:
+   1. Single overflow:auto container handles BOTH axes
+   2. Sticky header (position:sticky, top:0) inside that container
+   3. Virtual scroll: only renders visible rows ± buffer
+   4. Sticky first/last columns via position:sticky
+   5. Row heights are fixed (--row-h = 36px) for O(1) math
+   6. requestAnimationFrame batching prevents layout thrash
+   7. Column min-width prevents cell collapse
+═══════════════════════════════════════════════ */
+const VT = (() => {
+  const ROW_H  = 36;
+  const BUFFER = 8;       // extra rows rendered above/below viewport
+  const MAX_H  = 380;     // table body max height px
+  const tables = {};
+
+  /* ── Register a table ── */
+  function register(name, cols) {
+    const contEl    = document.getElementById(name + '_container');
+    const headEl    = document.getElementById(name + '_head');
+    const bodyEl    = document.getElementById(name + '_body');
+    const loadingEl = document.getElementById(name + '_loading');
+    const emptyEl   = document.getElementById(name + '_empty');
+    const footerEl  = document.getElementById(name + '_footer_shown');
+    const filterEl  = document.getElementById(name + 'Filter');
+    const countEl   = document.getElementById(name + 'Count');
+    const colPanel  = document.getElementById(name + '_colPanel');
+
+    if (!contEl) return null;
+
+    // Compute total min-width
+    const totalW = cols.reduce((s, c) => s + (c.w || 100), 0);
+
+    // Build header
+    if (headEl) {
+      headEl.style.minWidth = totalW + 'px';
+      headEl.innerHTML = cols.map((c, ci) => {
+        let cls = 'vtable-head-cell';
+        if (ci === 0) cls += ' sticky-l';
+        if (ci === cols.length - 1) cls += ' sticky-r';
+        return `<div class="${cls}" style="min-width:${c.w||100}px;width:${c.w||100}px" 
+                     onclick="VT.sort('${name}','${c.key}')" data-col="${c.key}">
+          ${c.label}<i class="fa-solid fa-sort sort-icon"></i>
+        </div>`;
+      }).join('');
+    }
+
+    // Build col toggle panel
+    if (colPanel) {
+      colPanel.innerHTML = `<div class="col-toggle-title"><i class="fa-solid fa-columns"></i> الأعمدة</div>` +
+        cols.map((c, ci) => `
+          <div class="col-toggle-item">
+            <input type="checkbox" class="col-checkbox" id="ck_${name}_${ci}" checked
+              onchange="VT.toggleCol('${name}',${ci},this.checked)">
+            <label for="ck_${name}_${ci}">${c.label}</label>
+          </div>`).join('');
+    }
+
+    const state = {
+      cols, contEl, headEl, bodyEl, loadingEl, emptyEl, footerEl, filterEl, countEl,
+      allData: [], filteredData: [],
+      sortKey: null, sortDir: 1,
+      hiddenCols: new Set(),
+      rafId: null,
+      totalW,
+      lastStart: -1,
+    };
+    tables[name] = state;
+
+    // Scroll → virtual render
+    contEl.addEventListener('scroll', () => {
+      if (state.rafId) return;
+      state.rafId = requestAnimationFrame(() => {
+        _renderVisible(name);
+        state.rafId = null;
+      });
+    }, { passive: true });
+
+    return state;
+  }
+
+  /* ── Load data ── */
+  function load(name, data) {
+    const s = tables[name];
+    if (!s) return;
+    s.allData = Array.isArray(data) ? data : [];
+    s.filteredData = s.allData.slice();
+    if (s.loadingEl) s.loadingEl.style.display = 'none';
+    _refresh(name);
+  }
+
+  /* ── Filter ── */
+  function filter(name) {
+    const s = tables[name];
+    if (!s) return;
+    const term = (s.filterEl?.value || '').toLowerCase().trim();
+    if (!term) { s.filteredData = s.allData.slice(); }
+    else {
+      s.filteredData = s.allData.filter(row =>
+        s.cols.some(c => String(row[c.key] ?? '').toLowerCase().includes(term))
+      );
+    }
+    _refresh(name);
+  }
+
+  /* ── Sort ── */
+  function sort(name, key) {
+    const s = tables[name];
+    if (!s) return;
+    s.sortDir = s.sortKey === key ? -s.sortDir : 1;
+    s.sortKey = key;
+    const dir = s.sortDir;
+    s.filteredData.sort((a, b) =>
+      String(a[key] ?? '').localeCompare(String(b[key] ?? ''), undefined, { numeric: true }) * dir
+    );
+    // Update header sort indicators
+    s.headEl?.querySelectorAll('.vtable-head-cell').forEach(el => {
+      el.classList.remove('sort-asc', 'sort-desc');
+      if (el.dataset.col === key) el.classList.add(dir === 1 ? 'sort-asc' : 'sort-desc');
+    });
+    _renderVisible(name);
+  }
+
+  /* ── Toggle column visibility ── */
+  function toggleCol(name, ci, visible) {
+    const s = tables[name];
+    if (!s) return;
+    if (visible) s.hiddenCols.delete(ci); else s.hiddenCols.add(ci);
+    const headCells = s.headEl?.querySelectorAll('.vtable-head-cell');
+    if (headCells?.[ci]) headCells[ci].style.display = visible ? '' : 'none';
+    // Recalc totalW
+    s.totalW = s.cols.reduce((sum, c, i) => s.hiddenCols.has(i) ? sum : sum + (c.w || 100), 0);
+    if (s.headEl) s.headEl.style.minWidth = s.totalW + 'px';
+    if (s.bodyEl) s.bodyEl.style.minWidth = s.totalW + 'px';
+    s.lastStart = -1; // force re-render
+    _renderVisible(name);
+  }
+
+  /* ── Refresh after data change ── */
+  function _refresh(name) {
+    const s = tables[name];
+    if (!s) return;
+    const total = s.filteredData.length;
+    if (s.countEl)   s.countEl.textContent = `(${s.allData.length})`;
+    if (s.footerEl)  s.footerEl.textContent = total;
+
+    if (total === 0) {
+      if (s.bodyEl)  s.bodyEl.style.height = '0';
+      if (s.emptyEl) s.emptyEl.style.display = '';
+      return;
+    }
+    if (s.emptyEl) s.emptyEl.style.display = 'none';
+    if (s.bodyEl) {
+      s.bodyEl.style.height = (total * ROW_H) + 'px';
+      s.bodyEl.style.minWidth = s.totalW + 'px';
+    }
+    s.contEl.scrollTop = 0;
+    s.lastStart = -1;
+    _renderVisible(name);
+  }
+
+  /* ── Core virtual render ── */
+  function _renderVisible(name) {
+    const s = tables[name];
+    if (!s || !s.bodyEl) return;
+    const total = s.filteredData.length;
+    if (total === 0) return;
+
+    const scrollTop  = s.contEl.scrollTop;
+    const viewH      = s.contEl.clientHeight || MAX_H;
+    const start = Math.max(0, Math.floor(scrollTop / ROW_H) - BUFFER);
+    const end   = Math.min(total, Math.ceil((scrollTop + viewH) / ROW_H) + BUFFER);
+
+    if (start === s.lastStart) return; // no change
+    s.lastStart = start;
+
+    // Build fragment
+    const frag = document.createDocumentFragment();
+    for (let i = start; i < end; i++) {
+      const row = s.filteredData[i];
+      const rowEl = document.createElement('div');
+      const isSusp = _isSuspicious(row);
+      rowEl.className = 'vrow' + (isSusp ? ' suspicious' : '');
+      rowEl.style.cssText = `position:absolute;top:${i * ROW_H}px;left:0;right:0;min-width:${s.totalW}px`;
+
+      s.cols.forEach((col, ci) => {
+        if (s.hiddenCols.has(ci)) return;
+        const cell = document.createElement('div');
+        let cls = 'vcell ' + (col.cls || '');
+        if (ci === 0) cls += ' sticky-l';
+        if (ci === s.cols.length - 1) cls += ' sticky-r';
+        cell.className = cls.trim();
+        cell.style.minWidth = (col.w || 100) + 'px';
+        cell.style.width    = (col.w || 100) + 'px';
+
+        const val = row[col.key];
+        if (col.render) {
+          cell.innerHTML = col.render(val, row);
+        } else {
+          const text = val == null ? '—' : String(val);
+          cell.textContent = text.length > 55 ? text.slice(0, 55) + '…' : text;
+          if (text.length > 20) cell.title = text;
+        }
+        rowEl.appendChild(cell);
+      });
+
+      rowEl.addEventListener('click', () => openDrawer(name, row, i));
+      frag.appendChild(rowEl);
+    }
+
+    // Clear old absolutely-positioned rows (keep only new batch)
+    // We use absolute positioning so we just empty and refill
+    s.bodyEl.innerHTML = '';
+    s.bodyEl.appendChild(frag);
+  }
+
+  function _isSuspicious(row) {
+    return row.is_suspicious === true || row.is_suspicious === 1 ||
+           row.severity === 'critical' || row.severity === 'high';
+  }
+
+  /* ── CSV Export ── */
+  function exportCSV(name) {
+    const s = tables[name];
+    if (!s) return;
+    const cols = s.cols.filter((_, i) => !s.hiddenCols.has(i));
+    const hdr  = cols.map(c => `"${c.label}"`).join(',');
+    const rows = s.filteredData.map(row =>
+      cols.map(c => `"${String(row[c.key] ?? '').replace(/"/g,'""')}"`).join(',')
+    );
+    const blob = new Blob(['\uFEFF' + [hdr, ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${name}_export.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function toggleColPanel(name, btn) {
+    const panel = document.getElementById(name + '_colPanel');
+    if (!panel) return;
+    document.querySelectorAll('.col-toggle-panel.open').forEach(p => { if (p !== panel) p.classList.remove('open'); });
+    panel.classList.toggle('open');
+    event?.stopPropagation();
+  }
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.col-toggle-panel.open').forEach(p => p.classList.remove('open'));
+  });
+
+  return { register, load, filter, sort, exportCSV, toggleColPanel, toggleCol };
+})();
+
+/* ═══════════════════════════════════════════════
+   BUILD TABLE HTML STRUCTURE
+═══════════════════════════════════════════════ */
+function buildTableHTML(name) {
+  return `
+    <div class="vtable-wrap" id="${name}_wrap">
+      <div class="vtable-container" id="${name}_container" style="max-height:${380}px">
+        <div class="vtable-head" id="${name}_head"></div>
+        <div style="position:relative;overflow:hidden" id="${name}_body_wrapper">
+          <div class="vtable-loading" id="${name}_loading"><i class="fa-solid fa-spinner fa-spin"></i> جاري التحميل...</div>
+          <div class="vtable-empty" id="${name}_empty" style="display:none"><i class="fa-solid fa-inbox"></i><span>لا توجد بيانات</span></div>
+          <div class="vtable-body" id="${name}_body" style="position:relative"></div>
+        </div>
+      </div>
+      <div class="vtable-footer">
+        <span>إجمالي: <span class="shown" id="${name}_footer_shown">0</span></span>
+        <span style="font-size:0.55rem;color:var(--t2)" id="${name}_filter_info"></span>
+      </div>
+      <div class="scroll-hint"><i class="fa-solid fa-arrows-left-right"></i>&nbsp;مرر أفقياً • اضغط صف للتفاصيل</div>
+    </div>`;
+}
+
+function buildSectionHTML(cfg) {
+  const { id, title, icon, iconCls, count, hasExport } = cfg;
+  return `
+    <section id="${id}" class="section raw-section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon ${iconCls}"><i class="fa-solid ${icon}"></i></div>
+          <span class="section-name">${title}</span>
+          <span class="row-count" id="${id}Count">(0)</span>
+        </div>
+        <div class="section-controls">
+          <div class="filter-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="${id}Filter" class="filter-input" placeholder="فلترة..." oninput="VT.filter('${id}')">
+          </div>
+          <div class="col-toggle-wrap">
+            <button class="btn-sm" onclick="VT.toggleColPanel('${id}',this)"><i class="fa-solid fa-columns"></i></button>
+            <div class="col-toggle-panel" id="${id}_colPanel"></div>
+          </div>
+          ${hasExport !== false ? `<button class="btn-sm" onclick="VT.exportCSV('${id}')"><i class="fa-solid fa-file-export"></i></button>` : ''}
+        </div>
+      </div>
+      ${id === 'timeline' ? `<div class="timeline-visual"><div class="timeline-visual-title"><i class="fa-solid fa-project-diagram"></i> العرض البياني</div><div class="timeline-track" id="timelineTrack"></div></div>` : ''}
+      ${buildTableHTML(id)}
+    </section>`;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION + TABLE DEFINITIONS
+═══════════════════════════════════════════════ */
+const SECTIONS = [
+  { id:'processes',        title:'العمليات',                    icon:'fa-gears',            iconCls:'icon-ice' },
+  { id:'network',          title:'اتصالات الشبكة',               icon:'fa-network-wired',    iconCls:'icon-fg' },
+  { id:'dlls',             title:'المكتبات (DLL)',                icon:'fa-cubes',            iconCls:'icon-amber' },
+  { id:'services',         title:'الخدمات',                     icon:'fa-gear',             iconCls:'icon-violet' },
+  { id:'handles',          title:'المقابض (Handles)',            icon:'fa-key',              iconCls:'icon-ice' },
+  { id:'registry',         title:'مفاتيح السجل',                 icon:'fa-database',         iconCls:'icon-amber' },
+  { id:'autoruns',         title:'بدء التشغيل التلقائي',          icon:'fa-play',             iconCls:'icon-fg' },
+  { id:'entropy',          title:'مناطق Entropy',               icon:'fa-chart-line',       iconCls:'icon-violet' },
+  { id:'strings',          title:'نصوص مشبوهة',                  icon:'fa-font',             iconCls:'icon-amber' },
+  { id:'vad',              title:'مناطق VAD',                   icon:'fa-layer-group',      iconCls:'icon-cyan' },
+  { id:'threads',          title:'الخيوط',                      icon:'fa-stream',           iconCls:'icon-ice' },
+  { id:'crypto',           title:'مواد تشفير',                   icon:'fa-lock',             iconCls:'icon-amber' },
+  { id:'modscan',          title:'الوحدات المخفية (ModScan)',     icon:'fa-eye-slash',        iconCls:'icon-violet' },
+  { id:'filescan',         title:'ملفات الذاكرة (FileScan)',      icon:'fa-folder-open',      iconCls:'icon-cyan' },
+  { id:'yarascan',         title:'مطابقات YARA',                 icon:'fa-microscope',       iconCls:'icon-pink' },
+  { id:'mbrscan',          title:'فحص Bootkit',                 icon:'fa-hard-drive',       iconCls:'icon-danger' },
+  { id:'privileges',       title:'صلاحيات العمليات',             icon:'fa-user-lock',        iconCls:'icon-danger' },
+  { id:'mft',              title:'جدول الملفات الرئيسي (MFT)',   icon:'fa-file-invoice',     iconCls:'icon-cyan' },
+  { id:'idt',              title:'IDT (Interrupt Descriptor)',   icon:'fa-microchip',        iconCls:'icon-violet' },
+  { id:'gdt',              title:'GDT (Global Descriptor)',      icon:'fa-memory',           iconCls:'icon-violet' },
+  { id:'shimcache',        title:'ShimCache',                   icon:'fa-clock-rotate-left',iconCls:'icon-cyan' },
+  { id:'userassist',       title:'UserAssist',                  icon:'fa-user-clock',       iconCls:'icon-pink' },
+  { id:'modules',          title:'Kernel Modules',              icon:'fa-cube',             iconCls:'icon-violet' },
+  { id:'callbacks',        title:'System Callbacks',            icon:'fa-phone-volume',     iconCls:'icon-danger' },
+  { id:'ssdt',             title:'SSDT Hooks',                  icon:'fa-anchor',           iconCls:'icon-danger' },
+  { id:'drivers',          title:'Kernel Drivers',              icon:'fa-car',              iconCls:'icon-amber' },
+  { id:'timers',           title:'Kernel Timers',               icon:'fa-hourglass',        iconCls:'icon-cyan' },
+  { id:'scheduled_tasks',  title:'Scheduled Tasks',             icon:'fa-calendar-check',   iconCls:'icon-fg' },
+  { id:'dns_cache',        title:'DNS Cache',                   icon:'fa-globe',            iconCls:'icon-ice' },
+  { id:'arp_cache',        title:'ARP Cache',                   icon:'fa-network-wired',    iconCls:'icon-amber' },
+  { id:'env_vars',         title:'Environment Variables',       icon:'fa-terminal',         iconCls:'icon-violet' },
+];
+
+const TABLE_COLS = {
+  processes: [
+    { key:'pid',           label:'PID',          w:65,  cls:'vcell-ice' },
+    { key:'name',          label:'الاسم',         w:140, cls:'vcell-t0' },
+    { key:'ppid',          label:'PPID',          w:65 },
+    { key:'offset',        label:'Offset',        w:140, cls:'vcell-violet' },
+    { key:'threads_count', label:'Threads',       w:70,  cls:'vcell-ice' },
+    { key:'handles_count', label:'Handles',       w:70,  cls:'vcell-ice' },
+    { key:'session_id',    label:'Session',       w:65 },
+    { key:'wow64',         label:'Arch',          w:70,  render: v => v ? '<span style="color:var(--amber);font-size:.62rem">32-bit</span>' : '<span style="color:var(--t2);font-size:.62rem">64-bit</span>' },
+    { key:'path',          label:'المسار',        w:220 },
+    { key:'create_time',   label:'وقت البدء',     w:160, cls:'vcell-fg' },
+    { key:'exit_time',     label:'وقت الخروج',    w:160, cls:'vcell-amber' },
+    { key:'command_line',  label:'الأوامر',        w:240 },
+    { key:'is_suspicious', label:'مشبوه',         w:75,  render: v => yesNo(v) },
+  ],
+  network: [
+    { key:'pid',           label:'PID',           w:65,  cls:'vcell-ice' },
+    { key:'local',         label:'المحلي',         w:190 },
+    { key:'remote',        label:'البعيد',         w:190, cls:'vcell-amber' },
+    { key:'protocol',      label:'البروتوكول',     w:85 },
+    { key:'state',         label:'الحالة',         w:120 },
+    { key:'create_time',   label:'وقت الاتصال',    w:165, cls:'vcell-fg' },
+    { key:'is_suspicious', label:'مشبوه',          w:75,  render: v => yesNo(v) },
+  ],
+  dlls: [
+    { key:'pid',           label:'PID',           w:65,  cls:'vcell-ice' },
+    { key:'dll_name',      label:'الاسم',          w:170, cls:'vcell-t0' },
+    { key:'path',          label:'المسار',         w:290 },
+    { key:'is_unsigned',   label:'غير موقعة',      w:90,  render: v => yesNo(v) },
+    { key:'is_suspicious', label:'مشبوه',          w:75,  render: v => yesNo(v) },
+  ],
+  services: [
+    { key:'name',          label:'الاسم',          w:130, cls:'vcell-ice' },
+    { key:'display_name',  label:'الاسم المعروض',   w:190, cls:'vcell-t0' },
+    { key:'state',         label:'الحالة',          w:85,  cls:'vcell-amber' },
+    { key:'start_type',    label:'البدء',           w:110 },
+    { key:'path',          label:'المسار',          w:290 },
+    { key:'is_suspicious', label:'مشبوه',           w:75,  render: v => yesNo(v) },
+  ],
+  handles: [
+    { key:'pid',           label:'PID',            w:65,  cls:'vcell-ice' },
+    { key:'type',          label:'النوع',           w:120, cls:'vcell-t0' },
+    { key:'name',          label:'الاسم',           w:260 },
+    { key:'access_mask',   label:'الصلاحيات',       w:120, cls:'vcell-violet' },
+    { key:'is_sensitive',  label:'حساس',            w:75,  render: v => yesNo(v) },
+    { key:'is_suspicious', label:'مشبوه',           w:75,  render: v => yesNo(v) },
+  ],
+  registry: [
+    { key:'pid',           label:'PID',            w:65,  cls:'vcell-ice' },
+    { key:'path',          label:'المسار',          w:290, cls:'vcell-violet' },
+    { key:'value_name',    label:'القيمة',          w:160, cls:'vcell-t0' },
+    { key:'value_data',    label:'البيانات',         w:210, cls:'vcell-amber' },
+    { key:'is_suspicious', label:'مشبوه',           w:75,  render: v => yesNo(v) },
+  ],
+  autoruns: [
+    { key:'name',          label:'الاسم',           w:160, cls:'vcell-t0' },
+    { key:'type',          label:'النوع',            w:140, cls:'vcell-amber' },
+    { key:'path',          label:'المسار',           w:290 },
+    { key:'company',       label:'الشركة',           w:140, cls:'vcell-violet' },
+    { key:'enabled',       label:'الحالة',           w:75,  render: v => v ? '<span style="color:var(--fg);font-size:.62rem">مفعل</span>' : '—' },
+    { key:'is_suspicious', label:'مشبوه',            w:75,  render: v => yesNo(v) },
+  ],
+  entropy: [
+    { key:'pid',           label:'PID',             w:65,  cls:'vcell-ice' },
+    { key:'base_address',  label:'العنوان',           w:170, cls:'vcell-violet' },
+    { key:'entropy',       label:'Entropy',           w:95,  cls:'vcell-amber' },
+    { key:'size',          label:'الحجم',             w:95 },
+    { key:'is_suspicious', label:'مشبوه',             w:75,  render: v => yesNo(v) },
+  ],
+  strings: [
+    { key:'pid',     label:'PID',       w:65,  cls:'vcell-ice' },
+    { key:'value',   label:'القيمة',    w:310, cls:'vcell-amber' },
+    { key:'address', label:'العنوان',   w:170, cls:'vcell-violet' },
+    { key:'severity',label:'الخطورة',   w:95,  render: v => badge(v) },
+  ],
+  vad: [
+    { key:'pid',           label:'PID',      w:65,  cls:'vcell-ice' },
+    { key:'process_name',  label:'العملية',  w:140, cls:'vcell-t0' },
+    { key:'start',         label:'البداية',  w:150, cls:'vcell-violet' },
+    { key:'end',           label:'النهاية',  w:150, cls:'vcell-violet' },
+    { key:'tag',           label:'Tag',      w:105, cls:'vcell-cyan' },
+    { key:'protection',    label:'الحماية',  w:130 },
+    { key:'type',          label:'النوع',    w:105 },
+  ],
+  threads: [
+    { key:'pid',              label:'PID',      w:65,  cls:'vcell-ice' },
+    { key:'tid',              label:'TID',      w:65,  cls:'vcell-cyan' },
+    { key:'process_name',     label:'العملية',  w:140, cls:'vcell-fg' },
+    { key:'start_address',    label:'البداية',  w:170, cls:'vcell-violet' },
+    { key:'win32_start_addr', label:'Win32',    w:170, cls:'vcell-amber' },
+    { key:'state',            label:'الحالة',   w:95 },
+    { key:'priority',         label:'الأولوية', w:85,  cls:'vcell-amber' },
+  ],
+
+  crypto: [
+    { key:'key_type', label:'النوع',    w:140, cls:'vcell-cyan' },
+    { key:'location', label:'الموقع',   w:210, cls:'vcell-fg' },
+    { key:'value',    label:'القيمة',   w:260, cls:'vcell-amber' },
+    { key:'severity', label:'الخطورة',  w:95,  render: v => badge(v) },
+  ],
+  modscan: [
+    { key:'offset', label:'Offset',  w:140, cls:'vcell-fg' },
+    { key:'name',   label:'الاسم',   w:210, cls:'vcell-violet' },
+    { key:'base',   label:'Base',    w:140, cls:'vcell-cyan' },
+    { key:'size',   label:'الحجم',   w:95,  cls:'vcell-amber' },
+    { key:'path',   label:'المسار',  w:290 },
+  ],
+  filescan: [
+    { key:'offset', label:'Offset',  w:140, cls:'vcell-fg' },
+    { key:'name',   label:'الاسم',   w:290, cls:'vcell-cyan' },
+    { key:'type',   label:'النوع',   w:110 },
+  ],
+  yarascan: [
+    { key:'rule',      label:'القاعدة',  w:170, cls:'vcell-pink' },
+    { key:'component', label:'المكون',   w:170, cls:'vcell-amber' },
+    { key:'offset',    label:'Offset',   w:140, cls:'vcell-fg' },
+    { key:'data',      label:'البيانات', w:260, cls:'vcell-cyan' },
+  ],
+  mbrscan: [
+    { key:'offset',    label:'Offset',    w:140, cls:'vcell-fg' },
+    { key:'signature', label:'التوقيع',   w:170, cls:'vcell-danger' },
+    { key:'stage',     label:'المرحلة',   w:140, cls:'vcell-amber' },
+  ],
+  privileges: [
+    { key:'pid',         label:'PID',       w:65,  cls:'vcell-ice' },
+    { key:'process',     label:'العملية',   w:160, cls:'vcell-t0' },
+    { key:'privilege',   label:'الصلاحية',  w:210, cls:'vcell-amber' },
+    { key:'attributes',  label:'الحالة',    w:120, cls:'vcell-fg' },
+    { key:'description', label:'الوصف',     w:260 },
+  ],
+  mft: [
+    { key:'offset',  label:'Offset',         w:130, cls:'vcell-fg' },
+    { key:'record',  label:'Record',         w:95,  cls:'vcell-ice' },
+    { key:'path',    label:'المسار',         w:290, cls:'vcell-t0' },
+    { key:'created', label:'تاريخ الإنشاء',  w:170, cls:'vcell-violet' },
+    { key:'link',    label:'Link',           w:95 },
+  ],
+  idt: [
+    { key:'index',   label:'Index',   w:85,  cls:'vcell-ice' },
+    { key:'address', label:'العنوان', w:170, cls:'vcell-violet' },
+    { key:'module',  label:'الوحدة',  w:170, cls:'vcell-fg' },
+    { key:'section', label:'Section', w:130 },
+  ],
+  gdt: [
+    { key:'selector', label:'Selector', w:110, cls:'vcell-ice' },
+    { key:'base',     label:'Base',     w:170, cls:'vcell-violet' },
+    { key:'limit',    label:'Limit',    w:110, cls:'vcell-amber' },
+    { key:'type',     label:'النوع',    w:160, cls:'vcell-t0' },
+  ],
+  shimcache: [
+    { key:'path',     label:'المسار',         w:370, cls:'vcell-t0' },
+    { key:'modified', label:'تاريخ التعديل',   w:170, cls:'vcell-violet' },
+    { key:'size',     label:'الحجم',           w:95,  cls:'vcell-ice' },
+  ],
+  userassist: [
+    { key:'path',     label:'البرنامج',          w:370, cls:'vcell-t0' },
+    { key:'count',    label:'مرات التشغيل',       w:130, cls:'vcell-ice' },
+    { key:'last_run', label:'آخر تشغيل',          w:170, cls:'vcell-violet' },
+  ],
+  modules: [
+    { key:'name',    label:'الاسم',   w:210, cls:'vcell-violet' },
+    { key:'address', label:'العنوان', w:170, cls:'vcell-cyan' },
+    { key:'size',    label:'الحجم',   w:95,  cls:'vcell-ice' },
+    { key:'path',    label:'المسار',  w:310 },
+  ],
+  callbacks: [
+    { key:'type',     label:'النوع',     w:170, cls:'vcell-amber' },
+    { key:'callback', label:'Callback',  w:290, cls:'vcell-fg' },
+    { key:'module',   label:'الوحدة',    w:170, cls:'vcell-violet' },
+  ],
+  ssdt: [
+    { key:'index',   label:'Index',    w:85,  cls:'vcell-ice' },
+    { key:'service', label:'الوظيفة',  w:230, cls:'vcell-t0' },
+    { key:'address', label:'العنوان',  w:170, cls:'vcell-violet' },
+    { key:'module',  label:'الوحدة',   w:210, cls:'vcell-fg' },
+  ],
+  drivers: [
+    { key:'name',  label:'الاسم',     w:170, cls:'vcell-t0' },
+    { key:'base',  label:'Base Addr', w:170, cls:'vcell-violet' },
+    { key:'size',  label:'الحجم',     w:95,  cls:'vcell-ice' },
+    { key:'path',  label:'المسار',    w:310 },
+  ],
+  timers: [
+    { key:'offset',   label:'Offset',    w:140, cls:'vcell-fg' },
+    { key:'timer',    label:'Timer',     w:170, cls:'vcell-ice' },
+    { key:'module',   label:'الوحدة',    w:170, cls:'vcell-violet' },
+    { key:'due_time', label:'الاستحقاق', w:140, cls:'vcell-amber' },
+    { key:'period',   label:'الدورة',    w:110 },
+  ],
+  scheduled_tasks: [
+    { key:'task_name', label:'المهمة',  w:260, cls:'vcell-t0' },
+    { key:'state',     label:'الحالة',  w:95,  render: v => v==='Running'?`<span style="color:var(--fg)">Running</span>`:v||'—' },
+    { key:'command',   label:'الأمر',   w:310, cls:'vcell-fg' },
+    { key:'trigger',   label:'المحفز',  w:160 },
+    { key:'author',    label:'المؤلف',  w:160, cls:'vcell-violet' },
+  ],
+  dns_cache: [
+    { key:'name',        label:'السجل (Record)', w:260, cls:'vcell-ice' },
+    { key:'data',        label:'البيانات',       w:210, cls:'vcell-amber' },
+    { key:'record_type', label:'النوع',          w:85 },
+    { key:'ttl',         label:'TTL',            w:85,  cls:'vcell-violet' },
+  ],
+  arp_cache: [
+    { key:'ip_address',  label:'IP Address',  w:150, cls:'vcell-fg' },
+    { key:'mac_address', label:'MAC Address', w:170, cls:'vcell-amber' },
+    { key:'type',        label:'النوع',       w:110 },
+    { key:'interface',   label:'الواجهة',     w:130 },
+  ],
+  env_vars: [
+    { key:'key',   label:'المتغير', w:210, cls:'vcell-violet', render: v => `<b>${v||'—'}</b>` },
+    { key:'value', label:'القيمة',  w:410, cls:'vcell-t0' },
+  ],
+  hidden: [
+    { key:'pid',              label:'PID',             w:65,  cls:'vcell-ice' },
+    { key:'name',             label:'الاسم',           w:160, cls:'vcell-danger' },
+    { key:'ppid',             label:'PPID',            w:65,  cls:'vcell-fg' },
+    { key:'detection_method', label:'طريقة الاكتشاف',  w:210, cls:'vcell-amber' },
+    { key:'severity',         label:'الخطورة',         w:95,  render: v => badge(v) },
+  ],
+};
+
+/* ═══════════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════════ */
+function badge(sev) {
+  const map = { critical:'badge-critical', high:'badge-high', medium:'badge-medium', low:'badge-low', success:'badge-success', error:'badge-error' };
+  const cls = map[(sev||'').toLowerCase()] || 'badge-low';
+  return `<span class="badge ${cls}">${sev||'—'}</span>`;
+}
+function yesNo(v) {
+  return v
+    ? `<span class="flag-yes"><i class="fa-solid fa-circle-dot" style="font-size:.5rem"></i> نعم</span>`
+    : `<span class="flag-no">—</span>`;
+}
+function scrollToSec(id) { document.getElementById(id)?.scrollIntoView({ behavior:'smooth', block:'start' }); }
+
+/* ═══════════════════════════════════════════════
+   DRAWER
+═══════════════════════════════════════════════ */
+function openDrawer(tableName, row, index) {
+  const title = document.getElementById('drawerTitle');
+  const body  = document.getElementById('drawerBody');
+  title.textContent = `تفاصيل الصف #${index + 1}`;
+
+  const isSusp = row.is_suspicious === true || row.is_suspicious === 1;
+  let html = '';
+  if (isSusp) {
+    html += `<div class="drawer-suspicious-banner"><i class="fa-solid fa-triangle-exclamation"></i> هذا الصف يحتوي على مؤشر تهديد</div>`;
+  }
+
+  // Ordered keys: primary first
+  const primary = ['pid','name','ppid','process_name','severity'];
+  const keys = Object.keys(row);
+  const ordered = [...primary.filter(k => keys.includes(k)), ...keys.filter(k => !primary.includes(k))];
+
+  // Group into sections
+  const networkKeys = ['local','remote','protocol','state','local_address','remote_address','local_port','remote_port'];
+  const timeKeys    = ['create_time','exit_time','timestamp','last_run','modified'];
+  const flagKeys    = ['is_suspicious','is_unsigned','is_sensitive','is_hidden'];
+  const securityKeys= ['severity','confidence','risk_score','detection_method'];
+
+  let sections = { base:[], network:[], time:[], security:[], other:[] };
+  ordered.forEach(k => {
+    if (flagKeys.includes(k) || securityKeys.includes(k)) sections.security.push(k);
+    else if (networkKeys.includes(k)) sections.network.push(k);
+    else if (timeKeys.includes(k)) sections.time.push(k);
+    else if (primary.includes(k)) sections.base.push(k);
+    else sections.other.push(k);
+  });
+
+  function renderSection(label, ks) {
+    if (!ks.length) return '';
+    let s = `<div class="drawer-section-label">${label}</div>`;
+    ks.forEach(k => {
+      const val = row[k];
+      if (val === undefined || val === null || val === '') return;
+      let displayVal = String(val);
+      let valClass = '';
+      if (flagKeys.includes(k)) {
+        displayVal = val ? '⚠ نعم — مشبوه' : '✓ لا';
+        valClass = val ? 'flag-danger' : 'flag-ok';
+      } else if (k === 'severity') {
+        valClass = val==='critical'||val==='high' ? 'flag-danger' : val==='medium' ? 'flag-amber' : 'flag-ok';
+      }
+      const keyLabel = k.replace(/_/g,' ').replace(/\b\w/g, l => l.toUpperCase());
+      s += `<div class="drawer-row">
+        <div class="drawer-key">${keyLabel}</div>
+        <div class="drawer-val ${valClass}">${displayVal}</div>
+      </div>`;
+    });
+    return s;
+  }
+
+  html += renderSection('معلومات أساسية', sections.base);
+  html += renderSection('معلومات الشبكة', sections.network);
+  html += renderSection('التوقيت', sections.time);
+  html += renderSection('الأمان والكشف', sections.security);
+  html += renderSection('تفاصيل إضافية', sections.other);
+
+  body.innerHTML = html;
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+}
+
+function closeDrawer() {
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+/* ═══════════════════════════════════════════════
+   VIEW SWITCHER
+═══════════════════════════════════════════════ */
+function switchView(view) {
+  document.querySelectorAll('.raw-section').forEach(s => s.classList.toggle('hidden', view !== 'raw'));
+  document.getElementById('detectionSections').classList.toggle('hidden', view !== 'detection');
+  document.getElementById('nav-raw').classList.toggle('hidden', view !== 'raw');
+  document.getElementById('nav-detection').classList.toggle('hidden', view !== 'detection');
+  document.getElementById('btn-raw').className = view==='raw' ? 'toggle-btn active-raw' : 'toggle-btn inactive';
+  document.getElementById('btn-detection').className = view==='detection' ? 'toggle-btn active-detection' : 'toggle-btn inactive';
+}
+
+/* ═══════════════════════════════════════════════
+   ADVANCED DETECTION TABLES
+═══════════════════════════════════════════════ */
+const ADVANCED_TABLES = [
+  { id:'rootkit',     title:'👑 Rootkit & Kernel Threats',     color:'#dc2626', key:'rootkit_indicators',          cols:[{k:'pid',l:'PID',w:65},{k:'process_name',l:'العملية',w:130},{k:'indicator_type',l:'التقنية',w:150},{k:'description',l:'التفاصيل',w:260},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'inject',      title:'💉 Code Injection',              color:'#fbbf24', key:'injection_indicators',         cols:[{k:'pid',l:'PID',w:65},{k:'target_process_name',l:'الهدف',w:150},{k:'injection_type',l:'التقنية',w:150},{k:'description',l:'الوصف',w:350},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'masq',        title:'🎭 Masquerading',                color:'#d946ef', key:'masquerading_indicators',      cols:[{k:'pid',l:'PID',w:65},{k:'process_name',l:'العملية',w:150},{k:'indicator_type',l:'التقنية',w:160},{k:'description',l:'الوصف',w:300},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'c2',          title:'🌐 C2 & Network Behavior',       color:'#f97316', key:'c2_indicators',                cols:[{k:'pid',l:'PID',w:65},{k:'process_name',l:'العملية',w:150},{k:'indicator_type',l:'النمط',w:150},{k:'description',l:'الوصف',w:300},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'persist',     title:'🔄 Persistence',                 color:'#a78bfa', key:'persistence_indicators',       cols:[{k:'indicator_type',l:'التقنية',w:150},{k:'location',l:'الموقع',w:210},{k:'command',l:'الأمر',w:260},{k:'description',l:'الوصف',w:250},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'ps',          title:'⌨️ PowerShell Attacks',         color:'#f87171', key:'powershell_threats',           cols:[{k:'pid',l:'PID',w:65},{k:'threat_type',l:'النوع',w:170},{k:'decoded_content',l:'Decoded',w:310},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'ransom',      title:'🔒 Ransomware',                  color:'#ef4444', key:'ransomware_indicators',        cols:[{k:'pid',l:'PID',w:65},{k:'process_name',l:'العملية',w:130},{k:'ransomware_family',l:'العائلة',w:130},{k:'description',l:'الوصف',w:300},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'lateral',     title:'🚪 Lateral Movement',            color:'#f59e0b', key:'lateral_movement_indicators',  cols:[{k:'pid',l:'PID',w:65},{k:'indicator_type',l:'التقنية',w:150},{k:'target_ip',l:'الهدف',w:130},{k:'description',l:'الوصف',w:290},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'privesc',     title:'🔼 Privilege Escalation',        color:'#ec4899', key:'privilege_escalation_indicators',cols:[{k:'pid',l:'PID',w:65},{k:'process_name',l:'العملية',w:150},{k:'indicator_type',l:'التقنية',w:160},{k:'description',l:'الوصف',w:310},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'evasion',     title:'🛡️ Defense Evasion',            color:'#8b5cf6', key:'defense_evasion_indicators',   cols:[{k:'pid',l:'PID',w:65},{k:'indicator_type',l:'التقنية',w:160},{k:'description',l:'الوصف',w:300},{k:'command',l:'الأمر',w:210},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'exfil',       title:'📤 Data Exfiltration',           color:'#ef4444', key:'exfiltration_indicators',      cols:[{k:'pid',l:'PID',w:65},{k:'process_name',l:'العملية',w:150},{k:'destination',l:'الوجهة',w:160},{k:'description',l:'الوصف',w:300},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+  { id:'anomaly',     title:'⚠️ General Anomalies',           color:'#fb923c', key:'process_anomalies',             cols:[{k:'pid',l:'PID',w:65},{k:'process_name',l:'العملية',w:150},{k:'anomaly_type',l:'النوع',w:130},{k:'description',l:'الوصف',w:260},{k:'severity',l:'الخطورة',w:95,badge:true}]},
+];
+
+function buildAdvancedSection(data) {
+  const container = document.getElementById('advancedContent');
+  container.innerHTML = '';
+  ADVANCED_TABLES.forEach(def => {
+    const rows = data[def.key] || [];
+    const totalW = def.cols.reduce((s,c) => s+c.w, 0);
+    const div = document.createElement('div');
+    div.className = 'det-section';
+    div.innerHTML = `
+      <div class="det-section-title" style="color:${def.color}">
+        ${def.title} <span class="row-count">(${rows.length})</span>
+      </div>
+      <div class="vtable-wrap">
+        <div style="overflow:auto;max-height:280px">
+          <div class="vtable-head" style="min-width:${totalW}px">
+            ${def.cols.map(c=>`<div class="vtable-head-cell" style="min-width:${c.w}px;width:${c.w}px">${c.l}</div>`).join('')}
+          </div>
+          <div style="position:relative;min-height:${Math.min(rows.length,20)*36}px">
+            ${rows.length===0
+              ? `<div class="vtable-empty"><i class="fa-solid fa-inbox"></i><span>لا توجد بيانات</span></div>`
+              : rows.map((row,ri) => `
+                <div class="vrow" style="position:relative;min-width:${totalW}px" onclick="openDrawer('_adv',${JSON.stringify(row).replace(/"/g,'&quot;')},${ri})">
+                  ${def.cols.map(c => {
+                    const v = row[c.k] ?? '—';
+                    return c.badge
+                      ? `<div class="vcell" style="min-width:${c.w}px;width:${c.w}px">${badge(v)}</div>`
+                      : `<div class="vcell" style="min-width:${c.w}px;width:${c.w}px" title="${v}">${String(v).slice(0,50)}</div>`;
+                  }).join('')}
+                </div>`).join('')}
+          </div>
+        </div>
+        <div class="vtable-footer"><span>إجمالي: <span class="shown">${rows.length}</span></span></div>
+        <div class="scroll-hint"><i class="fa-solid fa-arrows-left-right"></i>&nbsp;مرر أفقياً</div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   TIMELINE
+═══════════════════════════════════════════════ */
+function buildTimeline(events) {
+  const track = document.getElementById('timelineTrack');
+  if (!track || !events.length) return;
+  track.innerHTML = '';
+  const sorted = [...events].sort((a,b) => new Date(a.timestamp||0)-new Date(b.timestamp||0)).slice(0,20);
+  const typeColors = { process:'#00ff88', network:'#22d3ee', powershell:'#ff3b3b', ransomware:'#ff8c00', registry:'#a78bfa', file:'#fbbf24' };
+  sorted.forEach((ev,i) => {
+    const sev = (ev.severity||'low').toLowerCase();
+    const t   = (ev.event_type||'').toLowerCase();
+    const color = typeColors[Object.keys(typeColors).find(k=>t.includes(k))||''] || '#7af0ff';
+    if (i>0) { const l=document.createElement('div'); l.className='tl-connector'; l.innerHTML='<div class="tl-line"></div>'; track.appendChild(l); }
+    const time = (() => { try { return new Date(ev.timestamp).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); } catch { return ev.timestamp?.split(' ')[1]||'—'; } })();
+    const n=document.createElement('div'); n.className='tl-event';
+    n.innerHTML=`<div class="tl-dot tl-dot-${sev}"></div><div class="tl-card"><div class="tl-time">${time}</div><div class="tl-type" style="color:${color}">${ev.event_type||'—'}</div><div class="tl-desc" title="${ev.event||''}">${(ev.event||'').slice(0,25)||'—'}</div></div>`;
+    track.appendChild(n);
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   RECOMMENDATIONS
+═══════════════════════════════════════════════ */
+const RECS = {
+  critical: ['عزل الجهاز فوراً من الشبكة','تغيير كلمات مرور جميع الحسابات','مراجعة سجلات الأمان','إبلاغ فريق الأمن السيبراني فوراً'],
+  high:     ['مراجعة العمليات المشبوهة فوراً','إجراء فحص كامل للنظام','مراقبة الاتصالات الشبكية'],
+  medium:   ['مراقبة مستمرة للنظام','فحص الملفات المشبوهة','تحديث برامج الأمان'],
+  low:      ['تدوين الملاحظات للمتابعة','مراقبة النشاط المستقبلي'],
+};
+
+function updateRecommendations(riskLevel, ts) {
+  const sec  = document.getElementById('recommendationsSection');
+  const list = document.getElementById('recommendationsList');
+  if (!ts?.total_indicators) { sec.classList.add('hidden'); return; }
+  sec.classList.remove('hidden');
+  const risk = (riskLevel||'low').toLowerCase();
+  list.innerHTML = (RECS[risk]||RECS.low).map(r =>
+    `<li class="rec-item"><i class="fa-solid fa-check-circle"></i><span>${r}</span></li>`
+  ).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   MISC
+═══════════════════════════════════════════════ */
+function redirectToCorrelation() {
+  const id = window.location.pathname.split('/').pop();
+  if (id) window.location.href = `/correlation.html?analysis_id=${id}`;
+}
+function exportAllData() {
+  const id = window.location.pathname.split('/').pop();
+  if (id) window.open(`/report/${id}`, '_blank');
+}
+
+/* ═══════════════════════════════════════════════
+   INIT — BUILD DOM THEN REGISTER TABLES
+═══════════════════════════════════════════════ */
+function initAll() {
+  // Build raw sections
+  const rawContainer = document.getElementById('rawSections');
+  rawContainer.innerHTML = SECTIONS
+    .filter(s => s.id !== 'hidden')
+    .map(s => buildSectionHTML(s))
+    .join('');
+
+  // Build hidden table inside detection section
+  document.getElementById('hidden_vtable').innerHTML = buildTableHTML('hidden');
+
+  // Register all tables
+  Object.entries(TABLE_COLS).forEach(([name, cols]) => {
+    VT.register(name, cols);
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   DATA LOADER
+═══════════════════════════════════════════════ */
+const analysisId = window.location.pathname.split('/').pop();
+document.getElementById('analysisId').textContent = `ID: ${analysisId}`;
+
+async function loadAnalysis() {
+  const alertBox  = document.getElementById('alertBox');
+  const alertText = document.getElementById('alertText');
+  try {
+    alertBox.className = 'alert alert-loading';
+    alertText.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري تحميل بيانات التحليل...';
+
+    const res  = await fetch(`/analyzer/result/${analysisId}`);
+    if (!res.ok) throw new Error(`خطأ في الخادم: ${res.status}`);
+    const data = await res.json();
+
+    // --- META ---
+    document.getElementById('fileName').textContent  = data.metadata?.source_file || data.original_filename || '—';
+    document.getElementById('scanName').textContent   = data.scan_name || '—';
+    document.getElementById('analysisTime').textContent = data.metadata?.timestamp ? new Date(data.metadata.timestamp).toLocaleString('ar-SA') : '—';
+
+    const statusEl = document.getElementById('status');
+    statusEl.textContent  = data.status || '—';
+    statusEl.className    = `badge ${data.status==='success' ? 'badge-success' : 'badge-error'}`;
+    document.getElementById('duration').textContent = data.metadata?.duration_seconds ? `${data.metadata.duration_seconds.toFixed(2)} ث` : '—';
+
+    const ts         = data.threat_summary || {};
+    const riskLevel  = ts.risk_level || data.risk_level || 'unknown';
+    const score      = ts.overall_risk_score || data.overall_risk_score || 0;
+    const riskColors = { critical:'var(--danger)', high:'var(--amber)', medium:'var(--ice)', low:'var(--fg)', unknown:'var(--t1)' };
+
+    document.getElementById('totalIndicators').textContent = ts.total_indicators || 0;
+    document.getElementById('riskLevel').textContent       = riskLevel;
+    document.getElementById('riskLevel').style.color       = riskColors[riskLevel] || 'var(--t1)';
+    document.getElementById('overallScore').textContent    = score;
+    document.getElementById('meterFill').style.width       = Math.min(100, score) + '%';
+
+    updateRecommendations(riskLevel, ts);
+
+    // --- NORMALIZE DATA ---
+    const networkData = (data.network_connections||[]).map(n => ({
+      ...n, local:`${n.local_address||''}:${n.local_port||''}`, remote:`${n.remote_address||''}:${n.remote_port||''}`
+    }));
+    const registryData = (data.registry_keys||data.registry||[]).map(k => ({
+      ...k, path:k.path||k.key||'', value_data:k.value_data||k.data||''
+    }));
+    const autorunData = (data.autoruns||[]).map(a => ({
+      ...a, name:a.name||a.entry||'', type:a.type||a.location||a.category||'', path:a.path||a.image_path||''
+    }));
+    let allHandles = data.handles||[];
+    if (!allHandles.length && data.processes) {
+      data.processes.forEach(p => (p.handles||[]).forEach(h => allHandles.push({...h,pid:p.pid})));
+    }
+
+    // --- LOAD TABLES ---
+    VT.load('processes',       data.processes||[]);
+    VT.load('network',         networkData);
+    VT.load('dlls',            data.dlls||[]);
+    VT.load('services',        data.services||[]);
+    VT.load('handles',         allHandles);
+    VT.load('registry',        registryData);
+    VT.load('autoruns',        autorunData);
+    VT.load('entropy',         data.entropy_regions||[]);
+    VT.load('strings',         data.suspicious_strings||[]);
+    VT.load('vad',             data.vad_regions||[]);
+    VT.load('threads',         data.threads||[]);
+    VT.load('timeline',        data.timeline_events||[]);
+    VT.load('crypto',          data.crypto_materials||[]);
+    VT.load('modscan',         data.modscan||[]);
+    VT.load('filescan',        data.filescan||[]);
+    VT.load('yarascan',        data.yarascan||[]);
+    VT.load('mbrscan',         data.mbrscan||[]);
+    VT.load('privileges',      data.privileges||[]);
+    VT.load('mft',             data.mft||[]);
+    VT.load('idt',             data.idt||[]);
+    VT.load('gdt',             data.gdt||[]);
+    VT.load('shimcache',       data.shimcache||[]);
+    VT.load('userassist',      data.userassist||[]);
+    VT.load('modules',         data.modules||[]);
+    VT.load('callbacks',       data.callbacks||[]);
+    VT.load('ssdt',            data.ssdt_entries||data.ssdt||[]);
+    VT.load('drivers',         data.drivers||[]);
+    VT.load('timers',          data.kernel_timers||data.timers||[]);
+    VT.load('scheduled_tasks', data.scheduled_tasks||[]);
+    VT.load('dns_cache',       data.dns_cache||[]);
+    VT.load('arp_cache',       data.arp_cache||[]);
+    VT.load('env_vars',        data.environment_variables||[]);
+    VT.load('hidden',          data.hidden_processes||[]);
+
+    buildTimeline(data.timeline_events||[]);
+    buildAdvancedSection(data);
+
+    alertBox.className = 'alert hidden';
+
+  } catch (err) {
+    alertBox.className = 'alert alert-danger';
+    alertText.textContent = err.message || 'فشل في تحميل البيانات';
+  }
+}
+
+/* ═══ BOOT ═══ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Apply saved theme knob icon
+  const theme = document.documentElement.getAttribute('data-theme');
+  const icon  = document.getElementById('themeKnobIcon');
+  if (icon) icon.className = theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+
+  initAll();
+  switchView('raw');
+  loadAnalysis();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDrawer();
+});
+</script>
+</body>
+</html>

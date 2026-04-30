@@ -1,0 +1,200 @@
+{
+  "source_file": "privesc_easy_token_uac.mem",
+  "metadata": {
+    "image_date": "2024-08-05 11:00:00",
+    "suggested_profile": "Win10x64_19041"
+  },
+  "processes": [
+    { "pid": 4,    "ppid": 0,   "name": "System",      "create_time": "2024-08-05 08:00:01" },
+    { "pid": 368,  "ppid": 4,   "name": "smss.exe",    "path": "C:\\Windows\\System32\\smss.exe",    "create_time": "2024-08-05 08:00:03" },
+    { "pid": 512,  "ppid": 368, "name": "csrss.exe",   "path": "C:\\Windows\\System32\\csrss.exe",   "create_time": "2024-08-05 08:00:05" },
+    { "pid": 580,  "ppid": 368, "name": "wininit.exe", "path": "C:\\Windows\\System32\\wininit.exe", "create_time": "2024-08-05 08:00:05" },
+    { "pid": 660,  "ppid": 580, "name": "services.exe","path": "C:\\Windows\\System32\\services.exe","create_time": "2024-08-05 08:00:06" },
+    { "pid": 668,  "ppid": 580, "name": "lsass.exe",   "path": "C:\\Windows\\System32\\lsass.exe",   "create_time": "2024-08-05 08:00:06" },
+    { "pid": 776,  "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p",  "create_time": "2024-08-05 08:00:08" },
+    { "pid": 860,  "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p",     "create_time": "2024-08-05 08:00:09" },
+    { "pid": 1640, "ppid": 776, "name": "explorer.exe","path": "C:\\Windows\\explorer.exe",          "command_line": "C:\\Windows\\Explorer.EXE", "create_time": "2024-08-05 08:03:00" },
+    { "pid": 2100, "ppid": 1640,"name": "chrome.exe",  "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "create_time": "2024-08-05 08:20:00" },
+    { "pid": 2400, "ppid": 1640,"name": "notepad.exe", "path": "C:\\Windows\\System32\\notepad.exe", "create_time": "2024-08-05 09:00:00" },
+    {
+      "pid": 3100, "ppid": 1640, "name": "privesc.exe",
+      "path": "C:\\Users\\User\\AppData\\Local\\Temp\\privesc.exe",
+      "command_line": "privesc.exe --method token-impersonation --target SYSTEM",
+      "create_time": "2024-08-05 10:30:00"
+    },
+    {
+      "pid": 3200, "ppid": 3100, "name": "cmd.exe",
+      "path": "C:\\Windows\\System32\\cmd.exe",
+      "command_line": "cmd.exe /c reg add HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command /d \"C:\\Users\\User\\AppData\\Local\\Temp\\privesc.exe\" /f",
+      "create_time": "2024-08-05 10:30:20"
+    },
+    {
+      "pid": 3300, "ppid": 3100, "name": "fodhelper.exe",
+      "path": "C:\\Windows\\System32\\fodhelper.exe",
+      "command_line": "C:\\Windows\\System32\\fodhelper.exe",
+      "create_time": "2024-08-05 10:30:30"
+    },
+    {
+      "pid": 3400, "ppid": 3300, "name": "cmd.exe",
+      "path": "C:\\Windows\\System32\\cmd.exe",
+      "command_line": "cmd.exe /c whoami && net localgroup administrators User /add",
+      "create_time": "2024-08-05 10:30:35"
+    }
+  ],
+  "psscan_results": [
+    { "pid": 4,    "name": "System",        "offset": "0x80000000" },
+    { "pid": 660,  "name": "services.exe",  "offset": "0x81000000" },
+    { "pid": 1640, "name": "explorer.exe",  "offset": "0x82000000" },
+    { "pid": 3100, "name": "privesc.exe",   "offset": "0x83000000" },
+    { "pid": 3300, "name": "fodhelper.exe", "offset": "0x84000000" },
+    { "pid": 3400, "name": "cmd.exe",       "offset": "0x85000000" }
+  ],
+  "network_connections": [
+    {
+      "pid": 2100, "process_name": "chrome.exe",
+      "local_address": "192.168.1.20", "local_port": 52000,
+      "remote_address": "142.250.80.46", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 3100, "process_name": "privesc.exe",
+      "local_address": "192.168.1.20", "local_port": 55800,
+      "remote_address": "91.219.29.188", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    }
+  ],
+  "dns_cache": [
+    { "name": "privesc-c2.xyz",      "record_type": 1, "data": "91.219.29.188",  "ttl": 60   },
+    { "name": "www.google.com",      "record_type": 1, "data": "142.250.80.46",  "ttl": 3600 },
+    { "name": "update.microsoft.com","record_type": 1, "data": "20.190.128.100", "ttl": 3600 }
+  ],
+  "handles": [
+    { "pid": 3100, "type": "Process", "name": "lsass.exe",  "access_mask": "0x0410" },
+    { "pid": 3100, "type": "Token",   "name": "SYSTEM token impersonation active"   },
+    { "pid": 3100, "type": "Mutant",  "name": "\\BaseNamedObjects\\Global\\PrivEsc_D4E5F6" },
+    { "pid": 2400, "type": "File",    "name": "C:\\Users\\User\\Documents\\notes.txt" },
+    { "pid": 1640, "type": "Key",     "name": "HKCU\\Software\\Microsoft\\Windows\\Shell\\Bags" }
+  ],
+  "vad_regions": [
+    {
+      "pid": 3100, "process_name": "privesc.exe",
+      "start": "0x00400000", "end": "0x0044FFFF",
+      "tag": "VadS", "protection": "PAGE_EXECUTE_READWRITE",
+      "private_memory": true, "mapped_file": "", "entropy": 7.38
+    },
+    {
+      "pid": 1640, "process_name": "explorer.exe",
+      "start": "0x00700000", "end": "0x008FFFFF",
+      "tag": "Vad", "protection": "PAGE_EXECUTE_READ",
+      "private_memory": false, "mapped_file": "C:\\Windows\\explorer.exe", "entropy": 5.10
+    }
+  ],
+  "suspicious_strings": [
+    { "pid": 3100, "process_name": "privesc.exe",   "value": "ImpersonateNamedPipeClient - SYSTEM token acquired" },
+    { "pid": 3100, "process_name": "privesc.exe",   "value": "fodhelper.exe UAC bypass via ms-settings registry" },
+    { "pid": 3100, "process_name": "privesc.exe",   "value": "net localgroup administrators User /add" },
+    { "pid": 3200, "process_name": "cmd.exe",       "value": "reg add HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command" },
+    { "pid": 3400, "process_name": "cmd.exe",       "value": "net localgroup administrators User /add" }
+  ],
+  "crypto_materials": [],
+  "modscan": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+  "modules": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+  "ssdt_entries": [
+    { "index": 1, "service": "NtOpenProcess", "address": "0xFFFFF80012345678", "module": "ntoskrnl.exe" },
+    { "index": 5, "service": "NtCreateFile",  "address": "0xFFFFF80012399000", "module": "ntoskrnl.exe" }
+  ],
+  "services": [
+    { "name": "DcomLaunch", "display_name": "DCOM Server Process Launcher", "state": "Running", "binary_path": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p", "start_type": "Auto" },
+    { "name": "Spooler",    "display_name": "Print Spooler",                 "state": "Running", "binary_path": "C:\\Windows\\System32\\spoolsv.exe",                  "start_type": "Auto" }
+  ],
+  "registry_keys": [
+    {
+      "path": "HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command",
+      "value_name": "(default)",
+      "value_data": "C:\\Users\\User\\AppData\\Local\\Temp\\privesc.exe"
+    },
+    {
+      "path": "HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command",
+      "value_name": "DelegateExecute",
+      "value_data": ""
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "value_name": "EnableLUA",
+      "value_data": "0x00000001"
+    },
+    {
+      "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RecentDocs",
+      "value_name": "notes.txt", "value_data": "notes.txt"
+    }
+  ],
+  "scheduled_tasks": [
+    { "task_name": "GoogleUpdateTaskMachineCore", "path": "\\", "state": "Ready", "command": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe /c" }
+  ],
+  "wmi_subscriptions": [],
+  "filescan": [
+    { "offset": "0x1000", "name": "\\Device\\HarddiskVolume3\\Users\\User\\AppData\\Local\\Temp\\privesc.exe", "type": "File" },
+    { "offset": "0x2000", "name": "\\Device\\HarddiskVolume3\\Windows\\System32\\fodhelper.exe",              "type": "File" }
+  ],
+  "yarascan": [
+    { "rule": "PrivEsc_UAC_Fodhelper_Bypass", "component": "Process:3100", "offset": "0x00400000", "data": "fodhelper ms-settings UAC bypass pattern" },
+    { "rule": "PrivEsc_Token_Impersonation",  "component": "Process:3100", "offset": "0x00410000", "data": "ImpersonateNamedPipeClient SYSTEM token"  },
+    { "rule": "PrivEsc_Add_Admin_User",       "component": "Process:3400", "offset": "0x00100000", "data": "net localgroup administrators add"        }
+  ],
+  "mbrscan": [{ "offset": "0x0", "signature": "Windows Boot Manager (valid)", "stage": "Stage 1" }],
+  "dlls": [
+    { "pid": 3100, "dll_name": "ntdll.dll",   "path": "C:\\Windows\\System32\\ntdll.dll"   },
+    { "pid": 3100, "dll_name": "advapi32.dll", "path": "C:\\Windows\\System32\\advapi32.dll"},
+    { "pid": 1640, "dll_name": "ntdll.dll",   "path": "C:\\Windows\\System32\\ntdll.dll"   },
+    { "pid": 1640, "dll_name": "shell32.dll",  "path": "C:\\Windows\\System32\\shell32.dll" }
+  ],
+  "mft": [
+    { "offset": "0x1000", "record": 22010, "path": "C:\\Users\\User\\AppData\\Local\\Temp\\privesc.exe", "created": "2024-08-05 10:29:50", "link": 1 }
+  ],
+  "idt":  [{ "index": 14, "address": "0xFFFFF80004000000", "module": "ntoskrnl.exe", "section": ".text" }],
+  "gdt":  [{ "selector": "0x10", "base": "0x00000000", "limit": "0xFFFFFFFF", "type": "Code" }],
+  "shimcache": [
+    { "path": "C:\\Users\\User\\AppData\\Local\\Temp\\privesc.exe", "modified": "2024-08-05 10:29:50", "size": 81920 },
+    { "path": "C:\\Windows\\System32\\fodhelper.exe",              "modified": "2022-01-10 08:00:00", "size": 49152 }
+  ],
+  "userassist": [
+    { "path": "C:\\Users\\User\\AppData\\Local\\Temp\\privesc.exe",             "count": 1,  "last_run": "2024-08-05 10:30:00" },
+    { "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",    "count": 22, "last_run": "2024-08-05 08:20:00" }
+  ],
+  "callbacks": [{ "type": "PsSetCreateProcessNotifyRoutine", "callback": "0xFFFFF80012C10000", "module": "ntoskrnl.exe" }],
+  "drivers": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+  "timers":  [{ "offset": "0x100", "timer": "0xFFFFF80000000001", "module": "ntoskrnl.exe", "due_time": "5000", "period": 0 }],
+  "arp_cache": [
+    { "ip_address": "192.168.1.1",  "mac_address": "C8:7F:54:AA:BB:01", "type": "Dynamic", "interface": "Ethernet0" },
+    { "ip_address": "192.168.1.20", "mac_address": "00:0C:29:D3:E4:F5", "type": "Static",  "interface": "Ethernet0" }
+  ],
+  "environment_variables": [
+    { "key": "PATH",     "value": "C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem" },
+    { "key": "TEMP",     "value": "C:\\Users\\User\\AppData\\Local\\Temp" },
+    { "key": "USERNAME", "value": "User" }
+  ],
+  "entropy_regions": [
+    { "pid": 3100, "process_name": "privesc.exe",  "base_address": "0x00400000", "entropy": 7.38, "protection": "PAGE_EXECUTE_READWRITE" },
+    { "pid": 1640, "process_name": "explorer.exe", "base_address": "0x00700000", "entropy": 4.95, "protection": "PAGE_EXECUTE_READ"      }
+  ],
+  "threads": [
+    { "pid": 3100, "tid": 3101, "process_name": "privesc.exe",  "start_address": "0x00401000", "priority": 9, "state": "Running" },
+    { "pid": 1640, "tid": 1641, "process_name": "explorer.exe", "start_address": "0x00701000", "priority": 6, "state": "Waiting" }
+  ],
+  "process_privileges": [
+    { "privilege": "SeImpersonatePrivilege",     "description": "Impersonate a client",          "state": "Enabled"  },
+    { "privilege": "SeAssignPrimaryTokenPrivilege","description": "Replace a process-level token","state": "Enabled"  },
+    { "privilege": "SeDebugPrivilege",           "description": "Debug programs",                "state": "Enabled"  },
+    { "privilege": "SeTcbPrivilege",             "description": "Act as part of the OS",         "state": "Enabled"  },
+    { "privilege": "SeShutdownPrivilege",        "description": "Shut down the system",          "state": "Disabled" }
+  ]
+}

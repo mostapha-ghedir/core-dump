@@ -1,0 +1,230 @@
+{
+  "source_file": "lateral_movement_medium_wmi_pth.mem",
+  "metadata": {
+    "image_date": "2024-08-03 16:00:00",
+    "suggested_profile": "Win10x64_19041"
+  },
+  "processes": [
+    { "pid": 4,    "ppid": 0,   "name": "System",      "create_time": "2024-08-03 08:00:01" },
+    { "pid": 368,  "ppid": 4,   "name": "smss.exe",    "path": "C:\\Windows\\System32\\smss.exe",    "create_time": "2024-08-03 08:00:03" },
+    { "pid": 512,  "ppid": 368, "name": "csrss.exe",   "path": "C:\\Windows\\System32\\csrss.exe",   "create_time": "2024-08-03 08:00:05" },
+    { "pid": 580,  "ppid": 368, "name": "wininit.exe", "path": "C:\\Windows\\System32\\wininit.exe", "create_time": "2024-08-03 08:00:05" },
+    { "pid": 660,  "ppid": 580, "name": "services.exe","path": "C:\\Windows\\System32\\services.exe","create_time": "2024-08-03 08:00:06" },
+    { "pid": 668,  "ppid": 580, "name": "lsass.exe",   "path": "C:\\Windows\\System32\\lsass.exe",   "create_time": "2024-08-03 08:00:06" },
+    { "pid": 776,  "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p",  "create_time": "2024-08-03 08:00:08" },
+    { "pid": 860,  "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p",     "create_time": "2024-08-03 08:00:09" },
+    { "pid": 1020, "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k LocalService -p","create_time": "2024-08-03 08:00:10" },
+    { "pid": 1640, "ppid": 776, "name": "explorer.exe","path": "C:\\Windows\\explorer.exe",          "command_line": "C:\\Windows\\Explorer.EXE", "create_time": "2024-08-03 08:03:00" },
+    { "pid": 2100, "ppid": 1640,"name": "chrome.exe",  "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "create_time": "2024-08-03 08:20:00" },
+    { "pid": 2400, "ppid": 1640,"name": "Teams.exe",   "path": "C:\\Users\\Pete\\AppData\\Local\\Microsoft\\Teams\\current\\Teams.exe", "create_time": "2024-08-03 08:30:00" },
+    { "pid": 2600, "ppid": 1640,"name": "EXCEL.EXE",   "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "create_time": "2024-08-03 09:00:00" },
+    {
+      "pid": 3100, "ppid": 860, "name": "svchost.exe",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "command_line": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p",
+      "create_time": "2024-08-03 15:50:00"
+    },
+    {
+      "pid": 3200, "ppid": 3100, "name": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand JABpAG0AcABlAHIAcwBvAG4AYQB0AGUAZAAgAD0AIABbAFMAZQBjAHUAcgBpAHQAeQAuAFAAcgBpAG4AYwBpAHAAYQBsAC4AVwBpAG4AZABvAHcAcwBJAGQAZQBuAHQAaQB0AHkAXQ==",
+      "create_time": "2024-08-03 15:50:10"
+    },
+    {
+      "pid": 3300, "ppid": 3200, "name": "wmic.exe",
+      "path": "C:\\Windows\\System32\\wbem\\wmic.exe",
+      "command_line": "wmic.exe /node:192.168.1.201 /user:CORP\\svc_backup /password:Backup$2024 process call create \"cmd.exe /c powershell -enc JABjACAAPQAgAE4AZQB3AA==\"",
+      "create_time": "2024-08-03 15:50:30"
+    },
+    {
+      "pid": 3400, "ppid": 3200, "name": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "powershell.exe -c \"Invoke-WmiMethod -ComputerName 192.168.1.202 -Class Win32_Process -Name Create -ArgumentList 'cmd /c whoami > C:\\Temp\\out.txt'\"",
+      "create_time": "2024-08-03 15:51:00"
+    }
+  ],
+  "psscan_results": [
+    { "pid": 4,    "name": "System",        "offset": "0x80000000" },
+    { "pid": 660,  "name": "services.exe",  "offset": "0x81000000" },
+    { "pid": 1640, "name": "explorer.exe",  "offset": "0x82000000" },
+    { "pid": 3100, "name": "svchost.exe",   "offset": "0x83000000" },
+    { "pid": 3200, "name": "powershell.exe","offset": "0x84000000" },
+    { "pid": 3300, "name": "wmic.exe",      "offset": "0x85000000" },
+    { "pid": 3400, "name": "powershell.exe","offset": "0x86000000" }
+  ],
+  "network_connections": [
+    {
+      "pid": 2100, "process_name": "chrome.exe",
+      "local_address": "192.168.1.15", "local_port": 52000,
+      "remote_address": "142.250.80.46", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 860, "process_name": "svchost.exe",
+      "local_address": "192.168.1.15", "local_port": 49300,
+      "remote_address": "20.190.128.100", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 2400, "process_name": "Teams.exe",
+      "local_address": "192.168.1.15", "local_port": 50100,
+      "remote_address": "52.113.194.132", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 3300, "process_name": "wmic.exe",
+      "local_address": "192.168.1.15", "local_port": 49950,
+      "remote_address": "192.168.1.201", "remote_port": 135,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 3400, "process_name": "powershell.exe",
+      "local_address": "192.168.1.15", "local_port": 49960,
+      "remote_address": "192.168.1.202", "remote_port": 135,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    }
+  ],
+  "dns_cache": [
+    { "name": "CORP-SRV-01",         "record_type": 1, "data": "192.168.1.201", "ttl": 300  },
+    { "name": "CORP-SRV-02",         "record_type": 1, "data": "192.168.1.202", "ttl": 300  },
+    { "name": "www.google.com",      "record_type": 1, "data": "142.250.80.46", "ttl": 3600 },
+    { "name": "teams.microsoft.com", "record_type": 1, "data": "52.113.194.132","ttl": 3600 }
+  ],
+  "handles": [
+    { "pid": 3200, "type": "Process", "name": "lsass.exe", "access_mask": "0x0410" },
+    { "pid": 3200, "type": "Mutant",  "name": "\\BaseNamedObjects\\Local\\pth_sync_B3C4D5" },
+    { "pid": 2600, "type": "File",    "name": "C:\\Users\\Pete\\Documents\\Sales.xlsx" },
+    { "pid": 1640, "type": "Key",     "name": "HKCU\\Software\\Microsoft\\Windows\\Shell\\Bags" }
+  ],
+  "vad_regions": [
+    {
+      "pid": 3200, "process_name": "powershell.exe",
+      "start": "0x04000000", "end": "0x043FFFFF",
+      "tag": "VadS", "protection": "PAGE_EXECUTE_READWRITE",
+      "private_memory": true, "mapped_file": "", "entropy": 7.45
+    },
+    {
+      "pid": 3400, "process_name": "powershell.exe",
+      "start": "0x04000000", "end": "0x041FFFFF",
+      "tag": "VadS", "protection": "PAGE_EXECUTE_READWRITE",
+      "private_memory": true, "mapped_file": "", "entropy": 7.30
+    },
+    {
+      "pid": 1640, "process_name": "explorer.exe",
+      "start": "0x00700000", "end": "0x008FFFFF",
+      "tag": "Vad", "protection": "PAGE_EXECUTE_READ",
+      "private_memory": false, "mapped_file": "C:\\Windows\\explorer.exe", "entropy": 5.10
+    }
+  ],
+  "suspicious_strings": [
+    { "pid": 3200, "process_name": "powershell.exe", "value": "[Security.Principal.WindowsIdentity]::Impersonate NTLM hash injection" },
+    { "pid": 3200, "process_name": "powershell.exe", "value": "sekurlsa::pth /user:svc_backup /domain:CORP /ntlm:A87F3A337D73085C45F9416BE5787D86" },
+    { "pid": 3300, "process_name": "wmic.exe",       "value": "wmic /node:192.168.1.201 /user:CORP\\svc_backup process call create" },
+    { "pid": 3400, "process_name": "powershell.exe", "value": "Invoke-WmiMethod -ComputerName 192.168.1.202 -Class Win32_Process -Name Create" }
+  ],
+  "crypto_materials": [
+    {
+      "key_type": "NTLM_HASH",
+      "location": "0x04100000",
+      "value": "A87F3A337D73085C45F9416BE5787D86",
+      "pid": 3200,
+      "process_name": "powershell.exe"
+    }
+  ],
+  "modscan": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+  "modules": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+  "ssdt_entries": [
+    { "index": 1,  "service": "NtOpenProcess",      "address": "0xFFFFF80012345678", "module": "ntoskrnl.exe" },
+    { "index": 38, "service": "NtReadVirtualMemory", "address": "0xFFFFF800123CC000", "module": "ntoskrnl.exe" }
+  ],
+  "services": [
+    { "name": "DcomLaunch",      "display_name": "DCOM Server Process Launcher", "state": "Running", "binary_path": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p", "start_type": "Auto" },
+    { "name": "LanmanWorkstation","display_name": "Workstation",                  "state": "Running", "binary_path": "C:\\Windows\\System32\\svchost.exe -k NetworkService -p", "start_type": "Auto" },
+    { "name": "winmgmt",          "display_name": "Windows Management Instrumentation", "state": "Running", "binary_path": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p", "start_type": "Auto" }
+  ],
+  "registry_keys": [
+    {
+      "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+      "value_name": "LmCompatibilityLevel",
+      "value_data": "0x00000001"
+    },
+    {
+      "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RecentDocs",
+      "value_name": "Sales.xlsx", "value_data": "Sales.xlsx"
+    }
+  ],
+  "scheduled_tasks": [
+    { "task_name": "GoogleUpdateTaskMachineCore", "path": "\\", "state": "Ready", "command": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe /c" }
+  ],
+  "wmi_subscriptions": [],
+  "filescan": [
+    { "offset": "0x1000", "name": "\\Device\\HarddiskVolume3\\Windows\\System32\\wbem\\wmic.exe",                               "type": "File" },
+    { "offset": "0x2000", "name": "\\Device\\HarddiskVolume3\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",     "type": "File" }
+  ],
+  "yarascan": [
+    { "rule": "Lateral_WMI_Remote_Execution",  "component": "Process:3300", "offset": "0x00100000", "data": "wmic /node remote process creation"    },
+    { "rule": "Lateral_PassTheHash_NTLM",      "component": "Process:3200", "offset": "0x04100000", "data": "NTLM hash in memory + lsass access"    },
+    { "rule": "PS_Invoke_WmiMethod_Remote",    "component": "Process:3400", "offset": "0x04000000", "data": "Invoke-WmiMethod remote ComputerName"  }
+  ],
+  "mbrscan": [{ "offset": "0x0", "signature": "Windows Boot Manager (valid)", "stage": "Stage 1" }],
+  "dlls": [
+    { "pid": 3200, "dll_name": "ntdll.dll",    "path": "C:\\Windows\\System32\\ntdll.dll"    },
+    { "pid": 3200, "dll_name": "netapi32.dll",  "path": "C:\\Windows\\System32\\netapi32.dll" },
+    { "pid": 3200, "dll_name": "System.dll",    "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.dll" },
+    { "pid": 1640, "dll_name": "ntdll.dll",    "path": "C:\\Windows\\System32\\ntdll.dll"    },
+    { "pid": 1640, "dll_name": "shell32.dll",   "path": "C:\\Windows\\System32\\shell32.dll"  }
+  ],
+  "mft": [
+    { "offset": "0x1000", "record": 21010, "path": "C:\\Users\\Pete\\Documents\\Sales.xlsx", "created": "2024-08-03 09:00:00", "link": 1 }
+  ],
+  "idt":  [{ "index": 14, "address": "0xFFFFF80004000000", "module": "ntoskrnl.exe", "section": ".text" }],
+  "gdt":  [{ "selector": "0x10", "base": "0x00000000", "limit": "0xFFFFFFFF", "type": "Code" }],
+  "shimcache": [
+    { "path": "C:\\Windows\\System32\\wbem\\wmic.exe",                               "modified": "2022-01-10 08:00:00", "size": 524288 },
+    { "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",     "modified": "2022-01-10 08:00:00", "size": 491520 }
+  ],
+  "userassist": [
+    { "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",     "count": 28, "last_run": "2024-08-03 08:20:00" },
+    { "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "count": 12, "last_run": "2024-08-03 09:00:00" }
+  ],
+  "callbacks": [{ "type": "PsSetCreateProcessNotifyRoutine", "callback": "0xFFFFF80012C10000", "module": "ntoskrnl.exe" }],
+  "drivers": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+  "timers":  [{ "offset": "0x100", "timer": "0xFFFFF80000000001", "module": "ntoskrnl.exe", "due_time": "5000", "period": 0 }],
+  "arp_cache": [
+    { "ip_address": "192.168.1.1",   "mac_address": "C8:7F:54:AA:BB:01", "type": "Dynamic", "interface": "Ethernet0" },
+    { "ip_address": "192.168.1.15",  "mac_address": "00:0C:29:D3:E4:F5", "type": "Static",  "interface": "Ethernet0" },
+    { "ip_address": "192.168.1.201", "mac_address": "00:50:56:B1:C2:D3", "type": "Dynamic", "interface": "Ethernet0" },
+    { "ip_address": "192.168.1.202", "mac_address": "00:50:56:C3:D4:E5", "type": "Dynamic", "interface": "Ethernet0" }
+  ],
+  "environment_variables": [
+    { "key": "PATH",      "value": "C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0" },
+    { "key": "TEMP",      "value": "C:\\Users\\Pete\\AppData\\Local\\Temp" },
+    { "key": "USERNAME",  "value": "Pete" },
+    { "key": "USERDOMAIN","value": "CORP" }
+  ],
+  "entropy_regions": [
+    { "pid": 3200, "process_name": "powershell.exe", "base_address": "0x04000000", "entropy": 7.45, "protection": "PAGE_EXECUTE_READWRITE" },
+    { "pid": 3400, "process_name": "powershell.exe", "base_address": "0x04000000", "entropy": 7.30, "protection": "PAGE_EXECUTE_READWRITE" },
+    { "pid": 1640, "process_name": "explorer.exe",   "base_address": "0x00700000", "entropy": 4.95, "protection": "PAGE_EXECUTE_READ"      }
+  ],
+  "threads": [
+    { "pid": 3200, "tid": 3201, "process_name": "powershell.exe", "start_address": "0x04001000", "priority": 8, "state": "Running" },
+    { "pid": 3400, "tid": 3401, "process_name": "powershell.exe", "start_address": "0x04001000", "priority": 8, "state": "Running" },
+    { "pid": 1640, "tid": 1641, "process_name": "explorer.exe",   "start_address": "0x00701000", "priority": 6, "state": "Waiting" }
+  ],
+  "process_privileges": [
+    { "privilege": "SeImpersonatePrivilege",  "description": "Impersonate a client", "state": "Enabled"  },
+    { "privilege": "SeDebugPrivilege",        "description": "Debug programs",       "state": "Enabled"  },
+    { "privilege": "SeShutdownPrivilege",     "description": "Shut down the system", "state": "Disabled" },
+    { "privilege": "SeChangeNotifyPrivilege", "description": "Bypass traverse",      "state": "Enabled"  }
+  ]
+}

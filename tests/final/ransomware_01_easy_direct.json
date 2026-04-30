@@ -1,0 +1,343 @@
+{
+  "source_file": "ransomware_easy_direct.mem",
+  "metadata": {
+    "image_date": "2024-05-10 11:20:00",
+    "suggested_profile": "Win10x64_19041"
+  },
+
+  "processes": [
+    { "pid": 4,    "ppid": 0,   "name": "System",       "create_time": "2024-05-10 08:00:01" },
+    { "pid": 368,  "ppid": 4,   "name": "smss.exe",      "path": "C:\\Windows\\System32\\smss.exe", "create_time": "2024-05-10 08:00:03" },
+    { "pid": 512,  "ppid": 368, "name": "csrss.exe",     "path": "C:\\Windows\\System32\\csrss.exe", "create_time": "2024-05-10 08:00:05" },
+    { "pid": 580,  "ppid": 368, "name": "wininit.exe",   "path": "C:\\Windows\\System32\\wininit.exe", "create_time": "2024-05-10 08:00:05" },
+    { "pid": 660,  "ppid": 580, "name": "services.exe",  "path": "C:\\Windows\\System32\\services.exe", "create_time": "2024-05-10 08:00:06" },
+    { "pid": 668,  "ppid": 580, "name": "lsass.exe",     "path": "C:\\Windows\\System32\\lsass.exe", "create_time": "2024-05-10 08:00:06" },
+    { "pid": 776,  "ppid": 660, "name": "svchost.exe",   "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p", "create_time": "2024-05-10 08:00:08" },
+    { "pid": 860,  "ppid": 660, "name": "svchost.exe",   "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p", "create_time": "2024-05-10 08:00:09" },
+    { "pid": 1020, "ppid": 660, "name": "svchost.exe",   "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k LocalService -p", "create_time": "2024-05-10 08:00:10" },
+    { "pid": 1200, "ppid": 660, "name": "spoolsv.exe",   "path": "C:\\Windows\\System32\\spoolsv.exe", "create_time": "2024-05-10 08:01:00" },
+    { "pid": 1640, "ppid": 776, "name": "explorer.exe",  "path": "C:\\Windows\\explorer.exe", "command_line": "C:\\Windows\\Explorer.EXE", "create_time": "2024-05-10 08:03:00" },
+    { "pid": 2100, "ppid": 1640,"name": "chrome.exe",    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "create_time": "2024-05-10 08:20:00" },
+    { "pid": 2480, "ppid": 1640,"name": "notepad.exe",   "path": "C:\\Windows\\System32\\notepad.exe", "create_time": "2024-05-10 09:05:00" },
+    { "pid": 2760, "ppid": 1640,"name": "OUTLOOK.EXE",   "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE", "create_time": "2024-05-10 08:25:00" },
+    {
+      "pid": 3340, "ppid": 1640, "name": "crypt0r.exe",
+      "path": "C:\\Users\\Sarah\\Downloads\\crypt0r.exe",
+      "command_line": "\"C:\\Users\\Sarah\\Downloads\\crypt0r.exe\" /silent /key=A3F9B2C1D4E5",
+      "create_time": "2024-05-10 10:45:00"
+    },
+    {
+      "pid": 3400, "ppid": 3340, "name": "vssadmin.exe",
+      "path": "C:\\Windows\\System32\\vssadmin.exe",
+      "command_line": "vssadmin.exe Delete Shadows /All /Quiet",
+      "create_time": "2024-05-10 10:45:30"
+    },
+    {
+      "pid": 3410, "ppid": 3340, "name": "wbadmin.exe",
+      "path": "C:\\Windows\\System32\\wbadmin.exe",
+      "command_line": "wbadmin delete catalog -quiet",
+      "create_time": "2024-05-10 10:45:35"
+    },
+    {
+      "pid": 3420, "ppid": 3340, "name": "cmd.exe",
+      "path": "C:\\Windows\\System32\\cmd.exe",
+      "command_line": "cmd.exe /c bcdedit /set {default} recoveryenabled No",
+      "create_time": "2024-05-10 10:45:40"
+    }
+  ],
+
+  "psscan_results": [
+    { "pid": 4,    "name": "System",      "offset": "0x80000000" },
+    { "pid": 368,  "name": "smss.exe",    "offset": "0x81000000" },
+    { "pid": 660,  "name": "services.exe","offset": "0x82000000" },
+    { "pid": 1640, "name": "explorer.exe","offset": "0x83000000" },
+    { "pid": 3340, "name": "crypt0r.exe", "offset": "0x84000000" },
+    { "pid": 3400, "name": "vssadmin.exe","offset": "0x85000000" }
+  ],
+
+  "network_connections": [
+    {
+      "pid": 2100, "process_name": "chrome.exe",
+      "local_address": "192.168.1.20", "local_port": 52100,
+      "remote_address": "142.250.80.46", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 860, "process_name": "svchost.exe",
+      "local_address": "192.168.1.20", "local_port": 49300,
+      "remote_address": "52.109.8.19", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 3340, "process_name": "crypt0r.exe",
+      "local_address": "192.168.1.20", "local_port": 54321,
+      "remote_address": "91.219.29.188", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 3340, "process_name": "crypt0r.exe",
+      "local_address": "192.168.1.20", "local_port": 54400,
+      "remote_address": "185.220.101.47", "remote_port": 80,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    }
+  ],
+
+  "dns_cache": [
+    { "name": "decrypt-help.onion.ws",  "record_type": 1, "data": "91.219.29.188",  "ttl": 120 },
+    { "name": "pay-now-files.xyz",       "record_type": 1, "data": "185.220.101.47", "ttl": 60  },
+    { "name": "www.google.com",          "record_type": 1, "data": "142.250.80.46",  "ttl": 3600 },
+    { "name": "outlook.office365.com",   "record_type": 1, "data": "52.96.10.1",     "ttl": 3600 }
+  ],
+
+  "handles": [
+    {
+      "pid": 3340, "type": "File",
+      "name": "C:\\Users\\Sarah\\Documents\\Budget_2024.xlsx.locked"
+    },
+    {
+      "pid": 3340, "type": "File",
+      "name": "C:\\Users\\Sarah\\Desktop\\HOW_TO_DECRYPT.txt"
+    },
+    {
+      "pid": 3340, "type": "Mutant",
+      "name": "\\BaseNamedObjects\\Global\\RansomMutex_A3F9B2C1"
+    },
+    {
+      "pid": 2100, "type": "File",
+      "name": "C:\\Users\\Sarah\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Cache"
+    },
+    {
+      "pid": 1640, "type": "Key",
+      "name": "HKCU\\Software\\Microsoft\\Windows\\Shell\\Bags"
+    }
+  ],
+
+  "vad_regions": [
+    {
+      "pid": 3340, "process_name": "crypt0r.exe",
+      "start": "0x00400000", "end": "0x0047FFFF",
+      "tag": "VadS", "protection": "PAGE_EXECUTE_READWRITE",
+      "private_memory": true, "mapped_file": "",
+      "entropy": 7.82
+    },
+    {
+      "pid": 1640, "process_name": "explorer.exe",
+      "start": "0x00700000", "end": "0x008FFFFF",
+      "tag": "Vad", "protection": "PAGE_EXECUTE_READ",
+      "private_memory": false, "mapped_file": "C:\\Windows\\explorer.exe",
+      "entropy": 5.10
+    },
+    {
+      "pid": 2100, "process_name": "chrome.exe",
+      "start": "0x01000000", "end": "0x02FFFFFF",
+      "tag": "Vad", "protection": "PAGE_EXECUTE_READ",
+      "private_memory": false, "mapped_file": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "entropy": 4.90
+    }
+  ],
+
+  "suspicious_strings": [
+    {
+      "pid": 3340, "process_name": "crypt0r.exe",
+      "value": "All your files have been encrypted! Send 0.08 BTC to bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf"
+    },
+    {
+      "pid": 3340, "process_name": "crypt0r.exe",
+      "value": "vssadmin Delete Shadows /All /Quiet"
+    },
+    {
+      "pid": 3340, "process_name": "crypt0r.exe",
+      "value": "AES-256 encryption key exchange complete. Session: A3F9B2C1D4E5"
+    },
+    {
+      "pid": 3340, "process_name": "crypt0r.exe",
+      "value": "http://pay-now-files.xyz/payment?id=A3F9B2C1D4E5"
+    }
+  ],
+
+  "crypto_materials": [
+    {
+      "key_type": "RSA_PUBLIC_KEY",
+      "location": "0x00450000",
+      "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...",
+      "pid": 3340,
+      "process_name": "crypt0r.exe"
+    },
+    {
+      "key_type": "AES_KEY",
+      "location": "0x00460000",
+      "value": "A3F9B2C1D4E5F6A7B8C9D0E1F2A3B4C5",
+      "pid": 3340,
+      "process_name": "crypt0r.exe"
+    }
+  ],
+
+  "modscan": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+
+  "modules": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+
+  "ssdt_entries": [
+    { "index": 1,  "service": "NtOpenProcess", "address": "0xFFFFF80012345678", "module": "ntoskrnl.exe" },
+    { "index": 5,  "service": "NtCreateFile",  "address": "0xFFFFF80012399000", "module": "ntoskrnl.exe" },
+    { "index": 47, "service": "NtWriteFile",   "address": "0xFFFFF800123AA000", "module": "ntoskrnl.exe" }
+  ],
+
+  "services": [
+    { "name": "DcomLaunch", "display_name": "DCOM Server Process Launcher", "state": "Running", "binary_path": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p", "start_type": "Auto" },
+    { "name": "Spooler",    "display_name": "Print Spooler",                 "state": "Running", "binary_path": "C:\\Windows\\System32\\spoolsv.exe",                   "start_type": "Auto" },
+    { "name": "Schedule",   "display_name": "Task Scheduler",                "state": "Running", "binary_path": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p",     "start_type": "Auto" }
+  ],
+
+  "registry_keys": [
+    {
+      "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "value_name": "SystemCryptService",
+      "value_data": "C:\\Users\\Sarah\\AppData\\Roaming\\SystemCryptService.exe --background"
+    },
+    {
+      "path": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "value_name": "OneDriveSetup",
+      "value_data": "C:\\Windows\\System32\\OneDriveSetup.exe /thfirstsetup"
+    },
+    {
+      "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RecentDocs",
+      "value_name": "Budget_2024.xlsx",
+      "value_data": "Budget_2024.xlsx"
+    }
+  ],
+
+  "scheduled_tasks": [
+    {
+      "task_name": "CryptorPersist",
+      "path": "\\",
+      "state": "Ready",
+      "command": "C:\\Users\\Sarah\\AppData\\Roaming\\SystemCryptService.exe --check"
+    },
+    {
+      "task_name": "GoogleUpdateTaskMachineCore",
+      "path": "\\",
+      "state": "Ready",
+      "command": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe /c"
+    }
+  ],
+
+  "wmi_subscriptions": [],
+
+  "filescan": [
+    { "offset": "0x1000", "name": "\\Device\\HarddiskVolume3\\Users\\Sarah\\Downloads\\crypt0r.exe", "type": "File" },
+    { "offset": "0x2000", "name": "\\Device\\HarddiskVolume3\\Users\\Sarah\\Desktop\\HOW_TO_DECRYPT.txt", "type": "File" },
+    { "offset": "0x3000", "name": "\\Device\\HarddiskVolume3\\Users\\Sarah\\Documents\\Budget_2024.xlsx.locked", "type": "File" },
+    { "offset": "0x4000", "name": "\\Device\\HarddiskVolume3\\Users\\Sarah\\Documents\\Contracts_Q1.pdf.locked", "type": "File" },
+    { "offset": "0x5000", "name": "\\Device\\HarddiskVolume3\\Users\\Sarah\\AppData\\Roaming\\SystemCryptService.exe", "type": "File" },
+    { "offset": "0x6000", "name": "\\Device\\HarddiskVolume3\\Windows\\System32\\notepad.exe", "type": "File" }
+  ],
+
+  "yarascan": [
+    { "rule": "Ransom_Generic_Note",     "component": "Process:3340", "offset": "0x00450000", "data": "All your files have been encrypted" },
+    { "rule": "Ransom_AES_KeySchedule",  "component": "Process:3340", "offset": "0x00460000", "data": "AES key material detected"         }
+  ],
+
+  "mbrscan": [
+    { "offset": "0x0", "signature": "Windows Boot Manager (valid)", "stage": "Stage 1" }
+  ],
+
+  "dlls": [
+    { "pid": 3340, "dll_name": "ntdll.dll",    "path": "C:\\Windows\\System32\\ntdll.dll"    },
+    { "pid": 3340, "dll_name": "kernel32.dll",  "path": "C:\\Windows\\System32\\kernel32.dll" },
+    { "pid": 3340, "dll_name": "advapi32.dll",  "path": "C:\\Windows\\System32\\advapi32.dll" },
+    { "pid": 3340, "dll_name": "crypt32.dll",   "path": "C:\\Windows\\System32\\crypt32.dll"  },
+    { "pid": 1640, "dll_name": "ntdll.dll",    "path": "C:\\Windows\\System32\\ntdll.dll"    },
+    { "pid": 1640, "dll_name": "shell32.dll",   "path": "C:\\Windows\\System32\\shell32.dll"  }
+  ],
+
+  "mft": [
+    { "offset": "0x1000", "record": 2048, "path": "C:\\Users\\Sarah\\Downloads\\crypt0r.exe",                    "created": "2024-05-10 10:44:50", "link": 1 },
+    { "offset": "0x2000", "record": 2049, "path": "C:\\Users\\Sarah\\Desktop\\HOW_TO_DECRYPT.txt",               "created": "2024-05-10 10:45:55", "link": 1 },
+    { "offset": "0x3000", "record": 2050, "path": "C:\\Users\\Sarah\\Documents\\Budget_2024.xlsx.locked",        "created": "2024-05-10 10:46:10", "link": 1 },
+    { "offset": "0x4000", "record": 2051, "path": "C:\\Users\\Sarah\\AppData\\Roaming\\SystemCryptService.exe",  "created": "2024-05-10 10:45:20", "link": 1 }
+  ],
+
+  "idt": [
+    { "index": 14, "address": "0xFFFFF80004000000", "module": "ntoskrnl.exe", "section": ".text" },
+    { "index": 33, "address": "0xFFFFF80004100000", "module": "ntoskrnl.exe", "section": ".text" }
+  ],
+
+  "gdt": [
+    { "selector": "0x10", "base": "0x00000000", "limit": "0xFFFFFFFF", "type": "Code" },
+    { "selector": "0x18", "base": "0x00000000", "limit": "0xFFFFFFFF", "type": "Data" }
+  ],
+
+  "shimcache": [
+    { "path": "C:\\Users\\Sarah\\Downloads\\crypt0r.exe",                   "modified": "2024-05-10 10:44:50", "size": 512000 },
+    { "path": "C:\\Users\\Sarah\\AppData\\Roaming\\SystemCryptService.exe", "modified": "2024-05-10 10:45:20", "size": 512000 },
+    { "path": "C:\\Windows\\System32\\vssadmin.exe",                        "modified": "2022-01-10 08:00:00", "size": 65536  },
+    { "path": "C:\\Windows\\System32\\bcdedit.exe",                         "modified": "2022-01-10 08:00:00", "size": 98304  }
+  ],
+
+  "userassist": [
+    { "path": "C:\\Users\\Sarah\\Downloads\\crypt0r.exe", "count": 1, "last_run": "2024-05-10 10:45:00" },
+    { "path": "C:\\Windows\\System32\\notepad.exe",       "count": 8, "last_run": "2024-05-10 09:05:00" },
+    { "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "count": 42, "last_run": "2024-05-10 08:20:00" }
+  ],
+
+  "callbacks": [
+    { "type": "PsSetCreateProcessNotifyRoutine", "callback": "0xFFFFF80012C10000", "module": "ntoskrnl.exe" }
+  ],
+
+  "drivers": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe"       },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll"            },
+    { "name": "FLTMGR.SYS",   "base": "0xFFFFF88001000000", "size": 180224,  "path": "C:\\Windows\\System32\\drivers\\FLTMGR.SYS"}
+  ],
+
+  "timers": [
+    { "offset": "0x100", "timer": "0xFFFFF80000000001", "module": "ntoskrnl.exe", "due_time": "5000",  "period": 0    },
+    { "offset": "0x200", "timer": "0xFFFFF80000000002", "module": "ntoskrnl.exe", "due_time": "10000", "period": 1000 }
+  ],
+
+  "arp_cache": [
+    { "ip_address": "192.168.1.1",  "mac_address": "C8:7F:54:AA:BB:01", "type": "Dynamic", "interface": "Ethernet0" },
+    { "ip_address": "192.168.1.20", "mac_address": "00:0C:29:D3:E4:F5", "type": "Static",  "interface": "Ethernet0" }
+  ],
+
+  "environment_variables": [
+    { "key": "PATH",     "value": "C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem" },
+    { "key": "TEMP",     "value": "C:\\Users\\Sarah\\AppData\\Local\\Temp"                        },
+    { "key": "USERNAME", "value": "Sarah"                                                         },
+    { "key": "APPDATA",  "value": "C:\\Users\\Sarah\\AppData\\Roaming"                            }
+  ],
+
+  "entropy_regions": [
+    {
+      "pid": 3340, "process_name": "crypt0r.exe",
+      "base_address": "0x00400000",
+      "entropy": 7.82,
+      "protection": "PAGE_EXECUTE_READWRITE"
+    },
+    {
+      "pid": 1640, "process_name": "explorer.exe",
+      "base_address": "0x00700000",
+      "entropy": 4.95,
+      "protection": "PAGE_EXECUTE_READ"
+    }
+  ],
+
+  "threads": [
+    { "pid": 3340, "tid": 3341, "process_name": "crypt0r.exe", "start_address": "0x00401000", "priority": 10, "state": "Running" },
+    { "pid": 3340, "tid": 3342, "process_name": "crypt0r.exe", "start_address": "0x00412000", "priority": 8,  "state": "Running" },
+    { "pid": 1640, "tid": 1641, "process_name": "explorer.exe","start_address": "0x00701000", "priority": 6,  "state": "Waiting" }
+  ],
+
+  "process_privileges": [
+    { "privilege": "SeDebugPrivilege",         "description": "Debug programs",               "state": "Enabled"  },
+    { "privilege": "SeBackupPrivilege",        "description": "Back up files and directories", "state": "Enabled"  },
+    { "privilege": "SeShutdownPrivilege",      "description": "Shut down the system",          "state": "Disabled" },
+    { "privilege": "SeChangeNotifyPrivilege",  "description": "Bypass traverse checking",      "state": "Enabled"  }
+  ]
+}

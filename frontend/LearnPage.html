@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dodo Security — أكاديمية التحليل الجنائي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600;700&family=Noto+Kufi+Arabic:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════
+   THEME SYSTEM — متوافق مع نظام dodo الأصلي
+   القيم: 'dark' (افتراضي) | 'pro' (light)
+   يُقرأ/يُحفظ في: localStorage key = 'dodo-theme'
+═══════════════════════════════════════════ */
+
+/* ── DARK THEME (terminal / hacker) ── */
+:root {
+  --accent:        #00ff88;
+  --accent-dim:    #00c96a;
+  --accent-ice:    #7af0ff;
+  --accent-amber:  #ffb020;
+  --accent-danger: #ff3b3b;
+  --accent-purple: #a78bfa;
+
+  --bg0: #060809;
+  --bg1: #090c0f;
+  --bg2: #0d1117;
+  --bg3: #131920;
+  --bg4: #1a2230;
+
+  --t0:  #e4ede5;
+  --t1:  #8a9e8c;
+  --t2:  #3f5241;
+
+  --border:        rgba(0,255,136,0.08);
+  --border-strong: rgba(0,255,136,0.2);
+  --border-muted:  rgba(255,255,255,0.05);
+
+  --card-bg:    rgba(13,17,23,0.8);
+  /* كود — خلفية داكنة جداً مع نص سماوي */
+  --code-bg:    #020404;
+  --code-text:  #7af0ff;
+  --code-cmd:   #00ff88;
+  --code-arg:   #a78bfa;
+  --code-out:   #8a9e8c;
+  --code-cmt:   #3f5241;
+  --code-warn:  #ffb020;
+  --code-err:   #ff3b3b;
+
+  --scrollbar:  rgba(0,255,136,0.15);
+
+  --sidebar-bg:   #090c0f;
+  --content-bg:   #060809;
+  --nav-bg:       #090c0f;
+  --header-bg:    #090c0f;
+
+  --badge-green-bg:   rgba(0,255,136,0.1);
+  --badge-green-text: #00ff88;
+  --badge-green-bdr:  rgba(0,255,136,0.25);
+  --badge-ice-bg:   rgba(122,240,255,0.1);
+  --badge-ice-text: #7af0ff;
+  --badge-ice-bdr:  rgba(122,240,255,0.25);
+  --badge-amber-bg:   rgba(255,176,32,0.1);
+  --badge-amber-text: #ffb020;
+  --badge-amber-bdr:  rgba(255,176,32,0.25);
+  --badge-red-bg:   rgba(255,59,59,0.1);
+  --badge-red-text: #ff3b3b;
+  --badge-red-bdr:  rgba(255,59,59,0.25);
+  --badge-purple-bg:   rgba(167,139,250,0.1);
+  --badge-purple-text: #a78bfa;
+  --badge-purple-bdr:  rgba(167,139,250,0.25);
+
+  --flow-bg:     rgba(13,17,23,0.6);
+  --flow-border: rgba(0,255,136,0.07);
+  --flow-num-bg: rgba(0,255,136,0.1);
+  --flow-num-bdr:rgba(0,255,136,0.3);
+
+  --table-head-bg:  #0d1117;
+  --table-head-txt: #8a9e8c;
+  --table-bdr:      rgba(0,255,136,0.07);
+  --table-row-bdr:  rgba(255,255,255,0.025);
+  --table-hover:    rgba(0,255,136,0.02);
+
+  --quiz-bg:     rgba(13,17,23,0.6);
+  --quiz-border: rgba(0,255,136,0.1);
+  --quiz-hover:  rgba(0,255,136,0.04);
+  --quiz-correct-bg: rgba(0,255,136,0.1);
+  --quiz-wrong-bg:   rgba(255,59,59,0.08);
+
+  --challenge-bg:  rgba(167,139,250,0.03);
+  --challenge-bdr: rgba(167,139,250,0.25);
+
+  --note-warn-bg:  rgba(255,176,32,0.04);
+  --note-warn-bdr: rgba(255,176,32,0.2);
+  --note-err-bg:   rgba(255,59,59,0.04);
+  --note-err-bdr:  rgba(255,59,59,0.2);
+
+  --skill-bar-bg: rgba(0,255,136,0.08);
+  --grad-text:    linear-gradient(130deg, #00ff88 0%, #6effb8 50%, #7af0ff 100%);
+  --dot-color:    rgba(0,255,136,0.1);
+  --scanline:     rgba(0,255,136,0.18);
+
+  --toggle-bg:           rgba(9,12,15,0.9);
+  --toggle-border:       rgba(0,255,136,0.2);
+  --toggle-color:        #8a9e8c;
+  --toggle-shadow:       rgba(0,0,0,0.5);
+  --toggle-hover-bg:     rgba(0,255,136,0.08);
+  --toggle-hover-border: rgba(0,255,136,0.4);
+
+  --progress-bar:  rgba(0,255,136,0.06);
+  --mem-user-bg:   rgba(0,255,136,0.12);
+  --mem-user-bdr:  rgba(0,255,136,0.3);
+  --mem-kernel-bg: rgba(122,240,255,0.08);
+  --mem-kernel-bdr:rgba(122,240,255,0.2);
+  --mem-pool-bg:   rgba(167,139,250,0.08);
+  --mem-pool-bdr:  rgba(167,139,250,0.2);
+  --mem-crit-bg:   rgba(255,176,32,0.07);
+  --mem-crit-bdr:  rgba(255,176,32,0.2);
+
+  --nav-active-bg:     rgba(0,255,136,0.05);
+  --nav-active-border: rgba(0,255,136,0.14);
+}
+
+/* ── PRO THEME (light / professional) ── */
+body.theme-pro {
+  --accent:        #0066ff;
+  --accent-dim:    #0052cc;
+  --accent-ice:    #06b6d4;
+  --accent-amber:  #d97706;
+  --accent-danger: #dc2626;
+  --accent-purple: #7c3aed;
+
+  --bg0: #f8fafc;
+  --bg1: #ffffff;
+  --bg2: #f1f5f9;
+  --bg3: #e2e8f0;
+  --bg4: #cbd5e1;
+
+  --t0:  #0f172a;
+  --t1:  #334155;
+  --t2:  #64748b;
+
+  --border:        rgba(0,102,255,0.1);
+  --border-strong: rgba(0,102,255,0.25);
+  --border-muted:  rgba(0,0,0,0.07);
+
+  --card-bg:    #ffffff;
+  /* كود — خلفية داكنة في كلا الثيمين لضمان قراءة الكود دائماً */
+  --code-bg:    #1e293b;
+  --code-text:  #7dd3fc;
+  --code-cmd:   #4ade80;
+  --code-arg:   #c084fc;
+  --code-out:   #94a3b8;
+  --code-cmt:   #475569;
+  --code-warn:  #fbbf24;
+  --code-err:   #f87171;
+
+  --scrollbar:  rgba(0,102,255,0.18);
+
+  --sidebar-bg:   #ffffff;
+  --content-bg:   #f8fafc;
+  --nav-bg:       #ffffff;
+  --header-bg:    #ffffff;
+
+  --badge-green-bg:   rgba(0,102,255,0.07);
+  --badge-green-text: #0052cc;
+  --badge-green-bdr:  rgba(0,102,255,0.2);
+  --badge-ice-bg:   rgba(6,182,212,0.07);
+  --badge-ice-text: #0891b2;
+  --badge-ice-bdr:  rgba(6,182,212,0.2);
+  --badge-amber-bg:   rgba(217,119,6,0.07);
+  --badge-amber-text: #b45309;
+  --badge-amber-bdr:  rgba(217,119,6,0.2);
+  --badge-red-bg:   rgba(220,38,38,0.07);
+  --badge-red-text: #b91c1c;
+  --badge-red-bdr:  rgba(220,38,38,0.2);
+  --badge-purple-bg:   rgba(124,58,237,0.07);
+  --badge-purple-text: #6d28d9;
+  --badge-purple-bdr:  rgba(124,58,237,0.2);
+
+  --flow-bg:     #f8fafc;
+  --flow-border: rgba(0,102,255,0.09);
+  --flow-num-bg: rgba(0,102,255,0.07);
+  --flow-num-bdr:rgba(0,102,255,0.2);
+
+  --table-head-bg:  #f1f5f9;
+  --table-head-txt: #64748b;
+  --table-bdr:      rgba(0,0,0,0.06);
+  --table-row-bdr:  rgba(0,0,0,0.035);
+  --table-hover:    rgba(0,102,255,0.025);
+
+  --quiz-bg:     #ffffff;
+  --quiz-border: rgba(0,102,255,0.1);
+  --quiz-hover:  rgba(0,102,255,0.04);
+  --quiz-correct-bg: rgba(0,102,255,0.08);
+  --quiz-wrong-bg:   rgba(220,38,38,0.06);
+
+  --challenge-bg:  rgba(124,58,237,0.03);
+  --challenge-bdr: rgba(124,58,237,0.18);
+
+  --note-warn-bg:  rgba(217,119,6,0.05);
+  --note-warn-bdr: rgba(217,119,6,0.2);
+  --note-err-bg:   rgba(220,38,38,0.05);
+  --note-err-bdr:  rgba(220,38,38,0.2);
+
+  --skill-bar-bg: rgba(0,102,255,0.07);
+  --grad-text:    linear-gradient(130deg, #0066ff 0%, #06b6d4 50%, #7c3aed 100%);
+  --dot-color:    rgba(0,102,255,0.05);
+  --scanline:     rgba(0,102,255,0.06);
+
+  --toggle-bg:           rgba(255,255,255,0.95);
+  --toggle-border:       rgba(0,102,255,0.15);
+  --toggle-color:        #334155;
+  --toggle-shadow:       rgba(0,0,0,0.08);
+  --toggle-hover-bg:     rgba(0,102,255,0.06);
+  --toggle-hover-border: rgba(0,102,255,0.3);
+
+  --progress-bar:  rgba(0,102,255,0.06);
+  --mem-user-bg:   rgba(0,102,255,0.07);
+  --mem-user-bdr:  rgba(0,102,255,0.2);
+  --mem-kernel-bg: rgba(6,182,212,0.07);
+  --mem-kernel-bdr:rgba(6,182,212,0.2);
+  --mem-pool-bg:   rgba(124,58,237,0.07);
+  --mem-pool-bdr:  rgba(124,58,237,0.2);
+  --mem-crit-bg:   rgba(217,119,6,0.07);
+  --mem-crit-bdr:  rgba(217,119,6,0.2);
+
+  --nav-active-bg:     rgba(0,102,255,0.05);
+  --nav-active-border: rgba(0,102,255,0.14);
+}
+
+  --progress-bar: rgba(0,82,204,0.06);
+  --mem-user-bg:   rgba(0,82,204,0.07);
+  --mem-user-bdr:  rgba(0,82,204,0.2);
+  --mem-kernel-bg: rgba(0,119,182,0.07);
+  --mem-kernel-bdr:rgba(0,119,182,0.2);
+  --mem-pool-bg:   rgba(124,58,237,0.07);
+  --mem-pool-bdr:  rgba(124,58,237,0.2);
+  --mem-crit-bg:   rgba(217,119,6,0.07);
+  --mem-crit-bdr:  rgba(217,119,6,0.2);
+}
+
+/* ═══════════════════════════════════════════
+   BASE STYLES
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  background-color: var(--bg0);
+  color: var(--t0);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Noise overlay — dark theme فقط */
+body:not(.theme-pro)::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 10px; }
+
+/* Layout */
+.app { display: flex; min-height: 100vh; }
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes blink     { 0%,100%{opacity:1}  50%{opacity:0.15} }
+@keyframes float     { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes rise      { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes scan      { 0%{top:-2px} 100%{top:100%} }
+@keyframes vscan     { 0%{transform:scaleY(0.3) translateY(-200%)} 100%{transform:scaleY(0.3) translateY(400%)} }
+@keyframes px        { 0%,75%,100%{background:var(--bg3)} 40%{background:var(--accent);box-shadow:0 0 5px var(--accent)} }
+@keyframes fadeSlide { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+@keyframes progress  { from{width:0%} }
+@keyframes glow      { 0%,100%{box-shadow:0 0 8px var(--accent)} 50%{box-shadow:0 0 22px var(--accent)} }
+@keyframes fadeIn    { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════ */
+.sidebar {
+  width: 240px;
+  background: var(--sidebar-bg);
+  border-left: 1px solid var(--border-muted);
+  position: fixed; top: 0; right: 0;
+  height: 100vh;
+  display: flex; flex-direction: column;
+  z-index: 50;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+/* Sidebar scan line — dark theme فقط */
+body:not(.theme-pro) .sidebar::after {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 1px; height: 100%;
+  background: linear-gradient(180deg, transparent 0%, var(--accent) 35%, var(--accent) 65%, transparent 100%);
+  opacity: 0.07; animation: vscan 6s linear infinite;
+}
+
+/* Logo */
+.logo-wrap {
+  display: flex; align-items: center; gap: 12px;
+  padding: 20px 18px;
+  border-bottom: 1px solid var(--border-muted);
+}
+.logo-px {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2px; width: 36px; height: 36px; flex-shrink: 0;
+}
+.logo-px span {
+  background: var(--bg3); border-radius: 2px;
+  animation: px 3.5s ease infinite;
+}
+.logo-px span:nth-child(2n) { animation-delay: .7s; }
+.logo-px span:nth-child(3n) { animation-delay: 1.4s; }
+.logo-px span:nth-child(4n) { animation-delay: 2.1s; }
+.logo-name { font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 0.88rem; color: var(--t0); }
+.logo-sub  { font-family: 'IBM Plex Mono', monospace; font-size: 0.48rem; letter-spacing: 0.2em; color: var(--accent); opacity: 0.6; margin-top: 3px; }
+
+/* Nav */
+.sidebar-nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
+.nav-section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.5rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--t2); padding: 12px 8px 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 8px;
+  font-size: 0.83rem; font-weight: 500;
+  color: var(--t1);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer; width: 100%; text-align: right;
+  background: transparent;
+  transition: all 0.2s ease;
+  margin-bottom: 1px;
+}
+.nav-item:hover { color: var(--t0); background: var(--bg3); }
+.nav-item.active {
+  color: var(--accent);
+  background: var(--nav-active-bg);
+  border-color: var(--nav-active-border);
+  position: relative;
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 2px; background: var(--accent); border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 8px var(--accent);
+}
+.nav-icon {
+  width: 28px; height: 28px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; flex-shrink: 0;
+  background: var(--bg3);
+  color: var(--t1); transition: all 0.2s;
+}
+.nav-item.active .nav-icon { background: var(--nav-active-bg); color: var(--accent); }
+
+/* Sidebar footer */
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-muted);
+}
+.status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); animation: blink 2s ease infinite;
+  box-shadow: 0 0 6px var(--accent);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════ */
+.main {
+  flex: 1; margin-right: 240px;
+  display: flex; flex-direction: column;
+  min-height: 100vh;
+  background: var(--content-bg);
+  transition: background 0.3s ease;
+}
+
+/* Header */
+.page-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-muted);
+  padding: 40px 40px 36px;
+  position: relative; overflow: hidden;
+  transition: background 0.3s ease;
+}
+.dot-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.scanline {
+  background: linear-gradient(90deg, transparent, var(--scanline), transparent);
+  animation: scan 8s linear infinite;
+  position: absolute; left: 0; right: 0; height: 1px; z-index: 2;
+}
+.hud-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+  background: var(--bg2);
+  padding: 5px 12px; border-radius: 4px;
+  margin-bottom: 16px;
+}
+.hud-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: blink 2s ease infinite; }
+.page-title { font-size: 2.2rem; font-weight: 900; line-height: 1.2; margin-bottom: 10px; }
+.grad-text {
+  background: var(--grad-text);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.page-subtitle { font-size: 0.9rem; color: var(--t1); max-width: 680px; line-height: 1.7; }
+
+/* Stats bar */
+.stats-bar {
+  display: flex; gap: 28px; margin-top: 24px;
+  padding-top: 20px; border-top: 1px solid var(--border-muted);
+}
+.stat-item { display: flex; flex-direction: column; gap: 3px; }
+.stat-num { font-family: 'IBM Plex Mono', monospace; font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+.stat-lbl { font-size: 0.72rem; color: var(--t2); }
+
+/* ═══════════════════════════════════════════
+   CONTENT BODY
+═══════════════════════════════════════════ */
+.content-body { display: flex; flex: 1; }
+
+/* Topic Nav (left sidebar) */
+.topic-nav {
+  width: 250px; flex-shrink: 0;
+  padding: 20px 12px;
+  position: sticky; top: 0;
+  height: 100vh; overflow-y: auto;
+  background: var(--nav-bg);
+  border-left: 1px solid var(--border-muted);
+  transition: background 0.3s ease;
+}
+.section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.5rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--t2); padding: 10px 8px 5px;
+}
+.topic-btn {
+  width: 100%; text-align: right;
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 10px;
+  font-size: 0.82rem; font-weight: 500;
+  color: var(--t1);
+  background: transparent; border: none;
+  border-right: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  border-radius: 6px 0 0 6px;
+}
+.topic-btn:hover { color: var(--t0); background: var(--bg3); border-right-color: var(--border-strong); }
+.topic-btn.active { color: var(--accent); border-right-color: var(--accent); font-weight: 700; background: var(--nav-active-bg); }
+.topic-btn .t-icon { font-size: 0.7rem; opacity: 0.7; flex-shrink: 0; }
+.topic-btn.active .t-icon { opacity: 1; color: var(--accent); }
+
+/* Topic panels */
+.content-area { flex: 1; padding: 32px 36px; max-width: 900px; }
+.topic-panel { display: none; animation: fadeIn 0.35s ease both; }
+.topic-panel.visible { display: block; }
+
+/* ═══════════════════════════════════════════
+   COMPONENTS
+═══════════════════════════════════════════ */
+
+/* Section header */
+.section-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 22px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-muted);
+}
+.section-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.section-title { font-size: 1.7rem; font-weight: 900; color: var(--t0); }
+.section-sublabel { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t2); margin-bottom: 3px; }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 9999px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.04em;
+}
+.badge-green  { background: var(--badge-green-bg);  color: var(--badge-green-text);  border: 1px solid var(--badge-green-bdr); }
+.badge-ice    { background: var(--badge-ice-bg);    color: var(--badge-ice-text);    border: 1px solid var(--badge-ice-bdr); }
+.badge-amber  { background: var(--badge-amber-bg);  color: var(--badge-amber-text);  border: 1px solid var(--badge-amber-bdr); }
+.badge-red    { background: var(--badge-red-bg);    color: var(--badge-red-text);    border: 1px solid var(--badge-red-bdr); }
+.badge-purple { background: var(--badge-purple-bg); color: var(--badge-purple-text); border: 1px solid var(--badge-purple-bdr); }
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  opacity: 0.8;
+}
+.card:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: 0 10px 36px rgba(0,0,0,0.2); }
+.card-p { padding: 20px; }
+.card-p-sm { padding: 16px; }
+
+/* Code blocks — خلفية داكنة دائماً في كلا الثيمين لضمان قراءة الكود */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 20px 20px 20px 50px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  line-height: 1.85;
+  color: var(--code-text);
+  overflow-x: auto;
+  position: relative;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+.code-block .cmd  { color: var(--code-cmd); }
+.code-block .arg  { color: var(--code-arg); }
+.code-block .out  { color: var(--code-out); }
+.code-block .cmt  { color: var(--code-cmt); font-style: italic; }
+.code-block .warn { color: var(--code-warn); }
+.code-block .err  { color: var(--code-err); }
+.code-block .copy-btn {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  color: #64748b; font-size: 0.58rem; padding: 3px 9px;
+  border-radius: 4px; cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+  transition: all 0.2s;
+}
+.code-block .copy-btn:hover { color: var(--code-cmd); border-color: rgba(255,255,255,0.25); }
+
+/* Info text */
+.lead { font-size: 0.92rem; color: var(--t1); line-height: 1.8; margin-bottom: 20px; }
+.body-text { font-size: 0.86rem; color: var(--t1); line-height: 1.8; }
+
+/* Grid layouts */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+/* Flow steps */
+.flow-step {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 16px;
+  background: var(--flow-bg);
+  border: 1px solid var(--flow-border);
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+.flow-step:hover { border-color: var(--border-strong); background: var(--nav-active-bg); }
+.flow-num {
+  min-width: 28px; height: 28px;
+  background: var(--flow-num-bg);
+  border: 1px solid var(--flow-num-bdr);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem;
+  color: var(--accent); flex-shrink: 0;
+}
+.flow-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; color: var(--t0); }
+
+/* Notes/alerts */
+.note {
+  display: flex; gap: 12px; padding: 14px 16px;
+  border-radius: 10px; margin-bottom: 12px;
+}
+.note-warn { background: var(--note-warn-bg); border: 1px solid var(--note-warn-bdr); }
+.note-err  { background: var(--note-err-bg);  border: 1px solid var(--note-err-bdr); }
+.note-title { font-weight: 700; font-size: 0.84rem; margin-bottom: 3px; color: var(--t0); }
+.note-body  { font-size: 0.8rem; color: var(--t1); line-height: 1.6; }
+
+/* Tables */
+.art-table { width: 100%; border-collapse: collapse; }
+.art-table th {
+  background: var(--table-head-bg);
+  color: var(--table-head-txt);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 10px 14px; border-bottom: 1px solid var(--table-bdr);
+  text-align: right; font-weight: 600;
+}
+.art-table td { padding: 11px 14px; border-bottom: 1px solid var(--table-row-bdr); font-size: 0.82rem; color: var(--t0); }
+.art-table tr:last-child td { border-bottom: none; }
+.art-table tr:hover td { background: var(--table-hover); }
+.table-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.table-head {
+  padding: 12px 16px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border-muted);
+}
+.table-head-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t2); }
+
+/* Skill bars */
+.skill-row { margin-bottom: 14px; }
+.skill-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--t1); margin-bottom: 6px; }
+.skill-pct  { font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-size: 0.75rem; }
+.skill-bar  { height: 5px; background: var(--skill-bar-bg); border-radius: 9999px; overflow: hidden; }
+.skill-fill {
+  height: 100%; border-radius: 9999px;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent), var(--accent-ice));
+  animation: progress 1.4s cubic-bezier(.23,.95,.45,1) both;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+/* Memory map */
+.mem-segment {
+  padding: 10px 16px; border-radius: 8px;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: filter 0.2s, transform 0.2s; cursor: default;
+}
+.mem-segment:hover { filter: brightness(1.1); transform: scaleX(1.01); }
+
+/* Quiz */
+.quiz-card { padding: 20px; margin-bottom: 20px; }
+.quiz-opt {
+  padding: 12px 16px;
+  background: var(--quiz-bg);
+  border: 1px solid var(--quiz-border);
+  border-radius: 8px;
+  cursor: pointer; margin-bottom: 8px;
+  font-size: 0.86rem; color: var(--t0);
+  transition: all 0.18s;
+}
+.quiz-opt:hover { border-color: var(--border-strong); background: var(--quiz-hover); }
+.quiz-opt.correct { border-color: var(--accent) !important; color: var(--accent); background: var(--quiz-correct-bg) !important; }
+.quiz-opt.wrong   { border-color: var(--accent-danger) !important; color: var(--accent-danger); background: var(--quiz-wrong-bg) !important; }
+
+/* Challenge box */
+.challenge-box {
+  border: 1px dashed var(--challenge-bdr);
+  border-radius: 12px; padding: 20px;
+  background: var(--challenge-bg);
+  margin-bottom: 16px;
+}
+
+/* Vol tabs */
+.tab-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.vol-tab {
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+  padding: 7px 16px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); color: var(--t1);
+  background: transparent; transition: all 0.2s;
+}
+.vol-tab:hover { color: var(--t0); border-color: var(--border-strong); }
+.vol-tab.active { color: var(--accent); border-color: var(--border-strong); background: var(--nav-active-bg); }
+
+/* Spacing helpers */
+.mb-2  { margin-bottom: 8px; }
+.mb-3  { margin-bottom: 14px; }
+.mb-4  { margin-bottom: 18px; }
+.mb-5  { margin-bottom: 24px; }
+.mb-6  { margin-bottom: 30px; }
+.mb-8  { margin-bottom: 40px; }
+.space-y > * + * { margin-top: 10px; }
+.mono { font-family: 'IBM Plex Mono', monospace; }
+.accent { color: var(--accent); }
+.ice    { color: var(--accent-ice); }
+.amber  { color: var(--accent-amber); }
+.danger { color: var(--accent-danger); }
+.purple { color: var(--accent-purple); }
+.muted  { color: var(--t1); }
+.bold   { font-weight: 700; }
+code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82em;
+  color: var(--accent);
+  background: var(--bg3);
+  padding: 1px 5px; border-radius: 3px;
+}
+
+/* Deep lesson content */
+.lesson-section {
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-muted);
+}
+.lesson-section:last-child { border-bottom: none; }
+.lesson-h3 {
+  font-size: 1rem; font-weight: 700; color: var(--t0);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.lesson-h3::before {
+  content: '';
+  display: inline-block; width: 3px; height: 14px;
+  background: var(--accent); border-radius: 2px;
+}
+.highlight-box {
+  background: var(--bg3); border-right: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px; margin: 12px 0;
+  font-size: 0.85rem; color: var(--t1); line-height: 1.7;
+}
+.definition-grid { display: grid; grid-template-columns: 140px 1fr; gap: 8px 16px; font-size: 0.84rem; }
+.def-term { font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-size: 0.76rem; padding-top: 2px; }
+.def-desc { color: var(--t1); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════
+   THEME TOGGLE BUTTON
+═══════════════════════════════════════════ */
+#theme-toggle {
+  position: fixed; bottom: 22px; left: 22px; z-index: 9999;
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 9999px;
+  border: 1px solid var(--toggle-border);
+  background: var(--toggle-bg); color: var(--toggle-color);
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem;
+  letter-spacing: 0.05em; cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px var(--toggle-shadow);
+  transition: all 0.25s ease; user-select: none;
+}
+#theme-toggle:hover {
+  background: var(--toggle-hover-bg);
+  border-color: var(--toggle-hover-border);
+  transform: translateY(-2px);
+}
+.toggle-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent); animation: blink 2s ease infinite; }
+
+/* Reading progress */
+.reading-progress {
+  position: sticky; top: 0; z-index: 10; height: 3px;
+  background: var(--progress-bar);
+}
+.reading-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.1s linear; }
+
+/* ═══════════════════════════════════════════
+   LESSON CONTENT STYLES
+═══════════════════════════════════════════ */
+.concept-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 18px;
+  transition: border-color 0.2s;
+}
+.concept-card:hover { border-color: var(--border-strong); }
+.concept-title {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 0.9rem; color: var(--t0); margin-bottom: 8px;
+}
+.concept-body { font-size: 0.83rem; color: var(--t1); line-height: 1.75; }
+
+.big-quote {
+  padding: 20px 24px;
+  border-right: 4px solid var(--accent);
+  background: var(--bg3); border-radius: 0 10px 10px 0;
+  font-size: 0.95rem; color: var(--t0); line-height: 1.6;
+  font-style: italic; margin: 20px 0;
+}
+
+/* ═══════════════════════════════════════════
+   INLINE ICONS
+═══════════════════════════════════════════ */
+.icon-inline { font-size: 0.75rem; margin-left: 4px; opacity: 0.7; }
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<!-- ═══════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="logo-wrap">
+    <div class="logo-px">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div>
+      <div class="logo-name">dodo Security</div>
+      <div class="logo-sub">FORENSICS SUITE</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">main</div>
+
+    <a href="/home" class="nav-item">
+      <div class="nav-icon"><i class="fa-solid fa-house"></i></div>
+      الرئيسية
+    </a>
+
+    <div class="nav-section-label">analysis</div>
+
+    <a href="/analyzer" class="nav-item">
+      <div class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      التحليل (Analyzer)
+    </a>
+
+    <a href="/acquisition" class="nav-item">
+      <div class="nav-icon"><i class="fa-solid fa-download"></i></div>
+      الالتقاط (Acquisition)
+    </a>
+
+    <div class="nav-section-label">learn</div>
+
+    <a href="/learn" class="nav-item active">
+      <div class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      أكاديمية الجنائيات
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div class="status-dot"></div>
+      <div class="mono" style="font-size:0.6rem;color:var(--t1)">
+        النظام يعمل
+        <span style="display:block;font-size:0.52rem;margin-top:2px;color:var(--t2)">System Online</span>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="mono" style="font-size:0.52rem;color:var(--t2)">dodo / main</span>
+      <span class="badge badge-green" style="font-size:0.5rem">v2026</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════
+     MAIN
+═══════════════════════════════════════ -->
+<main class="main">
+
+  <!-- Reading progress bar -->
+  <div class="reading-progress"><div class="reading-bar" id="readingBar"></div></div>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="dot-grid"></div>
+    <div class="scanline"></div>
+    <div style="position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:200px;border-radius:50%;background:rgba(0,255,136,0.03);filter:blur(80px);pointer-events:none"></div>
+
+    <div class="hud-tag">
+      <div class="hud-dot"></div>
+      MEMORY FORENSICS ACADEMY — DODO SECURITY
+    </div>
+
+    <h1 class="page-title">
+      <span class="grad-text">أكاديمية</span>
+      <span> التحليل الجنائي للذاكرة</span>
+    </h1>
+    <p class="page-subtitle">
+      مصدرك الشامل لتعلم تحليل الذاكرة من الصفر — ابدأ بلا خلفية مسبقة وصل إلى مستوى المحقق الجنائي الرقمي المحترف. كل درس مبني على ما قبله بشكل تصاعدي.
+    </p>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-num">12</div>
+        <div class="stat-lbl">درساً معمقاً</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-lbl">مستويات تصاعدية</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-lbl">تحديات CTF</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0→∞</div>
+        <div class="stat-lbl">من الصفر للاحتراف</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content Body -->
+  <div class="content-body">
+
+    <!-- Topic Navigation -->
+    <nav class="topic-nav">
+      <div class="section-label">📚 مستوى 01 — أساسيات مطلقة</div>
+      <div style="margin-bottom:16px">
+        <button class="topic-btn active" onclick="showTopic('what-is-forensics')">
+          <i class="fa-solid fa-circle-question t-icon"></i>ما هو التحليل الجنائي؟
+        </button>
+        <button class="topic-btn" onclick="showTopic('how-computer-works')">
+          <i class="fa-solid fa-microchip t-icon"></i>كيف يعمل الحاسوب؟
+        </button>
+        <button class="topic-btn" onclick="showTopic('what-is-ram')">
+          <i class="fa-solid fa-memory t-icon"></i>ما هي الذاكرة RAM؟
+        </button>
+        <button class="topic-btn" onclick="showTopic('mem-arch')">
+          <i class="fa-solid fa-layer-group t-icon"></i>معمارية الذاكرة
+        </button>
+        <button class="topic-btn" onclick="showTopic('acquisition')">
+          <i class="fa-solid fa-camera t-icon"></i>التقاط الذاكرة
+        </button>
+      </div>
+
+      <div class="section-label">🔬 مستوى 02 — التحليل العملي</div>
+      <div style="margin-bottom:16px">
+        <button class="topic-btn" onclick="showTopic('volatility-intro')">
+          <i class="fa-solid fa-terminal t-icon"></i>Volatility — مقدمة
+        </button>
+        <button class="topic-btn" onclick="showTopic('processes')">
+          <i class="fa-solid fa-diagram-project t-icon"></i>تحليل العمليات
+        </button>
+        <button class="topic-btn" onclick="showTopic('network')">
+          <i class="fa-solid fa-network-wired t-icon"></i>آثار الشبكة
+        </button>
+        <button class="topic-btn" onclick="showTopic('artifacts')">
+          <i class="fa-solid fa-fingerprint t-icon"></i>الآثار الجنائية
+        </button>
+      </div>
+
+      <div class="section-label">⚔️ مستوى 03 — متقدم</div>
+      <div style="margin-bottom:16px">
+        <button class="topic-btn" onclick="showTopic('malware')">
+          <i class="fa-solid fa-bug t-icon"></i>كشف البرامج الخبيثة
+        </button>
+        <button class="topic-btn" onclick="showTopic('injection')">
+          <i class="fa-solid fa-syringe t-icon"></i>حقن العمليات
+        </button>
+        <button class="topic-btn" onclick="showTopic('rootkit')">
+          <i class="fa-solid fa-ghost t-icon"></i>Rootkits والتخفي
+        </button>
+      </div>
+
+      <div class="section-label">🏆 تطبيق</div>
+      <div>
+        <button class="topic-btn" onclick="showTopic('challenges')">
+          <i class="fa-solid fa-trophy t-icon"></i>CTF Challenges
+        </button>
+        <button class="topic-btn" onclick="showTopic('quiz')">
+          <i class="fa-solid fa-circle-check t-icon"></i>اختبر نفسك
+        </button>
+      </div>
+    </nav>
+
+    <!-- Content Area -->
+    <div class="content-area" id="contentArea">
+
+      <!-- ═══════════════════════════════════════
+           LESSON 1: ما هو التحليل الجنائي الرقمي؟
+      ═══════════════════════════════════════ -->
+      <div id="topic-what-is-forensics" class="topic-panel visible">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(0,255,136,0.1)">
+            <i class="fa-solid fa-circle-question accent"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 01 — الدرس الأول</div>
+            <h2 class="section-title">ما هو التحليل الجنائي الرقمي؟</h2>
+          </div>
+          <span class="badge badge-green" style="margin-right:auto">مبتدئ</span>
+        </div>
+
+        <div class="lesson-section">
+          <div class="big-quote">
+            "Digital Forensics هو علم جمع وتحليل والحفاظ على الأدلة الرقمية بطريقة علمية ومقبولة قانونياً — تماماً كما يجمع المحقق الجنائي بصمات الأصابع من مسرح الجريمة، لكن في العالم الرقمي."
+          </div>
+
+          <h3 class="lesson-h3">ماذا يعني هذا بالتحديد؟</h3>
+          <p class="body-text mb-4">
+            عندما يحدث هجوم إلكتروني أو جريمة رقمية، يترك المهاجم آثاراً لا مرئية في الأنظمة — ملفات، اتصالات، عمليات مشبوهة، وبيانات مخزنة في الذاكرة. وظيفة المحلل الجنائي الرقمي هي إيجاد هذه الآثار، فهمها، وتوثيقها بطريقة يمكن الاعتماد عليها في التحقيقات.
+          </p>
+
+          <div class="grid-2 mb-5">
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-search accent"></i>الكشف والتحقيق</div>
+              <div class="concept-body">اكتشاف ما حدث بالضبط خلال الهجوم: أي ملفات وصل إليها المهاجم؟ ماذا سرق؟ كيف دخل؟</div>
+            </div>
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-gavel amber"></i>الدليل القانوني</div>
+              <div class="concept-body">جمع الأدلة بطريقة محفوظة وموثقة يمكن تقديمها في المحاكم أو التحقيقات الرسمية.</div>
+            </div>
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-clock-rotate-left ice"></i>إعادة بناء الأحداث</div>
+              <div class="concept-body">ترتيب ما حدث زمنياً: متى دخل المهاجم؟ ماذا فعل أولاً؟ كيف تحرك داخل الشبكة؟</div>
+            </div>
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-shield-halved purple"></i>منع المستقبل</div>
+              <div class="concept-body">فهم نقاط الضعف التي استغلها المهاجم لإصلاحها وتعزيز الدفاعات.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">أنواع التحليل الجنائي الرقمي</h3>
+          <p class="body-text mb-4">
+            مجال Digital Forensics واسع جداً. يوجد عدة فروع متخصصة، وما ستتعلمه في هذه الأكاديمية هو <strong>Memory Forensics</strong> — أحد أقوى وأحدث هذه الفروع.
+          </p>
+          <div class="space-y mb-5">
+            <div class="flow-step">
+              <div class="flow-num"><i class="fa-solid fa-hard-drive" style="font-size:0.6rem"></i></div>
+              <div>
+                <div class="flow-title">Disk Forensics — جنائيات القرص الصلب</div>
+                <div class="body-text">تحليل الملفات المحذوفة والأنشطة على القرص الصلب. الأقدم والأكثر شيوعاً. يستخدم أدوات مثل Autopsy وFTK.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num"><i class="fa-solid fa-memory" style="font-size:0.6rem;color:var(--accent)"></i></div>
+              <div>
+                <div class="flow-title" style="color:var(--accent)">Memory Forensics — جنائيات الذاكرة ← أنت هنا</div>
+                <div class="body-text">تحليل محتوى الذاكرة العشوائية (RAM) للكشف عن الهجمات الحية، البرامج الخبيثة، والبيانات المخفية. <strong>هذا ما ستتعلمه تماماً.</strong></div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num"><i class="fa-solid fa-network-wired" style="font-size:0.6rem"></i></div>
+              <div>
+                <div class="flow-title">Network Forensics — جنائيات الشبكة</div>
+                <div class="body-text">تحليل حزم البيانات المسجلة على الشبكة لتتبع الاتصالات المشبوهة. يستخدم أدوات مثل Wireshark.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num"><i class="fa-solid fa-mobile-screen" style="font-size:0.6rem"></i></div>
+              <div>
+                <div class="flow-title">Mobile Forensics — جنائيات الهواتف</div>
+                <div class="body-text">استخراج البيانات من الهواتف الذكية — الرسائل، المواقع، التطبيقات.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">لماذا Memory Forensics بالذات؟</h3>
+          <p class="body-text mb-4">
+            الذاكرة العشوائية تحتوي على شيء لا يمكن للمهاجم إخفاؤه — <strong>ما يحدث الآن</strong>. حتى أكثر البرامج الخبيثة تطوراً، التي تحذف كل أثر من القرص الصلب، يجب أن تعيش في الذاكرة لكي تعمل. هذا يجعل الذاكرة المصدر الأكثر صدقاً وغنى للأدلة الجنائية في هجمات اليوم.
+          </p>
+          <div class="highlight-box">
+            <strong>البرامج الخبيثة "بلا ملفات" (Fileless Malware):</strong> أحدث أنواع الهجمات تعمل بالكامل في الذاكرة دون كتابة أي ملف على القرص. <strong>الذاكرة هي الدليل الوحيد الممكن.</strong>
+          </div>
+          <div class="table-wrap mb-5">
+            <div class="table-head"><span class="table-head-label">// مقارنة: الذاكرة مقابل القرص كمصدر للأدلة</span></div>
+            <table class="art-table">
+              <thead><tr><th>الجانب</th><th>ذاكرة RAM</th><th>القرص الصلب</th></tr></thead>
+              <tbody>
+                <tr><td>الأدلة المتوفرة</td><td><span class="badge badge-green">بيانات حية، عمليات، اتصالات</span></td><td><span class="badge badge-ice">ملفات، تاريخ، سجلات</span></td></tr>
+                <tr><td>الثبات</td><td><span class="badge badge-red">متطايرة — تختفي عند إيقاف التشغيل</span></td><td><span class="badge badge-green">دائمة</span></td></tr>
+                <tr><td>الكشف عن Fileless Malware</td><td><span class="badge badge-green">ممتاز</span></td><td><span class="badge badge-red">مستحيل</span></td></tr>
+                <tr><td>كلمات المرور والمفاتيح</td><td><span class="badge badge-amber">موجودة في نص صريح</span></td><td><span class="badge badge-red">مشفرة عادةً</span></td></tr>
+                <tr><td>الصعوبة التقنية</td><td><span class="badge badge-amber">متوسطة إلى عالية</span></td><td><span class="badge badge-green">منخفضة إلى متوسطة</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">ماذا ستتعلم في هذه الأكاديمية؟</h3>
+          <div class="space-y mb-4">
+            <div class="flow-step"><div class="flow-num">1</div><div><span class="bold">الأساسيات:</span> <span class="muted">كيف يعمل الحاسوب والذاكرة، وما الذي تحتويه.</span></div></div>
+            <div class="flow-step"><div class="flow-num">2</div><div><span class="bold">الالتقاط:</span> <span class="muted">كيف تأخذ نسخة من الذاكرة بطريقة علمية صحيحة.</span></div></div>
+            <div class="flow-step"><div class="flow-num">3</div><div><span class="bold">التحليل بـ Volatility:</span> <span class="muted">الأداة الأشهر عالمياً لتحليل الذاكرة.</span></div></div>
+            <div class="flow-step"><div class="flow-num">4</div><div><span class="bold">كشف الهجمات:</span> <span class="muted">العمليات المخفية، حقن الكود، الاتصالات الخفية.</span></div></div>
+            <div class="flow-step"><div class="flow-num">5</div><div><span class="bold">التحديات العملية:</span> <span class="muted">سيناريوهات حقيقية من تحقيقات ومسابقات CTF.</span></div></div>
+          </div>
+          <div class="note note-warn">
+            <i class="fa-solid fa-triangle-exclamation amber" style="margin-top:2px;flex-shrink:0"></i>
+            <div>
+              <div class="note-title">لا تحتاج خلفية مسبقة!</div>
+              <div class="note-body">هذه الأكاديمية مصممة من الصفر المطلق. ستشرح كل مصطلح تقني عند أول ظهوره. كل ما تحتاجه هو الفضول والصبر.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 2: كيف يعمل الحاسوب؟
+      ═══════════════════════════════════════ -->
+      <div id="topic-how-computer-works" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(122,240,255,0.1)">
+            <i class="fa-solid fa-microchip ice"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 01 — الدرس الثاني</div>
+            <h2 class="section-title">كيف يعمل الحاسوب؟</h2>
+          </div>
+          <span class="badge badge-ice" style="margin-right:auto">أساسي</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">المبدأ الأساسي: المعالج والذاكرة</h3>
+          <p class="body-text mb-4">
+            قبل أن تتعلم كيف تحلل الذاكرة، يجب أن تفهم لماذا توجد الذاكرة أصلاً وكيف يتعامل معها الحاسوب. الفهم الصحيح هنا سيجعل كل مفهوم لاحق واضحاً تماماً.
+          </p>
+          <p class="body-text mb-5">
+            كل حاسوب في جوهره يقوم بشيء واحد فقط: <strong>تنفيذ التعليمات</strong>. المعالج (CPU) هو من ينفذ هذه التعليمات، والذاكرة (RAM) هي المكان الذي تُخزَّن فيه هذه التعليمات والبيانات ريثما يعالجها المعالج.
+          </p>
+
+          <div class="highlight-box">
+            <strong>مثال بسيط:</strong> عندما تفتح متصفح Chrome، نظام التشغيل يحمّل برنامج Chrome من القرص الصلب إلى الذاكرة. ثم يبدأ المعالج بقراءة تعليمات Chrome من الذاكرة وتنفيذها واحدة تلو الأخرى.
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">المكونات الأساسية وأدوارها</h3>
+          <div class="space-y mb-5">
+            <div class="flow-step">
+              <div class="flow-num"><i class="fa-solid fa-bolt" style="font-size:0.6rem;color:var(--accent)"></i></div>
+              <div>
+                <div class="flow-title">CPU — المعالج المركزي</div>
+                <div class="body-text">عقل الحاسوب. ينفذ التعليمات بسرعة مليارات العمليات في الثانية. يحتاج البيانات قريبة منه لأنه لا يمكنه قراءتها من القرص مباشرةً — بطيء جداً.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num"><i class="fa-solid fa-memory" style="font-size:0.6rem;color:var(--accent-ice)"></i></div>
+              <div>
+                <div class="flow-title">RAM — الذاكرة العشوائية</div>
+                <div class="body-text">ذاكرة عمل مؤقتة وسريعة للغاية. كل ما يعمل الآن — البرامج المفتوحة، الملفات قيد التعديل، الاتصالات النشطة — موجود هنا. <strong>تُمحى تلقائياً عند إيقاف التشغيل.</strong></div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num"><i class="fa-solid fa-hard-drive" style="font-size:0.6rem"></i></div>
+              <div>
+                <div class="flow-title">Storage — القرص الصلب / SSD</div>
+                <div class="body-text">تخزين دائم وبطيء نسبياً. ملفاتك، برامجك، نظام التشغيل — كلها هنا. لا يمكن للـ CPU قراءتها مباشرةً، يجب نقلها أولاً إلى RAM.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num"><i class="fa-brands fa-windows" style="font-size:0.6rem"></i></div>
+              <div>
+                <div class="flow-title">OS — نظام التشغيل</div>
+                <div class="body-text">البرنامج الأساسي (Windows / Linux / macOS) الذي يدير كل شيء — يتحكم في الذاكرة، يشغّل البرامج، يدير الملفات، ويتحكم في الأجهزة.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">User Mode مقابل Kernel Mode</h3>
+          <p class="body-text mb-4">
+            هذا المفهوم أساسي لفهم كل ما سيأتي لاحقاً. نظام التشغيل يقسم عمل المعالج إلى مستويين:
+          </p>
+          <div class="grid-2 mb-5">
+            <div class="concept-card" style="border-color:var(--badge-green-bdr)">
+              <div class="concept-title" style="color:var(--accent)"><i class="fa-solid fa-user"></i>User Mode</div>
+              <div class="concept-body">حيث تعمل برامجك العادية (Chrome، Word، Photoshop). لديها صلاحيات محدودة — لا يمكنها الوصول المباشر للأجهزة أو ذاكرة البرامج الأخرى. <strong>عزل بين البرامج.</strong></div>
+            </div>
+            <div class="concept-card" style="border-color:var(--badge-ice-bdr)">
+              <div class="concept-title" style="color:var(--accent-ice)"><i class="fa-solid fa-crown"></i>Kernel Mode</div>
+              <div class="concept-body">حيث يعمل نظام التشغيل نفسه. <strong>صلاحيات كاملة</strong> — يمكن الوصول لأي شيء في الذاكرة، الأجهزة، وكل الموارد. البرامج الخبيثة تسعى دائماً للوصول لهذا المستوى.</div>
+            </div>
+          </div>
+          <div class="note note-warn">
+            <i class="fa-solid fa-lightbulb amber" style="margin-top:2px;flex-shrink:0"></i>
+            <div>
+              <div class="note-title">لماذا يهمنا هذا الفصل؟</div>
+              <div class="note-body">الـ Rootkits الخطيرة تعمل في Kernel Mode وتعطل نظام الأمان. الـ shellcode المحقون في بعض الأحيان يحاول الانتقال من User Mode إلى Kernel Mode (Privilege Escalation). فهم هذا الفصل سيجعل تحليلاتك أعمق بكثير.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">دورة حياة البرنامج في الذاكرة</h3>
+          <p class="body-text mb-4">
+            فهم ما يحدث عندما تشغّل برنامجاً يساعدك على معرفة ما تبحث عنه في التحليل الجنائي.
+          </p>
+          <div class="space-y mb-4">
+            <div class="flow-step"><div class="flow-num">1</div><div><span class="bold">الطلب:</span> <span class="muted">تضغط على Chrome — Windows يتلقى طلب تشغيل.</span></div></div>
+            <div class="flow-step"><div class="flow-num">2</div><div><span class="bold">التحميل:</span> <span class="muted">Windows يقرأ ملف <code>chrome.exe</code> من القرص ويحمّله في RAM.</span></div></div>
+            <div class="flow-step"><div class="flow-num">3</div><div><span class="bold">إنشاء العملية:</span> <span class="muted">Windows ينشئ "عملية" (Process) جديدة لـ Chrome — كيان منفصل بذاكرته الخاصة.</span></div></div>
+            <div class="flow-step"><div class="flow-num">4</div><div><span class="bold">التنفيذ:</span> <span class="muted">المعالج يبدأ تنفيذ تعليمات Chrome من الذاكرة.</span></div></div>
+            <div class="flow-step"><div class="flow-num">5</div><div><span class="bold">الإنهاء:</span> <span class="muted">عند إغلاق Chrome، Windows يحرر الذاكرة المخصصة لها — لكن بعض البيانات قد تبقى أثراً جنائياً!</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 3: ما هي الذاكرة RAM؟
+      ═══════════════════════════════════════ -->
+      <div id="topic-what-is-ram" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(167,139,250,0.1)">
+            <i class="fa-solid fa-memory purple"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 01 — الدرس الثالث</div>
+            <h2 class="section-title">ما هي الذاكرة RAM وماذا تحتوي؟</h2>
+          </div>
+          <span class="badge badge-purple" style="margin-right:auto">أساسي</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">الذاكرة: مسرح الجريمة الرقمية</h3>
+          <p class="body-text mb-4">
+            الذاكرة العشوائية (Random Access Memory) هي الفضاء الذي يعيش فيه كل شيء يعمل على حاسوبك الآن. تخيلها كسطح مكتب كبير — كل ما تستخدمه الآن موجود على هذا السطح، وعندما تغلق الحاسوب يُمسح كل شيء.
+          </p>
+          <p class="body-text mb-5">
+            من منظور الجنائيات، الذاكرة تحتوي على ثلاثة أنواع من البيانات الثمينة: <strong>البيانات الحية</strong> (العمليات الجارية الآن)، <strong>البيانات المتبقية</strong> (بقايا عمليات أُنهيت ولم تُطمس منطقتها بعد)، و<strong>بيانات النظام</strong> (هياكل نظام التشغيل التي توثق كل شيء).
+          </p>
+
+          <div class="table-wrap mb-5">
+            <div class="table-head"><span class="table-head-label">// ماذا تجد في الذاكرة؟ — الكنز الجنائي</span></div>
+            <table class="art-table">
+              <thead><tr><th>نوع البيانات</th><th>ما تعنيه جنائياً</th><th>الأهمية</th></tr></thead>
+              <tbody>
+                <tr><td><span class="mono accent">كلمات المرور</span></td><td class="muted">كلمات المرور المستخدمة حديثاً أو المخزنة في بعض التطبيقات</td><td><span class="badge badge-red">حرجة</span></td></tr>
+                <tr><td><span class="mono accent">مفاتيح التشفير</span></td><td class="muted">مفاتيح AES وRSA النشطة — يمكن فك تشفير الملفات المشفرة</td><td><span class="badge badge-red">حرجة</span></td></tr>
+                <tr><td><span class="mono accent">NTLM Hashes</span></td><td class="muted">بصمات كلمات مرور Windows من عملية lsass.exe</td><td><span class="badge badge-red">حرجة</span></td></tr>
+                <tr><td><span class="mono accent">محتوى الحافظة</span></td><td class="muted">آخر ما نسخته — ربما كلمة مرور أو رمز سري</td><td><span class="badge badge-amber">عالية</span></td></tr>
+                <tr><td><span class="mono accent">تاريخ المتصفح</span></td><td class="muted">URLs زرتها، جلسات مفتوحة، cookies</td><td><span class="badge badge-amber">عالية</span></td></tr>
+                <tr><td><span class="mono accent">أوامر CMD/PowerShell</span></td><td class="muted">كل أمر نفذه المهاجم خلال الهجوم</td><td><span class="badge badge-amber">عالية</span></td></tr>
+                <tr><td><span class="mono accent">الاتصالات الشبكية</span></td><td class="muted">جميع الاتصالات المفتوحة والمغلقة مع عناوينها</td><td><span class="badge badge-green">متوسطة</span></td></tr>
+                <tr><td><span class="mono accent">العمليات المخفية</span></td><td class="muted">برامج خبيثة تخفي نفسها عن نظام التشغيل</td><td><span class="badge badge-red">حرجة</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">تنظيم الذاكرة: من منظور الجنائيات</h3>
+          <p class="body-text mb-4">
+            الذاكرة ليست فوضى عشوائية — لها تنظيم دقيق. كل جزء منها له وظيفة محددة. هذا التنظيم هو ما يمكّنك من العثور على ما تبحث عنه بدقة.
+          </p>
+          <div class="card card-p mb-5">
+            <div class="mono" style="font-size:0.6rem;color:var(--t2);margin-bottom:12px">// الأقسام الرئيسية للذاكرة الافتراضية — Windows x64</div>
+            <div class="space-y">
+              <div class="mem-segment" style="background:var(--mem-user-bg);border:1px solid var(--mem-user-bdr)">
+                <div>
+                  <div class="mono" style="font-size:0.72rem;color:var(--accent)">User Space (0x0000000000000000 – 0x00007FFFFFFFFFFF)</div>
+                  <div style="font-size:0.72rem;color:var(--t1);margin-top:3px">أكواد البرامج، مكتبات DLL، بيانات المستخدم — كل تطبيق لديه مساحته المنفصلة</div>
+                </div>
+                <span class="badge badge-green">User Mode</span>
+              </div>
+              <div class="mem-segment" style="background:var(--mem-kernel-bg);border:1px solid var(--mem-kernel-bdr)">
+                <div>
+                  <div class="mono" style="font-size:0.72rem;color:var(--accent-ice)">Kernel Space (0xFFFF800000000000 – 0xFFFFFFFFFFFFFFFF)</div>
+                  <div style="font-size:0.72rem;color:var(--t1);margin-top:3px">نواة نظام التشغيل، الـ drivers، هياكل البيانات الأساسية</div>
+                </div>
+                <span class="badge badge-ice">Kernel Mode</span>
+              </div>
+              <div class="mem-segment" style="background:var(--mem-pool-bg);border:1px solid var(--mem-pool-bdr)">
+                <div>
+                  <div class="mono" style="font-size:0.72rem;color:var(--accent-purple)">Non-Paged Pool / Paged Pool</div>
+                  <div style="font-size:0.72rem;color:var(--t1);margin-top:3px">مناطق خاصة لتخصيص ذاكرة الـ Kernel — تحتوي Pool Tags قابلة للبحث</div>
+                </div>
+                <span class="badge badge-purple">Pool Memory</span>
+              </div>
+              <div class="mem-segment" style="background:var(--mem-crit-bg);border:1px solid var(--mem-crit-bdr)">
+                <div>
+                  <div class="mono" style="font-size:0.72rem;color:var(--accent-amber)">Critical Kernel Structures: EPROCESS / ETHREAD / KPCR</div>
+                  <div style="font-size:0.72rem;color:var(--t1);margin-top:3px">الهياكل الأساسية التي تصف كل عملية وخيط تنفيذ في النظام</div>
+                </div>
+                <span class="badge badge-amber">Structs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">العنوان الافتراضي vs العنوان الفيزيائي</h3>
+          <p class="body-text mb-4">
+            هذا المفهوم يربك كثيرين ولكنه بسيط جداً: كل عملية "تعتقد" أنها تملك الذاكرة كلها لنفسها — تبدأ من عنوان 0 وتمتد للنهاية. هذا الوهم اسمه <strong>الذاكرة الافتراضية (Virtual Memory)</strong>.
+          </p>
+          <p class="body-text mb-4">
+            في الخلفية، نظام التشغيل يترجم هذه العناوين الافتراضية إلى <strong>عناوين فيزيائية</strong> حقيقية في رقائق RAM عبر جداول تسمى <strong>Page Tables</strong>.
+          </p>
+          <div class="grid-2 mb-4">
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-map accent"></i>الأهمية الجنائية</div>
+              <div class="concept-body">عندما تحلل dump للذاكرة، تحتاج أحياناً الترجمة بين العناوين. Volatility تفعل هذا تلقائياً لأنها تقرأ Page Tables من الـ dump نفسه.</div>
+            </div>
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-tag ice"></i>Pool Tags</div>
+              <div class="concept-body">Windows تضع علامة 4-بايت على كل كتلة ذاكرة مخصصة. مثلاً <code>Proc</code> لهياكل EPROCESS. هذه العلامات تمكّن Volatility من إيجاد العمليات حتى المخفية.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 4: معمارية الذاكرة
+      ═══════════════════════════════════════ -->
+      <div id="topic-mem-arch" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(0,255,136,0.1)">
+            <i class="fa-solid fa-layer-group accent"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 01 — الدرس الرابع</div>
+            <h2 class="section-title">معمارية الذاكرة — Windows Internals</h2>
+          </div>
+          <span class="badge badge-green" style="margin-right:auto">أساسي</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">هيكل EPROCESS — بطاقة هوية كل عملية</h3>
+          <p class="body-text mb-4">
+            في Windows، كل عملية ممثَّلة داخل الـ Kernel بهيكل بيانات ضخم يسمى <code>EPROCESS</code> (Executive Process). هذا الهيكل هو "بطاقة هوية" العملية — يحتوي على كل ما تحتاجه لمعرفته عنها.
+          </p>
+          <div class="table-wrap mb-5">
+            <div class="table-head"><span class="table-head-label">// حقول EPROCESS الأكثر أهمية للجنائيات</span></div>
+            <table class="art-table">
+              <thead><tr><th>الحقل</th><th>ما يحتوي</th><th>استخدام جنائي</th></tr></thead>
+              <tbody>
+                <tr><td class="mono accent">UniqueProcessId</td><td class="muted">رقم تعريف العملية (PID)</td><td class="muted">تتبع العملية</td></tr>
+                <tr><td class="mono accent">ImageFileName</td><td class="muted">اسم ملف الـ executable (15 حرف)</td><td class="muted">كشف Masquerading</td></tr>
+                <tr><td class="mono accent">ActiveProcessLinks</td><td class="muted">قائمة مترابطة بجميع العمليات</td><td class="muted">DKOM يُحذف منها</td></tr>
+                <tr><td class="mono accent">InheritedFromUniqueProcessId</td><td class="muted">PID العملية الأم (PPID)</td><td class="muted">كشف علاقات مشبوهة</td></tr>
+                <tr><td class="mono accent">CreateTime / ExitTime</td><td class="muted">وقت بدء وانتهاء العملية</td><td class="muted">بناء Timeline</td></tr>
+                <tr><td class="mono accent">Peb (Process Environment Block)</td><td class="muted">بيانات User Mode عن العملية</td><td class="muted">مسار التنفيذ الكامل، DLLs</td></tr>
+                <tr><td class="mono accent">VadRoot</td><td class="muted">جذر شجرة VAD (Virtual Address Descriptors)</td><td class="muted">كشف مناطق ذاكرة مشبوهة</td></tr>
+                <tr><td class="mono accent">ObjectTable</td><td class="muted">جدول الـ Handles المفتوحة</td><td class="muted">ماذا تفتح العملية؟</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">شجرة العمليات الطبيعية في Windows</h3>
+          <p class="body-text mb-4">
+            لمعرفة ما هو مشبوه، يجب أن تعرف أولاً ما هو طبيعي. هذا الجدول هو المرجع الأساسي — احفظه جيداً.
+          </p>
+          <div class="table-wrap mb-4">
+            <div class="table-head"><span class="table-head-label">// العمليات الأساسية وعلاقاتها في Windows</span></div>
+            <table class="art-table">
+              <thead><tr><th>العملية</th><th>العملية الأم</th><th>عدد النسخ</th><th>ملاحظة مهمة</th></tr></thead>
+              <tbody>
+                <tr><td class="mono accent">System</td><td class="muted">None (PID 0)</td><td><span class="badge badge-green">1</span></td><td class="muted">أول عملية في النظام، PID دائماً 4</td></tr>
+                <tr><td class="mono accent">smss.exe</td><td class="muted">System</td><td><span class="badge badge-green">1</span></td><td class="muted">Session Manager — يبدأ ويدير الجلسات</td></tr>
+                <tr><td class="mono accent">wininit.exe</td><td class="muted">smss.exe</td><td><span class="badge badge-green">1</span></td><td class="muted">تهيئة Session 0 (بدون مستخدم)</td></tr>
+                <tr><td class="mono accent">services.exe</td><td class="muted">wininit.exe</td><td><span class="badge badge-green">1</span></td><td class="muted">يدير خدمات Windows</td></tr>
+                <tr><td class="mono accent">svchost.exe</td><td class="muted">services.exe فقط</td><td><span class="badge badge-ice">متعدد</span></td><td class="muted">مضيف للخدمات — أي parent آخر = خطر!</td></tr>
+                <tr><td class="mono accent">lsass.exe</td><td class="muted">wininit.exe</td><td><span class="badge badge-red">1 فقط</span></td><td class="muted">نسختان = هجوم مؤكد — يخزن كلمات المرور</td></tr>
+                <tr><td class="mono accent">winlogon.exe</td><td class="muted">smss.exe</td><td><span class="badge badge-green">1+</span></td><td class="muted">إدارة تسجيل الدخول</td></tr>
+                <tr><td class="mono accent">explorer.exe</td><td class="muted">userinit.exe</td><td><span class="badge badge-green">1 للمستخدم</span></td><td class="muted">واجهة المستخدم الرئيسية</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code-block mb-4">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmt"># الشجرة الطبيعية في Windows — المرجع الجنائي</span><br>
+            <span class="out">System (PID: 4)</span><br>
+            <span class="out">  └─ smss.exe</span><br>
+            <span class="out">       ├─ wininit.exe</span><br>
+            <span class="out">       │    ├─ services.exe</span><br>
+            <span class="out">       │    │    └─ svchost.exe (×8–15 نسخ طبيعي)</span><br>
+            <span class="out">       │    └─ lsass.exe ← نسخة واحدة دائماً</span><br>
+            <span class="out">       └─ winlogon.exe</span><br>
+            <span class="out">            └─ userinit.exe → explorer.exe</span><br>
+            <span class="warn">                                  └─ chrome.exe / notepad.exe / ...</span>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">VAD — Virtual Address Descriptors</h3>
+          <p class="body-text mb-4">
+            كل عملية لديها شجرة ثنائية (Binary Tree) من الـ VADs تصف جميع مناطق الذاكرة الافتراضية المخصصة لها. كل VAD يحتوي: العنوان البداية، العنوان النهاية، نوع الحماية (القراءة / الكتابة / التنفيذ)، ومصدر البيانات (ملف مرتبط؟ ذاكرة مجهولة؟).
+          </p>
+          <div class="highlight-box">
+            <strong>الأهمية الجنائية:</strong> منطقة ذاكرة بحماية <code>PAGE_EXECUTE_READWRITE</code> (القراءة + الكتابة + التنفيذ في آنٍ واحد) غير مرتبطة بأي ملف هي علامة حمراء قوية جداً لوجود shellcode محقون. الكود الشرعي يكون إما قابلاً للتنفيذ أو قابلاً للكتابة، ليس الاثنين معاً.
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 5: التقاط الذاكرة
+      ═══════════════════════════════════════ -->
+      <div id="topic-acquisition" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(122,240,255,0.1)">
+            <i class="fa-solid fa-camera ice"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 01 — الدرس الخامس</div>
+            <h2 class="section-title">التقاط الذاكرة (Memory Acquisition)</h2>
+          </div>
+          <span class="badge badge-ice" style="margin-right:auto">أساسي</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">قبل كل شيء: مبدأ الهشاشة</h3>
+          <p class="body-text mb-4">
+            الذاكرة العشوائية هي الدليل الأكثر هشاشةً في الجنائيات الرقمية. كل ثانية تمر، تتغير البيانات. كل برنامج يشتغل يعدّل الذاكرة. إعادة تشغيل الجهاز تمحو كل شيء نهائياً.
+          </p>
+          <p class="body-text mb-5">
+            <strong>قاعدة ذهبية:</strong> أول شيء تفعله عند وصولك لجهاز مشتبه فيه — التقط الذاكرة قبل أي شيء آخر. قبل فحص الملفات، قبل تشغيل أي برنامج، قبل أي إجراء آخر.
+          </p>
+
+          <div class="note note-err">
+            <i class="fa-solid fa-circle-xmark danger" style="margin-top:2px;flex-shrink:0"></i>
+            <div>
+              <div class="note-title">تحذير: لا تُعيد تشغيل الجهاز أبداً</div>
+              <div class="note-body">Reboot = فقدان كل الذاكرة = فقدان الأدلة الأكثر قيمة. مفاتيح التشفير، الاتصالات النشطة، العمليات المخفية، كلمات المرور — كلها ستختفي إلى الأبد.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">أدوات الالتقاط</h3>
+          <div class="table-wrap mb-5">
+            <div class="table-head"><span class="table-head-label">// أدوات الالتقاط الرئيسية</span></div>
+            <table class="art-table">
+              <thead><tr><th>الأداة</th><th>النظام</th><th>الطريقة</th><th>التوصية</th></tr></thead>
+              <tbody>
+                <tr><td class="mono accent">WinPmem</td><td><span class="badge badge-ice">Windows</span></td><td class="muted">Driver + RAW/AFF4</td><td><span class="badge badge-green">الأفضل للـ Windows</span></td></tr>
+                <tr><td class="mono accent">LiME</td><td><span class="badge badge-amber">Linux</span></td><td class="muted">Kernel Module</td><td><span class="badge badge-green">الأفضل للـ Linux</span></td></tr>
+                <tr><td class="mono accent">AVML</td><td><span class="badge badge-amber">Linux</span></td><td class="muted">بدون Kernel Module</td><td><span class="badge badge-ice">أحدث وأأمن</span></td></tr>
+                <tr><td class="mono accent">FTK Imager</td><td><span class="badge badge-ice">Windows</span></td><td class="muted">GUI</td><td><span class="badge badge-amber">للمبتدئين</span></td></tr>
+                <tr><td class="mono accent">DumpIt</td><td><span class="badge badge-ice">Windows</span></td><td class="muted">Portable EXE</td><td><span class="badge badge-amber">للطوارئ فقط</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-block mb-4">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmt"># ═══ Windows: WinPmem ═══</span><br>
+            <span class="cmt"># يجب تشغيله كـ Administrator</span><br>
+            <span class="cmd">winpmem_mini_x64.exe</span> <span class="arg">C:\evidence\memory.raw</span><br>
+            <br>
+            <span class="cmt"># التحقق من Hash بعد الالتقاط (دليل سلامة الأدلة)</span><br>
+            <span class="cmd">certutil</span> <span class="arg">-hashfile</span> <span class="out">C:\evidence\memory.raw</span> <span class="arg">SHA256</span><br>
+            <span class="out">SHA256 hash of C:\evidence\memory.raw:</span><br>
+            <span class="out">a3f8b2c1d4e5f6789012345678901234567890123456789012345678901234ab</span><br>
+            <br>
+            <span class="cmt"># ═══ Linux: LiME ═══</span><br>
+            <span class="cmt"># تحميل الـ kernel module مع تحديد مسار الحفظ</span><br>
+            <span class="cmd">sudo insmod</span> <span class="out">lime-$(uname -r).ko</span> <span class="arg">"path=/mnt/usb/memory.lime format=lime"</span><br>
+            <br>
+            <span class="cmt"># ═══ Linux: AVML (بدون Kernel Module) ═══</span><br>
+            <span class="cmd">sudo ./avml</span> <span class="arg">/mnt/external/memory.raw</span>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">الخطوات الصحيحة لالتقاط الذاكرة</h3>
+          <div class="space-y mb-5">
+            <div class="flow-step"><div class="flow-num">1</div><div><span class="bold">التوثيق الأولي:</span> <span class="muted">صوّر شاشة الجهاز، سجّل التاريخ والوقت والتوقيت الزمني (Timezone).</span></div></div>
+            <div class="flow-step"><div class="flow-num">2</div><div><span class="bold">اختيار الوسيط:</span> <span class="muted">احفظ الـ dump على USB خارجي أو شبكة — لا تحفظ على القرص الصلب للجهاز نفسه.</span></div></div>
+            <div class="flow-step"><div class="flow-num">3</div><div><span class="bold">تشغيل الأداة:</span> <span class="muted">أصغر أداة ممكنة بأقل تأثير على الذاكرة.</span></div></div>
+            <div class="flow-step"><div class="flow-num">4</div><div><span class="bold">حساب Hash:</span> <span class="muted">MD5 وSHA256 فور انتهاء الالتقاط — هذا يثبت أن الدليل لم يُعبَث به.</span></div></div>
+            <div class="flow-step"><div class="flow-num">5</div><div><span class="bold">التوثيق الكامل:</span> <span class="muted">سجّل كل ما فعلته، متى، وبأي أداة. Chain of Custody.</span></div></div>
+          </div>
+          <div class="note note-warn">
+            <i class="fa-solid fa-triangle-exclamation amber" style="margin-top:2px;flex-shrink:0"></i>
+            <div>
+              <div class="note-title">مبدأ أقل تدخل (Least Intrusion Principle)</div>
+              <div class="note-body">أي أداة تشغّلها تعدّل الذاكرة — هذا حتمي. المهم هو تقليل هذا التعديل للحد الأدنى. لهذا نختار أدوات صغيرة ونتجنب فتح برامج إضافية أثناء الالتقاط.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">صيغ ملفات الـ Dump</h3>
+          <div class="definition-grid">
+            <div class="def-term">.raw / .mem</div><div class="def-desc">النسخ الخام الكاملة — الأبسط والأكثر شيوعاً. كل بايت في الذاكرة محفوظ.</div>
+            <div class="def-term">.lime</div><div class="def-desc">صيغة LiME الخاصة بـ Linux — تضيف header يحتوي معلومات الـ segments.</div>
+            <div class="def-term">.dmp / .hdmp</div><div class="def-desc">صيغة Windows الأصلية — تنتجها Windows تلقائياً عند انهيار النظام.</div>
+            <div class="def-term">.vmem</div><div class="def-desc">ذاكرة الأجهزة الافتراضية VMware — تحتوي الذاكرة الكاملة للـ VM.</div>
+            <div class="def-term">.aff4</div><div class="def-desc">صيغة متقدمة تدعم الضغط والتوقيع — للتحقيقات الرسمية.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 6: Volatility مقدمة
+      ═══════════════════════════════════════ -->
+      <div id="topic-volatility-intro" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(0,255,136,0.1)">
+            <i class="fa-solid fa-terminal accent"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 02 — الدرس السادس</div>
+            <h2 class="section-title">Volatility — من الصفر للاحتراف</h2>
+          </div>
+          <span class="badge badge-green" style="margin-right:auto">تحليل</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">ما هي Volatility؟</h3>
+          <p class="body-text mb-4">
+            Volatility هي إطار عمل (Framework) مفتوح المصدر مكتوب بـ Python، يعتبر المعيار الذهبي في تحليل الذاكرة. تستطيع قراءة dump الذاكرة لأي نظام تشغيل (Windows, Linux, macOS) وتحليل محتواه بعشرات البلاجنات المتخصصة.
+          </p>
+          <p class="body-text mb-5">
+            الفرق الأساسي بين <strong>Volatility 2</strong> (القديمة) و<strong>Volatility 3</strong> (الحديثة): الـ V3 لا تحتاج تحديد "Profile" يدوياً — تكتشف نظام التشغيل وإصداره تلقائياً من الـ dump.
+          </p>
+
+          <div class="tab-row">
+            <button class="vol-tab active" onclick="switchTab(this,'v3')">Volatility 3 (موصى به)</button>
+            <button class="vol-tab" onclick="switchTab(this,'v2')">Volatility 2 (كلاسيكي)</button>
+          </div>
+
+          <div id="voltab-v3">
+            <div class="code-block mb-4">
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+              <span class="cmt"># ═══ Volatility 3 — البنية الأساسية ═══</span><br>
+              <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">memory.raw</span> <span class="cmd">PLUGIN_NAME</span> <span class="arg">[OPTIONS]</span><br>
+              <br>
+              <span class="cmt"># أمثلة فورية</span><br>
+              <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.info</span>          <span class="warn"># معلومات النظام</span><br>
+              <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.pslist</span>        <span class="warn"># قائمة العمليات</span><br>
+              <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.pstree</span>        <span class="warn"># شجرة العمليات</span><br>
+              <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.psscan</span>        <span class="warn"># مسح شامل (يكشف المخفية)</span><br>
+              <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.netstat</span>       <span class="warn"># الاتصالات الشبكية</span><br>
+              <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.cmdline</span>       <span class="warn"># أوامر CMD</span><br>
+              <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.malfind</span>       <span class="warn"># كشف الكود الخبيث</span>
+            </div>
+          </div>
+
+          <div id="voltab-v2" class="hidden">
+            <div class="code-block mb-4">
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+              <span class="cmt"># ═══ Volatility 2 — يحتاج تحديد Profile أولاً ═══</span><br>
+              <span class="cmd">vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="arg">imageinfo</span>  <span class="warn"># تحديد الـ Profile تلقائياً</span><br>
+              <span class="out">Suggested Profile(s): Win10x64_19041, Win10x64_18362</span><br>
+              <br>
+              <span class="cmt"># الأوامر مع Profile</span><br>
+              <span class="cmd">vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="arg">--profile=Win10x64_19041</span> <span class="cmd">pslist</span><br>
+              <span class="cmd">vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="arg">--profile=Win10x64_19041</span> <span class="cmd">pstree</span><br>
+              <span class="cmd">vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="arg">--profile=Win10x64_19041</span> <span class="cmd">psscan</span><br>
+              <span class="cmd">vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="arg">--profile=Win10x64_19041</span> <span class="cmd">netscan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">جدول البلاجنات الأساسية</h3>
+          <div class="table-wrap mb-4">
+            <div class="table-head"><span class="table-head-label">// أهم بلاجنات Volatility 3</span></div>
+            <table class="art-table">
+              <thead><tr><th>البلاجن</th><th>ما يفعله</th><th>متى تستخدمه</th><th>مستوى</th></tr></thead>
+              <tbody>
+                <tr><td class="mono accent">windows.info</td><td class="muted">معلومات النظام (إصدار Windows، تاريخ)</td><td class="muted">أول أمر دائماً</td><td><span class="badge badge-green">مبتدئ</span></td></tr>
+                <tr><td class="mono accent">windows.pslist</td><td class="muted">العمليات النشطة من ActiveProcessLinks</td><td class="muted">نظرة عامة على العمليات</td><td><span class="badge badge-green">مبتدئ</span></td></tr>
+                <tr><td class="mono accent">windows.pstree</td><td class="muted">نفس pslist لكن بشكل شجري</td><td class="muted">فحص العلاقات الأبوية</td><td><span class="badge badge-green">مبتدئ</span></td></tr>
+                <tr><td class="mono accent">windows.psscan</td><td class="muted">مسح الذاكرة بحث Pool Tag "Proc"</td><td class="muted">كشف العمليات المخفية</td><td><span class="badge badge-amber">متوسط</span></td></tr>
+                <tr><td class="mono accent">windows.cmdline</td><td class="muted">سطر الأوامر الكامل لكل عملية</td><td class="muted">كشف الأوامر الخبيثة</td><td><span class="badge badge-green">مبتدئ</span></td></tr>
+                <tr><td class="mono accent">windows.dlllist</td><td class="muted">DLLs المحملة لكل عملية</td><td class="muted">كشف DLL injection</td><td><span class="badge badge-amber">متوسط</span></td></tr>
+                <tr><td class="mono accent">windows.netstat</td><td class="muted">الاتصالات الشبكية (نشطة + منتهية)</td><td class="muted">كشف C2 channels</td><td><span class="badge badge-green">مبتدئ</span></td></tr>
+                <tr><td class="mono accent">windows.malfind</td><td class="muted">مناطق ذاكرة ذات حماية RWX مشبوهة</td><td class="muted">كشف shellcode injection</td><td><span class="badge badge-red">متقدم</span></td></tr>
+                <tr><td class="mono accent">windows.hashdump</td><td class="muted">NTLM hashes من lsass.exe</td><td class="muted">استخراج كلمات المرور</td><td><span class="badge badge-amber">متوسط</span></td></tr>
+                <tr><td class="mono accent">windows.handles</td><td class="muted">الـ Handles المفتوحة لكل عملية</td><td class="muted">ماذا تصل إليه العملية؟</td><td><span class="badge badge-amber">متوسط</span></td></tr>
+                <tr><td class="mono accent">windows.vadinfo</td><td class="muted">Virtual Address Descriptors</td><td class="muted">تحليل مناطق الذاكرة</td><td><span class="badge badge-red">متقدم</span></td></tr>
+                <tr><td class="mono accent">windows.driverscan</td><td class="muted">مسح Kernel Drivers المحملة</td><td class="muted">كشف drivers خبيثة</td><td><span class="badge badge-red">متقدم</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 7: تحليل العمليات
+      ═══════════════════════════════════════ -->
+      <div id="topic-processes" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(122,240,255,0.1)">
+            <i class="fa-solid fa-diagram-project ice"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 02 — الدرس السابع</div>
+            <h2 class="section-title">تحليل العمليات بعمق</h2>
+          </div>
+          <span class="badge badge-ice" style="margin-right:auto">تحليل</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">المنهجية: Six Points of Analysis</h3>
+          <p class="body-text mb-4">
+            عند تحليل أي عملية في الذاكرة، اسأل هذه الأسئلة الستة بالترتيب. هذه المنهجية تستخدمها فرق الـ Incident Response في الشركات الكبرى.
+          </p>
+          <div class="space-y mb-5">
+            <div class="flow-step"><div class="flow-num">1</div><div><span class="bold">الاسم:</span> <span class="muted">هل الاسم صحيح؟ هل يشبه عملية شرعية بأخطاء مقصودة؟ (svchost32.exe، lsas.exe)</span></div></div>
+            <div class="flow-step"><div class="flow-num">2</div><div><span class="bold">العملية الأم (PPID):</span> <span class="muted">من أطلق هذه العملية؟ هل هذا منطقي؟ svchost.exe من explorer.exe = مشبوه جداً.</span></div></div>
+            <div class="flow-step"><div class="flow-num">3</div><div><span class="bold">المسار:</span> <span class="muted">من أين تعمل؟ Windows System32 أم Temp أم مجلد مستخدم غريب؟</span></div></div>
+            <div class="flow-step"><div class="flow-num">4</div><div><span class="bold">عدد النسخ:</span> <span class="muted">هل من المنطقي وجود هذا العدد؟ lsass.exe مرتين = هجوم.</span></div></div>
+            <div class="flow-step"><div class="flow-num">5</div><div><span class="bold">التوقيت:</span> <span class="muted">متى بدأت؟ عملية بدأت الساعة 3 صباحاً بينما الجهاز "مغلق" مريبة.</span></div></div>
+            <div class="flow-step"><div class="flow-num">6</div><div><span class="bold">الاتصالات:</span> <span class="muted">هل لديها اتصالات شبكية؟ هل هذا منطقي لهذا النوع من البرامج؟</span></div></div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">مثال تحليل حقيقي — اكتشاف عملية مشبوهة</h3>
+          <div class="code-block mb-4">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmt"># الخطوة 1: نظرة عامة على العمليات</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.pstree</span><br>
+            <br>
+            <span class="out">PID   PPID  ImageFileName      CreateTime</span><br>
+            <span class="out">4     0     System             2024-01-15 08:00:01</span><br>
+            <span class="out">  360   4   smss.exe           2024-01-15 08:00:05</span><br>
+            <span class="out">    556  360  wininit.exe       2024-01-15 08:00:12</span><br>
+            <span class="out">      648  556  services.exe     2024-01-15 08:00:15</span><br>
+            <span class="out">        1024 648  svchost.exe    2024-01-15 08:00:20</span><br>
+            <span class="warn">        1337 648  svchost.exe    2024-01-15 02:47:33  ← بدأ 2 صباحاً!</span><br>
+            <span class="out">      660  556  lsass.exe        2024-01-15 08:00:15</span><br>
+            <span class="err">      9999 556  lsass.exe        2024-01-15 02:47:35  ← نسخة ثانية!</span><br>
+            <br>
+            <span class="cmt"># الخطوة 2: فحص سطر أوامر العمليات المشبوهة</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.cmdline</span> <span class="arg">--pid 1337</span><br>
+            <span class="err">1337  svchost.exe  "C:\Users\user\AppData\Roaming\svchost.exe" -k netsvcs</span><br>
+            <span class="warn">      ← مسار خاطئ! svchost الحقيقي في System32</span>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">الفرق بين pslist وpsscan — مفتاح كشف الـ Rootkits</h3>
+          <p class="body-text mb-4">
+            هذا الفرق أساسي جداً يجب حفظه:
+          </p>
+          <div class="grid-2 mb-4">
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-list accent"></i>pslist — يقرأ القائمة</div>
+              <div class="concept-body">يسير عبر قائمة <code>ActiveProcessLinks</code> في الذاكرة. إذا قطع الـ Rootkit هذه الحلقة، <strong>لن يرى العملية.</strong></div>
+            </div>
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-radar ice"></i>psscan — يمسح الذاكرة</div>
+              <div class="concept-body">يبحث عن Pool Tag <code>Proc</code> في كامل الذاكرة. يجد العملية حتى لو كانت مخفية من القوائم. <strong>أبطأ لكن أشمل.</strong></div>
+            </div>
+          </div>
+          <div class="highlight-box">
+            <strong>القاعدة الذهبية:</strong> العمليات التي تظهر في psscan ولا تظهر في pslist = مخفية بـ DKOM Rootkit. هذه العمليات هي الأكثر خطورة في أي تحقيق.
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 8: آثار الشبكة
+      ═══════════════════════════════════════ -->
+      <div id="topic-network" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(0,255,136,0.1)">
+            <i class="fa-solid fa-network-wired accent"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 02 — الدرس الثامن</div>
+            <h2 class="section-title">آثار الشبكة في الذاكرة</h2>
+          </div>
+          <span class="badge badge-amber" style="margin-right:auto">تحليل</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">ما الذي تحتويه الذاكرة شبكياً؟</h3>
+          <p class="body-text mb-4">
+            الذاكرة تحتوي على معلومات شبكية لا تظهر في سجلات جدار الحماية أو الـ IDS — اتصالات انتهت منذ دقائق، منافذ كانت مفتوحة، حتى الاتصالات التي استخدمت بروتوكولات مشفرة تترك أثراً في الذاكرة.
+          </p>
+          <div class="code-block mb-5">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmt"># عرض جميع الاتصالات — نشطة ومنتهية</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.netstat</span><br>
+            <br>
+            <span class="out">Offset   Proto  LocalAddr        Port   ForeignAddr      Port   State     PID   Owner</span><br>
+            <span class="out">0x1a2b   TCPv4  192.168.1.5      52341  8.8.8.8          443    ESTAB     4512  chrome.exe</span><br>
+            <span class="warn">0x3c4d   TCPv4  0.0.0.0          4444   0.0.0.0          0      LISTEN    1337  svchost.exe  ← منفذ Metasploit!</span><br>
+            <span class="err">0x5e6f   TCPv4  192.168.1.5      51200  185.220.101.47   8080   ESTAB     9999  lsass.exe    ← lsass لا تتصل بالإنترنت!</span><br>
+            <span class="out">0x7a8b   TCPv4  192.168.1.5      49234  192.168.1.1      80     CLOSE_WT  2048  explorer.exe</span>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">أنماط الاتصالات المشبوهة</h3>
+          <div class="space-y mb-5">
+            <div class="flow-step" style="border-color:var(--badge-red-bdr);background:var(--note-err-bg)">
+              <div class="flow-num" style="border-color:var(--badge-red-bdr);color:var(--accent-danger)">⚠</div>
+              <div>
+                <div class="flow-title">C2 Beaconing — الاتصال بالمهاجم</div>
+                <div class="body-text">اتصال TCP/UDP منتظم لعنوان IP خارجي على منافذ غير معتادة (4444, 8080, 1337, 443 على برنامج غير متصفح). يدل على قناة تحكم وأوامر (Command & Control).</div>
+              </div>
+            </div>
+            <div class="flow-step" style="border-color:var(--badge-amber-bdr);background:var(--note-warn-bg)">
+              <div class="flow-num" style="border-color:var(--badge-amber-bdr);color:var(--accent-amber)">⚠</div>
+              <div>
+                <div class="flow-title">Process-Network Mismatch — عملية لا يجب أن تتصل</div>
+                <div class="body-text">برامج مثل <code>notepad.exe</code> أو <code>lsass.exe</code> أو <code>calc.exe</code> لديها اتصالات شبكية = مؤشر قوي على حقن عملية.</div>
+              </div>
+            </div>
+            <div class="flow-step" style="border-color:var(--badge-purple-bdr)">
+              <div class="flow-num" style="border-color:var(--badge-purple-bdr);color:var(--accent-purple)">!</div>
+              <div>
+                <div class="flow-title">Listening على منافذ غريبة</div>
+                <div class="body-text">عملية تنتظر اتصالاً على منفذ لا علاقة له بوظيفتها المعلنة. باب خلفي (Backdoor) كلاسيكي.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 9: الآثار الجنائية
+      ═══════════════════════════════════════ -->
+      <div id="topic-artifacts" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(167,139,250,0.1)">
+            <i class="fa-solid fa-fingerprint purple"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 02 — الدرس التاسع</div>
+            <h2 class="section-title">الآثار الجنائية في الذاكرة</h2>
+          </div>
+          <span class="badge badge-purple" style="margin-right:auto">تحليل</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">استخراج NTLM Hashes — كلمات مرور Windows</h3>
+          <p class="body-text mb-4">
+            عملية <code>lsass.exe</code> (Local Security Authority Subsystem) مسؤولة عن التحقق من كلمات المرور في Windows. تخزن في ذاكرتها NTLM hashes لجميع المستخدمين المسجلين دخولهم. هذا الهجوم يسمى <strong>LSASS Dump</strong>.
+          </p>
+          <div class="code-block mb-4">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmt"># استخراج NTLM hashes مباشرةً من الذاكرة</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.hashdump</span><br>
+            <span class="out">Administrator:500:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br>
+            <span class="out">user:1001:aad3b435b51404eeaad3b435b51404ee:8846f7eaee8fb117ad06bdd830b7586c:::</span><br>
+            <br>
+            <span class="cmt"># سجل أوامر CMD و PowerShell</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.cmdline</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.cmdscan</span><br>
+            <br>
+            <span class="cmt"># Registry: مفاتيح الـ Autorun (Persistence)</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.registry.printkey</span> <span class="arg">--key</span> <span class="out">"SOFTWARE\Microsoft\Windows\CurrentVersion\Run"</span><br>
+            <br>
+            <span class="cmt"># البحث عن strings حساسة في كامل الذاكرة</span><br>
+            <span class="cmd">strings</span> <span class="out">-el mem.raw</span> <span class="arg">| grep -iE</span> <span class="out">"password|passwd|token|apikey|secret"</span>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">آثار أخرى قيّمة</h3>
+          <div class="grid-3 mb-4">
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-clipboard purple"></i>Clipboard</div>
+              <div class="concept-body">محتوى آخر نسخ — كلمة مرور، رمز، بيانات سرية. يستخرجه بلاجن <code>clipboard</code>.</div>
+            </div>
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-globe accent"></i>Browser Data</div>
+              <div class="concept-body">URLs، جلسات مفتوحة، cookies. موجود في ذاكرة Chrome / Firefox.</div>
+            </div>
+            <div class="concept-card">
+              <div class="concept-title"><i class="fa-solid fa-file-lines danger"></i>Opened Files</div>
+              <div class="concept-body">قائمة الملفات المفتوحة حالياً — ماذا كان المهاجم يقرأ أو يكتب؟</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 10: كشف البرامج الخبيثة
+      ═══════════════════════════════════════ -->
+      <div id="topic-malware" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(255,59,59,0.1)">
+            <i class="fa-solid fa-bug danger"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 03 — الدرس العاشر</div>
+            <h2 class="section-title">كشف البرامج الخبيثة</h2>
+          </div>
+          <span class="badge badge-red" style="margin-right:auto">متقدم</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">malfind — أقوى سلاح في ترسانتك</h3>
+          <p class="body-text mb-4">
+            <code>malfind</code> هو البلاجن الأشهر لكشف الكود الخبيث. يبحث في كل مناطق الذاكرة الخاصة (Private Memory) في كل عملية عن المناطق التي تجمع بين: القابلية للتنفيذ + الكتابة + عدم الارتباط بملف على القرص.
+          </p>
+          <p class="body-text mb-4">
+            الكود الشرعي يكون إما قابلاً للتنفيذ (مثل DLLs المحملة) أو قابلاً للكتابة (مثل heap الذاكرة)، ولكن <strong>ليس الاثنين معاً</strong> في العادة. الجمع بين القابليتين مع وجود bytes تبدأ بـ <code>MZ</code> (رأسية PE) في منطقة خاصة = علامة قوية جداً.
+          </p>
+          <div class="code-block mb-4">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmt"># تشغيل malfind على كامل الـ dump</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.malfind</span><br>
+            <br>
+            <span class="out">PID    Process          Start       End         Protection</span><br>
+            <span class="warn">4512   explorer.exe     0x1f400000  0x1f420000  PAGE_EXECUTE_READWRITE</span><br>
+            <span class="out">  4d 5a 90 00 03 00 00 00  04 00 00 00 ff ff 00 00  MZ......</span><br>
+            <span class="warn">  ↑ رأسية PE في ذاكرة خاصة = كود PE محقون!</span><br>
+            <br>
+            <span class="cmt"># استخراج الكود المشبوه للتحليل اللاحق</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.malfind</span> <span class="arg">--pid 4512 --dump</span><br>
+            <span class="cmt"># سينتج ملفات .dmp يمكن تحليلها بـ VirusTotal أو Ghidra</span>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">أنواع هجمات تكشفها الذاكرة</h3>
+          <div class="space-y mb-4">
+            <div class="flow-step" style="border-color:var(--badge-red-bdr)">
+              <div class="flow-num" style="color:var(--accent-danger);border-color:var(--badge-red-bdr)">01</div>
+              <div>
+                <div class="flow-title">Process Injection — حقن الكود</div>
+                <div class="body-text">كتابة shellcode في ذاكرة عملية شرعية وتنفيذه. يظهر كـ RWX region مجهول المصدر. يكشفه <code>malfind</code>.</div>
+              </div>
+            </div>
+            <div class="flow-step" style="border-color:var(--badge-amber-bdr)">
+              <div class="flow-num" style="color:var(--accent-amber);border-color:var(--badge-amber-bdr)">02</div>
+              <div>
+                <div class="flow-title">Process Hollowing — تفريغ العملية</div>
+                <div class="body-text">إنشاء عملية شرعية (مثل svchost.exe) في وضع معلق، مسح كودها الأصلي، حقن كود خبيث، ثم استئناف التنفيذ. خطير لأنه يبدو شرعياً تماماً.</div>
+              </div>
+            </div>
+            <div class="flow-step" style="border-color:var(--badge-purple-bdr)">
+              <div class="flow-num" style="color:var(--accent-purple);border-color:var(--badge-purple-bdr)">03</div>
+              <div>
+                <div class="flow-title">DLL Injection — حقن مكتبة</div>
+                <div class="body-text">تحميل DLL خبيث في عملية أخرى. يظهر في قائمة DLLs كـ module من مسار غريب أو بدون توقيع رقمي.</div>
+              </div>
+            </div>
+            <div class="flow-step" style="border-color:var(--badge-ice-bdr)">
+              <div class="flow-num" style="color:var(--accent-ice);border-color:var(--badge-ice-bdr)">04</div>
+              <div>
+                <div class="flow-title">Fileless Malware — البرامج الخبيثة بلا ملفات</div>
+                <div class="body-text">برامج تعمل بالكامل في الذاكرة عبر PowerShell أو WMI — لا ملفات على القرص. malfind والبحث في أوامر PowerShell في الذاكرة هو الطريقة الوحيدة للكشف.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 11: حقن العمليات
+      ═══════════════════════════════════════ -->
+      <div id="topic-injection" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(167,139,250,0.1)">
+            <i class="fa-solid fa-syringe purple"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 03 — الدرس الحادي عشر</div>
+            <h2 class="section-title">حقن العمليات — آليات التقنية</h2>
+          </div>
+          <span class="badge badge-purple" style="margin-right:auto">متقدم</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">Classic DLL Injection — خطوة بخطوة</h3>
+          <p class="body-text mb-4">
+            هذه التقنية موجودة منذ Windows 2000 وما زالت مستخدمة. فهمها يساعدك على كشفها في الذاكرة.
+          </p>
+          <div class="space-y mb-4">
+            <div class="flow-step"><div class="flow-num">1</div><div><span class="bold">OpenProcess:</span> <span class="muted">المهاجم يفتح العملية الهدف بصلاحيات <code>PROCESS_ALL_ACCESS</code>.</span></div></div>
+            <div class="flow-step"><div class="flow-num">2</div><div><span class="bold">VirtualAllocEx:</span> <span class="muted">يحجز منطقة ذاكرة جديدة داخل العملية الهدف.</span></div></div>
+            <div class="flow-step"><div class="flow-num">3</div><div><span class="bold">WriteProcessMemory:</span> <span class="muted">يكتب مسار DLL الخبيث في المنطقة المحجوزة.</span></div></div>
+            <div class="flow-step"><div class="flow-num">4</div><div><span class="bold">CreateRemoteThread:</span> <span class="muted">يخلق thread جديدة في العملية الهدف تستدعي <code>LoadLibraryA</code> بمسار الـ DLL.</span></div></div>
+            <div class="flow-step"><div class="flow-num">5</div><div><span class="bold">النتيجة:</span> <span class="muted">الـ DLL الخبيث محمول الآن في ذاكرة عملية شرعية وينفذ كودها.</span></div></div>
+          </div>
+
+          <div class="code-block mb-4">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmt"># كشف DLL Injection — مقارنة DLLs المتوقعة مع الموجودة</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.dlllist</span> <span class="arg">--pid 4512</span><br>
+            <span class="out">Base         Size  Name              Path</span><br>
+            <span class="out">0x7fff1000   12K   ntdll.dll         C:\Windows\System32\ntdll.dll</span><br>
+            <span class="out">0x7ffe8000   8K    kernel32.dll      C:\Windows\System32\kernel32.dll</span><br>
+            <span class="err">0x20000000   64K   update.dll        C:\Users\user\AppData\Temp\update.dll ← مشبوه!</span><br>
+            <br>
+            <span class="cmt"># فحص Handles — هل تصل العملية لموارد مريبة؟</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.handles</span> <span class="arg">--pid 4512</span> <span class="arg">| grep -i</span> <span class="out">"\\.exe\|\\dll"</span>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">قائمة كشف الحقن — Checklist</h3>
+          <div class="challenge-box">
+            <div class="space-y">
+              <label class="flex items-center gap-3" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.85rem">
+                <input type="checkbox" style="margin-top:2px;accent-color:var(--accent)">
+                <span>البحث في malfind عن مناطق RWX مجهولة المصدر</span>
+              </label>
+              <label class="flex items-center gap-3" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.85rem">
+                <input type="checkbox" style="margin-top:2px;accent-color:var(--accent)">
+                <span>مقارنة DLLs في كل عملية — هل يوجد DLL من مسار غير System32؟</span>
+              </label>
+              <label class="flex items-center gap-3" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.85rem">
+                <input type="checkbox" style="margin-top:2px;accent-color:var(--accent)">
+                <span>فحص Threads التي بدأت في مناطق ذاكرة غير مرتبطة بـ module</span>
+              </label>
+              <label class="flex items-center gap-3" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.85rem">
+                <input type="checkbox" style="margin-top:2px;accent-color:var(--accent)">
+                <span>مقارنة pstree مع psscan للعمليات المخفية (DKOM)</span>
+              </label>
+              <label class="flex items-center gap-3" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.85rem">
+                <input type="checkbox" style="margin-top:2px;accent-color:var(--accent)">
+                <span>فحص netstat — هل عمليات غير شبكية تتصل بالخارج؟</span>
+              </label>
+              <label class="flex items-center gap-3" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.85rem">
+                <input type="checkbox" style="margin-top:2px;accent-color:var(--accent)">
+                <span>فحص VADs لكل عملية مشبوهة بحثاً عن private RWX regions</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           LESSON 12: Rootkits
+      ═══════════════════════════════════════ -->
+      <div id="topic-rootkit" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(255,59,59,0.1)">
+            <i class="fa-solid fa-ghost danger"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">مستوى 03 — الدرس الثاني عشر</div>
+            <h2 class="section-title">Rootkits — فن الاختفاء</h2>
+          </div>
+          <span class="badge badge-red" style="margin-right:auto">متقدم</span>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">ما هو الـ Rootkit؟</h3>
+          <p class="body-text mb-4">
+            الـ Rootkit هو برنامج خبيث يعمل في مستوى عميق جداً من النظام — عادةً الـ Kernel — ويقوم بتعديل وظائف نظام التشغيل نفسه لإخفاء وجوده. ليس فقط أنه يختفي، بل يجعل النظام <strong>يكذب</strong> عند السؤال عنه.
+          </p>
+          <div class="grid-2 mb-5">
+            <div class="concept-card" style="border-color:var(--badge-red-bdr)">
+              <div class="concept-title danger"><i class="fa-solid fa-crown"></i>Kernel Rootkit</div>
+              <div class="concept-body">يعمل في Kernel Mode — يعدّل SSDT لاعتراض Syscalls. يخفي الملفات، العمليات، الاتصالات. الأخطر والأصعب كشفاً.</div>
+            </div>
+            <div class="concept-card" style="border-color:var(--badge-amber-bdr)">
+              <div class="concept-title amber"><i class="fa-solid fa-boot-heeled"></i>Bootkit</div>
+              <div class="concept-body">يعدّل MBR/UEFI ويعمل قبل نظام التشغيل — تحكم كامل قبل أي مكون أمني. يترك آثاراً في أول ذاكرة الـ dump.</div>
+            </div>
+            <div class="concept-card" style="border-color:var(--badge-purple-bdr)">
+              <div class="concept-title purple"><i class="fa-solid fa-user"></i>User-Mode Rootkit</div>
+              <div class="concept-body">يعترض API calls في User Space. يعدّل IAT/EAT. أسهل كشفاً لأنه لا يصل للـ Kernel.</div>
+            </div>
+            <div class="concept-card" style="border-color:var(--badge-ice-bdr)">
+              <div class="concept-title ice"><i class="fa-solid fa-server"></i>Hypervisor Rootkit</div>
+              <div class="concept-body">يضع نظام التشغيل بالكامل داخل Virtual Machine خبيثة. نادر جداً لكن شبه مستحيل الكشف من الداخل.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <h3 class="lesson-h3">DKOM — التقنية المفضلة لإخفاء العمليات</h3>
+          <p class="body-text mb-4">
+            DKOM (Direct Kernel Object Manipulation) هي تقنية يستخدمها الـ Rootkit لإخفاء عملية عن طريق حذفها من قائمة <code>ActiveProcessLinks</code> في هيكل EPROCESS — مع بقائها تعمل فعلياً في الذاكرة.
+          </p>
+          <div class="code-block mb-4">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmt"># الطريقة الوحيدة لكشف DKOM = المقارنة بين pslist وpsscan</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.pslist</span> <span class="arg">| awk '{print $1}'</span> <span class="arg">| sort</span> <span class="arg">></span> <span class="out">/tmp/list.txt</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.psscan</span> <span class="arg">| awk '{print $1}'</span> <span class="arg">| sort</span> <span class="arg">></span> <span class="out">/tmp/scan.txt</span><br>
+            <span class="cmd">diff</span> <span class="out">/tmp/scan.txt /tmp/list.txt</span>  <span class="warn"># ما في scan وليس في list = مخفي بـ DKOM</span><br>
+            <br>
+            <span class="cmt"># كشف SSDT Hooks (Kernel Rootkit)</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.ssdt</span> <span class="arg">| grep -v</span> <span class="out">ntoskrnl</span> <span class="arg">| grep -v</span> <span class="out">win32k</span><br>
+            <span class="warn"># أي entry يشير خارج ntoskrnl أو win32k = Hook مشبوه!</span><br>
+            <br>
+            <span class="cmt"># كشف Drivers المخفية</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.modules</span> <span class="arg">></span> <span class="out">/tmp/modules.txt</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">mem.raw</span> <span class="cmd">windows.driverscan</span> <span class="arg">></span> <span class="out">/tmp/drivers.txt</span><br>
+            <span class="cmd">diff</span> <span class="out">/tmp/drivers.txt /tmp/modules.txt</span>  <span class="warn"># الفرق = مخفي!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           CHALLENGES
+      ═══════════════════════════════════════ -->
+      <div id="topic-challenges" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(255,176,32,0.1)">
+            <i class="fa-solid fa-trophy amber"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">تطبيق عملي</div>
+            <h2 class="section-title">تحديات CTF — جنائيات الذاكرة</h2>
+          </div>
+        </div>
+
+        <p class="lead">سيناريوهات مستوحاة من CTF حقيقية ومحادثات Incident Response. طبّق ما تعلمته.</p>
+
+        <div class="challenge-box mb-4">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div style="display:flex;align-items:center;gap:8px"><span class="badge badge-green">سهل</span><span class="bold">تحدي #1: الاكتشاف الأولي</span></div>
+            <span class="mono muted" style="font-size:0.7rem">100 نقطة</span>
+          </div>
+          <p class="body-text mb-3"><strong>السيناريو:</strong> وصلك dump من جهاز موظف. ابدأ التحليل الأولي. ماذا يعمل على الجهاز؟ هل هناك شيء مشبوه؟</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmt"># الخطوة 1: معرفة النظام</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">challenge.raw</span> <span class="cmd">windows.info</span><br>
+            <span class="cmt"># الخطوة 2: فحص العمليات</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">challenge.raw</span> <span class="cmd">windows.pstree</span><br>
+            <span class="cmt"># الخطوة 3: فحص الشبكة</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">challenge.raw</span> <span class="cmd">windows.netstat</span><br>
+            <span class="cmt"># الخطوة 4: أوامر CMD</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">challenge.raw</span> <span class="cmd">windows.cmdline</span>
+          </div>
+        </div>
+
+        <div class="challenge-box mb-4">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div style="display:flex;align-items:center;gap:8px"><span class="badge badge-amber">متوسط</span><span class="bold">تحدي #2: العملية المختفية</span></div>
+            <span class="mono muted" style="font-size:0.7rem">250 نقطة</span>
+          </div>
+          <p class="body-text mb-3"><strong>السيناريو:</strong> pstree يُظهر 28 عملية، psscan يكشف 31. ما هي الـ 3 عمليات المخفية؟</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">challenge.raw</span> <span class="cmd">windows.pslist</span> <span class="arg">| awk 'NR>2{print $2}'</span> <span class="arg">| sort</span> <span class="arg">></span> <span class="out">list.txt</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">challenge.raw</span> <span class="cmd">windows.psscan</span> <span class="arg">| awk 'NR>2{print $2}'</span> <span class="arg">| sort</span> <span class="arg">></span> <span class="out">scan.txt</span><br>
+            <span class="cmd">diff</span> <span class="out">list.txt scan.txt</span>
+          </div>
+        </div>
+
+        <div class="challenge-box" style="border-color:var(--badge-red-bdr)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div style="display:flex;align-items:center;gap:8px"><span class="badge badge-red">صعب</span><span class="bold">تحدي #3: الـ Rootkit المتخفي</span></div>
+            <span class="mono muted" style="font-size:0.7rem">500 نقطة</span>
+          </div>
+          <p class="body-text mb-3"><strong>السيناريو:</strong> يُشتبه في Kernel Rootkit. اكتشف الـ SSDT hooks وحدد الـ driver الخبيث.</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">challenge.raw</span> <span class="cmd">windows.ssdt</span> <span class="arg">| grep -v</span> <span class="out">"ntoskrnl\|win32k"</span><br>
+            <span class="cmd">python3 vol.py</span> <span class="arg">-f</span> <span class="out">challenge.raw</span> <span class="cmd">windows.driverscan</span> <span class="arg">| grep -iv</span> <span class="out">"system32\|drivers"</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           QUIZ
+      ═══════════════════════════════════════ -->
+      <div id="topic-quiz" class="topic-panel">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(0,255,136,0.1)">
+            <i class="fa-solid fa-circle-check accent"></i>
+          </div>
+          <div>
+            <div class="section-sublabel">اختبار شامل</div>
+            <h2 class="section-title">اختبر معلوماتك</h2>
+          </div>
+        </div>
+
+        <div id="quiz-container">
+
+          <div class="card quiz-card" data-q="1">
+            <div class="mono muted mb-2" style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase">// سؤال 01</div>
+            <p class="bold mb-4" style="font-size:0.9rem">ماذا تعني "Volatile Evidence" (الدليل المتطاير) في الجنائيات الرقمية؟</p>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">A)</span> أدلة موجودة في القرص الصلب يمكن حذفها</div>
+            <div onclick="answerQ(this,'correct')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">B)</span> بيانات تختفي عند انقطاع الكهرباء أو إيقاف التشغيل كمحتوى RAM</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">C)</span> ملفات مشفرة لا يمكن قراءتها</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">D)</span> سجلات النظام القابلة للحذف</div>
+          </div>
+
+          <div class="card quiz-card" data-q="2">
+            <div class="mono muted mb-2" style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase">// سؤال 02</div>
+            <p class="bold mb-4" style="font-size:0.9rem">أي أمر Volatility يكشف العمليات المخفية بـ DKOM Rootkit؟</p>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">A)</span> windows.pslist</div>
+            <div onclick="answerQ(this,'correct')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">B)</span> windows.psscan</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">C)</span> windows.pstree</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">D)</span> windows.cmdline</div>
+          </div>
+
+          <div class="card quiz-card" data-q="3">
+            <div class="mono muted mb-2" style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase">// سؤال 03</div>
+            <p class="bold mb-4" style="font-size:0.9rem">عملية svchost.exe ظهرت بـ PPID يشير إلى explorer.exe. ماذا يعني هذا؟</p>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">A)</span> طبيعي تماماً في Windows 11</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">B)</span> يحدث أحياناً عند تثبيت برامج جديدة</div>
+            <div onclick="answerQ(this,'correct')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">C)</span> علامة حمراء قوية — svchost الشرعي ينشأ فقط من services.exe</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">D)</span> يعني المستخدم أعاد تشغيل النظام مؤخراً</div>
+          </div>
+
+          <div class="card quiz-card" data-q="4">
+            <div class="mono muted mb-2" style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase">// سؤال 04</div>
+            <p class="bold mb-4" style="font-size:0.9rem">ما هي حماية الذاكرة التي تشير إلى shellcode injection في malfind؟</p>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">A)</span> PAGE_READONLY</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">B)</span> PAGE_EXECUTE_READ</div>
+            <div onclick="answerQ(this,'correct')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">C)</span> PAGE_EXECUTE_READWRITE (RWX)</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">D)</span> PAGE_NOACCESS</div>
+          </div>
+
+          <div class="card quiz-card" data-q="5">
+            <div class="mono muted mb-2" style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase">// سؤال 05</div>
+            <p class="bold mb-4" style="font-size:0.9rem">ما الفرق الرئيسي بين Volatility 3 وVolatility 2؟</p>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">A)</span> V3 لا تدعم Windows</div>
+            <div onclick="answerQ(this,'correct')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">B)</span> V3 لا تحتاج تحديد Profile — تكتشف النظام تلقائياً</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">C)</span> V3 مدفوعة ولا تعمل على Linux</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">D)</span> V2 أسرع بكثير وأكثر دقة</div>
+          </div>
+
+          <div class="card quiz-card" data-q="6">
+            <div class="mono muted mb-2" style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase">// سؤال 06</div>
+            <p class="bold mb-4" style="font-size:0.9rem">لماذا تُعتبر "Fileless Malware" خطيرة من منظور الجنائيات؟</p>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">A)</span> لأنها أسرع من البرامج الخبيثة العادية</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">B)</span> لأنها تستهدف الـ BIOS فقط</div>
+            <div onclick="answerQ(this,'correct')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">C)</span> لأنها لا تترك ملفات على القرص — الذاكرة هي الدليل الوحيد</div>
+            <div onclick="answerQ(this,'wrong')" class="quiz-opt"><span class="mono muted" style="margin-left:8px">D)</span> لأنها تشفر القرص الصلب بالكامل</div>
+          </div>
+
+        </div>
+
+        <div id="quiz-score" style="display:none;text-align:center;padding:28px" class="card mt-4">
+          <div id="score-text" class="grad-text" style="font-size:3rem;font-weight:900;font-family:'IBM Plex Mono',monospace;margin-bottom:8px">0/6</div>
+          <div id="score-msg" class="muted" style="margin-bottom:16px">—</div>
+          <button onclick="resetQuiz()" style="padding:9px 22px;border-radius:8px;background:var(--bg3);border:1px solid var(--border-strong);color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:0.75rem;cursor:pointer">
+            إعادة الاختبار
+          </button>
+        </div>
+      </div>
+
+    </div><!-- end content-area -->
+  </div><!-- end content-body -->
+</main>
+
+<!-- Theme Toggle — متوافق مع نظام dodo الأصلي -->
+<button id="theme-toggle" onclick="toggleThemeSimple()">
+  <span class="toggle-dot"></span>
+  <i id="theme-toggle-icon" class="fa-solid fa-briefcase"></i>
+  <span id="theme-toggle-label">Pro Mode</span>
+</button>
+
+<script>
+// ═══════════════════════════════════════════════
+// THEME SYSTEM — مطابق لـ toggleThemeSimple() في باقي الموقع
+// القيم في localStorage: 'dark' (افتراضي) | 'pro'
+// ═══════════════════════════════════════════════
+function applyTheme(theme) {
+  const body  = document.body;
+  const icon  = document.getElementById('theme-toggle-icon');
+  const label = document.getElementById('theme-toggle-label');
+
+  if (theme === 'pro') {
+    body.classList.add('theme-pro');
+    if (icon)  icon.className = 'fa-solid fa-terminal';
+    if (label) label.textContent = 'Dark Mode';
+  } else {
+    body.classList.remove('theme-pro');
+    if (icon)  icon.className = 'fa-solid fa-briefcase';
+    if (label) label.textContent = 'Pro Mode';
+  }
+  localStorage.setItem('dodo-theme', theme);
+
+  // إشعار THREE.js (صفحة الرئيسية) إذا كان موجوداً
+  if (window.rebuildRAM) window.rebuildRAM();
+  window.dispatchEvent(new Event('dodo-theme-change'));
+}
+
+function toggleThemeSimple() {
+  const current = localStorage.getItem('dodo-theme') || 'dark';
+  applyTheme(current === 'dark' ? 'pro' : 'dark');
+}
+
+// تطبيق الثيم المحفوظ فور التحميل
+(function() {
+  const saved = localStorage.getItem('dodo-theme') || 'dark';
+  applyTheme(saved);
+})();
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function showTopic(id) {
+  document.querySelectorAll('.topic-panel').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+
+  const panel = document.getElementById('topic-' + id);
+  if (panel) panel.classList.add('visible');
+
+  const btn = document.querySelector(`[onclick="showTopic('${id}')"]`);
+  if (btn) btn.classList.add('active');
+
+  document.getElementById('contentArea').scrollTop = 0;
+  document.querySelector('.main').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════════
+// VOLATILITY TABS
+// ═══════════════════════════════════════════════
+function switchTab(btn, id) {
+  const container = btn.closest('.topic-panel');
+  container.querySelectorAll('.vol-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+
+  ['v2','v3'].forEach(t => {
+    const el = document.getElementById('voltab-' + t);
+    if (el) el.classList.add('hidden');
+  });
+  const target = document.getElementById('voltab-' + id);
+  if (target) target.classList.remove('hidden');
+}
+
+// ═══════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════
+let answered = 0, correct = 0;
+const totalQ = 6;
+
+function answerQ(el, result) {
+  const card = el.closest('[data-q]');
+  if (card.dataset.answered) return;
+  card.dataset.answered = '1';
+
+  el.classList.add(result);
+  if (result === 'wrong') {
+    card.querySelectorAll('.quiz-opt').forEach(o => {
+      if (o.getAttribute('onclick') && o.getAttribute('onclick').includes("'correct'")) o.classList.add('correct');
+    });
+  } else correct++;
+  answered++;
+  card.querySelectorAll('.quiz-opt').forEach(o => o.style.pointerEvents = 'none');
+  if (answered === totalQ) showScore();
+}
+
+function showScore() {
+  const el = document.getElementById('quiz-score');
+  el.style.display = 'block';
+  document.getElementById('score-text').textContent = correct + '/' + totalQ;
+  const p = correct / totalQ;
+  const msgs = {
+    1.0: '🏆 ممتاز! إتقان كامل — أنت مستعد للعمل الحقيقي.',
+    0.83: '✅ رائع جداً! معلوماتك قوية جداً.',
+    0.67: '📚 جيد! راجع الدروس التي أخطأت فيها.',
+    0.0: '🔄 لا بأس — التكرار طريق الاتقان.',
+  };
+  const msg = p === 1 ? msgs[1.0] : p >= 0.83 ? msgs[0.83] : p >= 0.67 ? msgs[0.67] : msgs[0.0];
+  document.getElementById('score-msg').textContent = msg;
+}
+
+function resetQuiz() {
+  answered = 0; correct = 0;
+  document.querySelectorAll('.quiz-opt').forEach(o => { o.classList.remove('correct','wrong'); o.style.pointerEvents = ''; });
+  document.querySelectorAll('[data-q]').forEach(c => delete c.dataset.answered);
+  document.getElementById('quiz-score').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════
+// COPY CODE
+// ═══════════════════════════════════════════════
+function copyCode(btn) {
+  const block = btn.closest('.code-block');
+  const clone = block.cloneNode(true);
+  clone.querySelector('.copy-btn').remove();
+  const text = clone.innerText.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ copied';
+    btn.style.color = 'var(--accent)';
+    setTimeout(() => { btn.textContent = 'copy'; btn.style.color = ''; }, 2000);
+  });
+}
+
+// ═══════════════════════════════════════════════
+// READING PROGRESS
+// ═══════════════════════════════════════════════
+document.querySelector('.main').addEventListener('scroll', function() {
+  const total = this.scrollHeight - this.clientHeight;
+  const pct = total > 0 ? (this.scrollTop / total) * 100 : 0;
+  document.getElementById('readingBar').style.width = pct + '%';
+});
+
+// Helper: flex display fix
+document.querySelectorAll('label').forEach(l => {
+  l.style.display = 'flex';
+  l.style.alignItems = 'flex-start';
+  l.style.gap = '10px';
+  l.style.cursor = 'pointer';
+  l.style.fontSize = '0.85rem';
+  l.style.marginBottom = '10px';
+});
+</script>
+
+</body>
+</html>

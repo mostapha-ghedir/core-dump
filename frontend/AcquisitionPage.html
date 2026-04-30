@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dodo Security — الالتقاط</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600;700&family=Noto+Kufi+Arabic:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- ══ dodo Theme System ══ -->
+<link id="theme-link" rel="stylesheet" href="/static/theme-dark.css">
+<link rel="stylesheet" href="/static/shared.css">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        kufi: ['Noto Kufi Arabic','sans-serif'],
+        mono: ['IBM Plex Mono','monospace'],
+      },
+      colors: {
+        fg:      '#00ff88',
+        'fg-dim':'#00c96a',
+        ice:     '#7af0ff',
+        amber:   '#ffb020',
+        danger:  '#ff3b3b',
+        bg0:     '#060809',
+        bg1:     '#090c0f',
+        bg2:     '#0d1117',
+        bg3:     '#131920',
+        bg4:     '#1a2230',
+        t0:      '#e4ede5',
+        t1:      '#8a9e8c',
+        t2:      '#3f5241',
+      },
+      animation: {
+        'blink':   'blink 2s ease infinite',
+        'px':      'px 3.5s ease infinite',
+        'px2':     'px 3.5s ease 0.7s infinite',
+        'px3':     'px 3.5s ease 1.4s infinite',
+        'px4':     'px 3.5s ease 2.1s infinite',
+        'rise0':   'rise 0.7s ease both',
+        'rise1':   'rise 0.7s ease 0.08s both',
+        'rise2':   'rise 0.7s ease 0.16s both',
+        'rise3':   'rise 0.7s ease 0.24s both',
+        'vscan':   'vscan 6s linear infinite',
+        'fadein':  'fadein 0.4s ease both',
+        'spin-slow':'spin 3s linear infinite',
+        'radar':   'radar 2s ease-out infinite',
+      },
+      keyframes: {
+        blink:   {'0%,100%':{opacity:'1'},'50%':{opacity:'0.15'}},
+        px:      {'0%,75%,100%':{background:'#131920'},'40%':{background:'#00ff88',boxShadow:'0 0 5px #00ff88'}},
+        rise:    {from:{opacity:'0',transform:'translateY(18px)'},to:{opacity:'1',transform:'translateY(0)'}},
+        vscan:   {'0%':{transform:'scaleY(0.3) translateY(-200%)'},'100%':{transform:'scaleY(0.3) translateY(400%)'}},
+        fadein:  {from:{opacity:'0'},to:{opacity:'1'}},
+        radar:   {'0%':{transform:'scale(1)',opacity:'0.6'},'100%':{transform:'scale(2.2)',opacity:'0'}},
+      }
+    }
+  }
+}
+</script>
+
+</head>
+<body class="bg-bg0 text-t0 overflow-x-hidden">
+<div class="flex min-h-screen">
+
+<!-- ══════════════════════
+     SIDEBAR
+══════════════════════ -->
+<aside class="sidebar-vscan w-60 bg-bg1 border-l border-white/[0.06] fixed top-0 right-0 h-screen flex flex-col z-50">
+
+  <!-- Logo -->
+  <div class="flex items-center gap-3 px-5 py-6 border-b border-white/[0.06]">
+    <div class="logo-px grid grid-cols-4 gap-0.5 w-9 h-9 flex-shrink-0">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div>
+      <div class="font-mono font-bold text-[0.9rem] text-t0 tracking-wide">dodo Security</div>
+      <div class="font-mono text-[0.52rem] text-fg opacity-60 tracking-widest mt-1">FORENSICS SUITE</div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+    <div class="font-mono text-[0.54rem] text-t2 tracking-widest uppercase px-2 pb-1.5 pt-1">main</div>
+    <a href="/home" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-white/[0.03] hover:text-t0 hover:border-white/[0.06] transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0"><i class="fa-solid fa-house"></i></div>
+      الرئيسية
+    </a>
+
+    <div class="font-mono text-[0.54rem] text-t2 tracking-widest uppercase px-2 pb-1.5 pt-3">analysis</div>
+    <a href="/analyzer" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-white/[0.03] hover:text-t0 hover:border-white/[0.06] transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0"><i class="fa-solid fa-magnifying-glass"></i></div>
+      التحليل (Analyzer)
+    </a>
+    <a href="/acquisition" class="nav-active relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[0.85rem] font-medium transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-fg/10 text-fg flex-shrink-0"><i class="fa-solid fa-download"></i></div>
+      الالتقاط (Acquisition)
+    </a>
+
+    <div class="font-mono text-[0.54rem] text-t2 tracking-widest uppercase px-2 pb-1.5 pt-3">learn</div>
+    <a href="/learn" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-white/[0.03] hover:text-t0 hover:border-white/[0.06] transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      أكاديمية الجنائيات
+    </a>
+  </nav>
+
+  <!-- Footer -->
+  <div class="px-4 py-3.5 border-t border-white/[0.06]">
+    <div class="flex items-center gap-2 mb-2.5">
+      <div class="w-1.5 h-1.5 rounded-full bg-fg shadow-[0_0_6px_#00ff88] animate-blink flex-shrink-0"></div>
+      <div class="font-mono text-[0.6rem] text-t1">النظام يعمل <span class="block text-t2 text-[0.52rem] mt-0.5">System Online</span></div>
+    </div>
+    <div class="flex justify-between items-center">
+      <span class="font-mono text-[0.54rem] text-t2">dodo / main</span>
+      <span class="font-mono text-[0.52rem] px-2 py-0.5 rounded-sm bg-fg/[0.07] border border-fg/[0.15] text-fg">v2026</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════
+     MAIN
+══════════════════════ -->
+<main class="flex-1 mr-60 min-h-screen flex flex-col bg-bg0">
+
+  <!-- Topbar -->
+  <div class="sticky top-0 z-40 bg-bg0/90 backdrop-blur-md border-b border-white/[0.05] px-8 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-fg/10 flex items-center justify-center text-fg text-sm">
+        <i class="fa-solid fa-download"></i>
+      </div>
+      <div>
+        <div class="font-kufi font-bold text-[1.05rem]">خدمة <span class="grad-text">الالتقاط</span></div>
+        <div class="font-mono text-t2 text-[0.55rem] tracking-widest">// acquisition.module</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="w-1.5 h-1.5 rounded-full bg-fg animate-blink shadow-[0_0_5px_#00ff88]"></div>
+      <span class="font-mono text-t2 text-[0.6rem]">READY</span>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="flex-1 grid-bg p-8">
+    <div class="max-w-5xl mx-auto space-y-6">
+
+      <!-- ── LIGHT MODE CARD ── -->
+      <div class="mode-card card-light animate-rise0">
+        <!-- card header -->
+        <div class="flex items-start gap-4 mb-5">
+          <!-- icon with radar rings -->
+          <div class="relative flex-shrink-0 mt-1">
+            <div class="w-12 h-12 rounded-xl bg-fg/10 border border-fg/20 flex items-center justify-center text-fg text-xl">
+              <i class="fa-solid fa-feather"></i>
+            </div>
+            <div class="radar-ring text-fg border-fg/30" style="color:#00ff88"></div>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="font-kufi font-bold text-[1.05rem] text-fg">الوضع الخفيف</span>
+              <span class="font-mono text-[0.55rem] px-2 py-0.5 rounded border border-fg/20 bg-fg/5 text-fg tracking-widest">LIGHT MODE</span>
+            </div>
+            <p class="text-t1 text-[0.85rem] leading-relaxed">
+              يجمع بيانات حية من النظام (العمليات، الشبكة، DLLs) ويحفظها في ملف JSON جاهز للتحليل الفوري. سريع وآمن ولا يتطلب صلاحيات خاصة.
+            </p>
+          </div>
+        </div>
+
+        <!-- features row -->
+        <div class="flex flex-wrap gap-2 mb-5">
+          <span class="font-mono text-[0.62rem] px-2.5 py-1 rounded bg-fg/5 border border-fg/10 text-fg/70">سريع</span>
+          <span class="font-mono text-[0.62rem] px-2.5 py-1 rounded bg-fg/5 border border-fg/10 text-fg/70">بدون صلاحيات</span>
+          <span class="font-mono text-[0.62rem] px-2.5 py-1 rounded bg-fg/5 border border-fg/10 text-fg/70">JSON جاهز</span>
+          <span class="font-mono text-[0.62rem] px-2.5 py-1 rounded bg-fg/5 border border-fg/10 text-fg/70">آمن</span>
+        </div>
+
+        <button id="start-light-btn" onclick="startAcquisition('light')"
+          class="btn-light inline-flex items-center gap-2.5 px-6 py-3 rounded-lg font-bold text-[0.9rem] font-kufi">
+          <i class="fa-solid fa-play text-xs"></i>
+          بدء الالتقاط الخفيف
+        </button>
+      </div>
+
+      <!-- ── HEAVY MODE CARD ── -->
+      <div class="mode-card card-heavy animate-rise1">
+        <div class="flex items-start gap-4 mb-5">
+          <div class="relative flex-shrink-0 mt-1">
+            <div class="w-12 h-12 rounded-xl bg-danger/10 border border-danger/20 flex items-center justify-center text-danger text-xl">
+              <i class="fa-solid fa-fire-flame-curved"></i>
+            </div>
+            <div class="radar-ring border-danger/30" style="color:#ff3b3b;border-color:rgba(255,59,59,0.3)"></div>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="font-kufi font-bold text-[1.05rem] text-danger">الوضع الثقيل</span>
+              <span class="font-mono text-[0.55rem] px-2 py-0.5 rounded border border-danger/20 bg-danger/5 text-danger tracking-widest">HEAVY MODE</span>
+            </div>
+            <p class="text-t1 text-[0.85rem] leading-relaxed">
+              يُنشئ صورة كاملة للذاكرة (Full RAW Dump) باستخدام <code class="font-mono text-[0.78rem] bg-bg3 px-1.5 py-0.5 rounded text-amber">Magnet DumpIt</code>. يتطلب صلاحيات المدير وقد يستغرق وقتاً طويلاً حسب حجم الذاكرة.
+            </p>
+          </div>
+        </div>
+
+        <!-- warning -->
+        <div class="flex items-start gap-3 bg-amber/[0.06] border border-amber/[0.18] rounded-lg px-4 py-3 mb-5">
+          <i class="fa-solid fa-triangle-exclamation text-amber mt-0.5 flex-shrink-0 text-sm"></i>
+          <div class="font-mono text-t1 text-[0.7rem] leading-relaxed">
+            <span class="text-amber font-semibold">تنبيه:</span> يجب تشغيل الخادم بصلاحيات المدير
+            <span class="text-amber">(Run as Administrator)</span> ليعمل هذا الوضع.
+            تأكد من وجود <code class="bg-bg3 px-1 rounded text-amber">DumpIt.exe</code> في مجلد <code class="bg-bg3 px-1 rounded text-t1">backend/tools</code>.
+          </div>
+        </div>
+
+        <button id="start-heavy-btn" onclick="startAcquisition('heavy')"
+          class="btn-heavy inline-flex items-center gap-2.5 px-6 py-3 rounded-lg font-bold text-[0.9rem] font-kufi">
+          <i class="fa-solid fa-bolt text-xs"></i>
+          بدء الالتقاط الثقيل
+        </button>
+      </div>
+
+      <!-- ── PROGRESS CARD ── -->
+      <div id="acquisition-progress-card" class="hidden animate-fadein">
+        <div class="bg-bg1 border border-fg/[0.12] rounded-xl overflow-hidden">
+
+          <!-- header -->
+          <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.05]">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-fg/10 flex items-center justify-center text-fg text-sm" id="progress-icon">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <div>
+                <div class="font-kufi font-bold text-[0.95rem]">حالة الالتقاط</div>
+                <div class="font-mono text-t2 text-[0.58rem] mt-0.5">// acquisition.live_status</div>
+              </div>
+            </div>
+            <span id="status-badge"
+              class="font-mono text-[0.65rem] px-3 py-1 rounded bg-fg/10 text-fg border border-fg/20 animate-pulse">
+              جاري البدء...
+            </span>
+          </div>
+
+          <div class="p-6 space-y-5">
+
+            <!-- progress -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-mono text-t1 text-[0.65rem] tracking-widest uppercase">التقدم</span>
+                <span id="progress-text" class="font-mono text-fg font-bold text-[0.85rem]">0%</span>
+              </div>
+              <div class="h-2.5 bg-bg3 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bar-fill h-full rounded-full" style="width:0%"></div>
+              </div>
+            </div>
+
+            <!-- live logs -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-t2 text-[0.6rem] tracking-widest uppercase">السجلات الحية</span>
+                <span class="font-mono text-t2 text-[0.58rem]">Live Logs</span>
+              </div>
+              <div id="live-logs"
+                class="log-area bg-bg0 border border-fg/[0.07] rounded-lg p-4 font-mono text-[0.72rem] h-48 overflow-y-auto leading-relaxed">
+                <p class="text-t2 italic">> في انتظار بدء العملية...</p>
+              </div>
+            </div>
+
+            <!-- Core Isolation fix (hidden by default) -->
+            <div id="core-isolation-fix" class="hidden animate-fadein">
+              <div class="flex items-start gap-3 bg-danger/[0.06] border border-danger/[0.2] rounded-lg px-4 py-3">
+                <i class="fa-solid fa-shield-halved text-danger mt-0.5 flex-shrink-0 text-sm"></i>
+                <div>
+                  <div class="font-kufi text-danger font-bold text-[0.82rem] mb-1.5">تم اكتشاف Core Isolation مفعّل</div>
+                  <p class="font-mono text-t1 text-[0.68rem] leading-relaxed mb-3">
+                    الحماية ممكّنة على هذا الجهاز. يجب تعطيل <span class="text-danger">Memory Integrity</span> من إعدادات Windows Security ثم إعادة التشغيل.
+                  </p>
+                  <a href="windowsdefender://coreisolation"
+                    class="inline-flex items-center gap-2 font-mono text-[0.65rem] px-4 py-2 rounded bg-danger/10 border border-danger/25 text-danger hover:bg-danger/20 transition-all">
+                    <i class="fa-solid fa-gear text-xs"></i>
+                    فتح إعدادات Windows Security
+                  </a>
+                  <p class="font-mono text-t2 text-[0.58rem] mt-2">* يجب إعادة تشغيل الجهاز بعد التعطيل</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CAPTURES HISTORY TABLE ── -->
+      <div class="bg-bg1 border border-fg/[0.12] rounded-xl overflow-hidden animate-fadein">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.05]">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-fg/10 flex items-center justify-center text-fg text-sm">
+              <i class="fa-solid fa-list"></i>
+            </div>
+            <div>
+              <div class="font-kufi font-bold text-[0.95rem]">سجل الالتقاطات</div>
+              <div class="font-mono text-t2 text-[0.58rem] mt-0.5">// captures.history</div>
+            </div>
+          </div>
+          <button onclick="loadCaptures()" class="font-mono text-[0.65rem] px-3 py-1.5 rounded bg-fg/10 text-fg border border-fg/20 hover:bg-fg/20 transition-all">
+            <i class="fa-solid fa-rotate-right ml-1"></i> تحديث
+          </button>
+        </div>
+        
+        <div class="p-4">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right">
+              <thead>
+                <tr class="border-b border-white/[0.06]">
+                  <th class="font-mono text-t2 text-[0.6rem] tracking-widest uppercase px-3 py-3 text-right">#</th>
+                  <th class="font-mono text-t2 text-[0.6rem] tracking-widest uppercase px-3 py-3 text-right">اسم الالتقاط</th>
+                  <th class="font-mono text-t2 text-[0.6rem] tracking-widest uppercase px-3 py-3 text-right">النوع</th>
+                  <th class="font-mono text-t2 text-[0.6rem] tracking-widest uppercase px-3 py-3 text-right">الحجم</th>
+                  <th class="font-mono text-t2 text-[0.6rem] tracking-widest uppercase px-3 py-3 text-right">التاريخ</th>
+                  <th class="font-mono text-t2 text-[0.6rem] tracking-widest uppercase px-3 py-3 text-right">الحالة</th>
+                  <th class="font-mono text-t2 text-[0.6rem] tracking-widest uppercase px-3 py-3 text-center">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="captures-tbody">
+                <tr>
+                  <td colspan="7" class="text-center py-8 text-t2 font-mono text-[0.75rem]">
+                    <i class="fa-solid fa-circle-notch fa-spin ml-2"></i> جاري تحميل الالتقاطات...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Pagination -->
+          <div class="flex items-center justify-center gap-2 mt-4 pt-4 border-t border-white/[0.06]" id="acq-pagination-controls">
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /max-w -->
+  </div><!-- /content -->
+</main>
+</div>
+
+<script>
+/* ═══════════════════════════════
+   ACQUISITION
+═══════════════════════════════ */
+let currentMode = 'light';
+
+function startAcquisition(mode) {
+  currentMode = mode;
+
+  // Disable both buttons
+  document.getElementById('start-light-btn').disabled = true;
+  document.getElementById('start-heavy-btn').disabled = true;
+
+  // Show & init progress card
+  const card = document.getElementById('acquisition-progress-card');
+  card.classList.remove('hidden');
+  document.getElementById('core-isolation-fix').classList.add('hidden');
+
+  // Reset UI
+  document.getElementById('progress-bar').style.width = '0%';
+  document.getElementById('progress-text').textContent = '0%';
+  document.getElementById('live-logs').innerHTML = '<p class="text-t2 italic">> جاري الاتصال بالخادم...</p>';
+
+  // Update header color by mode
+  const icon = document.getElementById('progress-icon');
+  const badge = document.getElementById('status-badge');
+  if(mode === 'heavy'){
+    icon.className = 'w-8 h-8 rounded-lg bg-danger/10 flex items-center justify-center text-danger text-sm';
+    icon.innerHTML = '<i class="fa-solid fa-fire-flame-curved"></i>';
+    badge.className = 'font-mono text-[0.65rem] px-3 py-1 rounded bg-danger/10 text-danger border border-danger/20 animate-pulse';
+  } else {
+    icon.className = 'w-8 h-8 rounded-lg bg-fg/10 flex items-center justify-center text-fg text-sm';
+    icon.innerHTML = '<i class="fa-solid fa-microchip"></i>';
+    badge.className = 'font-mono text-[0.65rem] px-3 py-1 rounded bg-fg/10 text-fg border border-fg/20 animate-pulse';
+  }
+  badge.textContent = 'جاري الاتصال...';
+
+  // Progress bar color for heavy
+  const bar = document.getElementById('progress-bar');
+  bar.className = mode === 'heavy'
+    ? 'bar-fill-red h-full rounded-full'
+    : 'bar-fill h-full rounded-full';
+
+  // Scroll to progress
+  setTimeout(() => card.scrollIntoView({ behavior:'smooth', block:'nearest' }), 100);
+
+  // WebSocket
+  const clientId = Date.now().toString();
+  const wsProto  = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const ws = new WebSocket(`${wsProto}//${location.host}/analyzer/ws/${clientId}`);
+
+  ws.onopen  = () => addLog('📡 تم الاتصال بنظام التتبع المباشر');
+  ws.onerror = () => addLog('❌ خطأ في اتصال WebSocket', 'text-danger');
+
+  ws.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+
+    if(data.stage === 'final_result'){
+      const result = JSON.parse(data.message);
+      addLog(`✅ اكتملت العملية: ${result.message}`, 'text-fg font-bold');
+      if(result.file_path) addLog(`   المسار: ${result.file_path}`, 'text-t1');
+      if(result.file_hash) addLog(`   الهاش: ${result.file_hash.substring(0,20)}...`, 'text-t1');
+      setBadge('مكتمل ✓', 'done');
+      document.getElementById('progress-bar').style.width = '100%';
+      document.getElementById('progress-text').textContent = '100%';
+      // Re-enable buttons
+      document.getElementById('start-light-btn').disabled = false;
+      document.getElementById('start-heavy-btn').disabled = false;
+      // Refresh captures list
+      setTimeout(loadCaptures, 1000);
+
+    } else if(data.stage === 'failed'){
+      setBadge('فشل ✗', 'fail');
+      addLog(data.message || 'فشلت العملية', 'text-danger');
+      if(data.message && (data.message.includes('Core Isolation') || data.message.includes('Memory Integrity'))){
+        document.getElementById('core-isolation-fix').classList.remove('hidden');
+      }
+      document.getElementById('start-light-btn').disabled = false;
+      document.getElementById('start-heavy-btn').disabled = false;
+
+    } else {
+      updateUI(data);
+    }
+  };
+
+  // Fire request
+  fetch('/acquisition/start', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mode, client_id: clientId })
+  }).catch(e => addLog(`❌ خطأ في الطلب: ${e.message}`, 'text-danger'));
+}
+
+/* ─ Helpers ─ */
+function updateUI(data) {
+  if(data.percentage !== undefined){
+    document.getElementById('progress-bar').style.width  = data.percentage + '%';
+    document.getElementById('progress-text').textContent = data.percentage + '%';
+  }
+  if(data.stage) {
+    document.getElementById('status-badge').textContent = data.stage;
+  }
+  if(data.message) addLog(data.message);
+}
+
+function setBadge(text, state) {
+  const badge = document.getElementById('status-badge');
+  badge.textContent = text;
+  badge.classList.remove('animate-pulse');
+  if(state === 'done'){
+    badge.className = 'font-mono text-[0.65rem] px-3 py-1 rounded bg-fg/10 text-fg border border-fg/20';
+  } else if(state === 'fail'){
+    badge.className = 'font-mono text-[0.65rem] px-3 py-1 rounded bg-danger/10 text-danger border border-danger/20';
+  }
+}
+
+function addLog(msg, colorClass = 'text-fg') {
+  const logs = document.getElementById('live-logs');
+  const time = new Date().toLocaleTimeString('en-GB');
+  const p = document.createElement('p');
+  p.className = `${colorClass} mb-0.5 pb-0.5 border-b border-white/[0.03] last:border-0`;
+  p.innerHTML = `<span class="text-t2">[${time}]</span> ${msg}`;
+  logs.appendChild(p);
+  logs.scrollTop = logs.scrollHeight;
+}
+
+/* ═══════════════════════════════
+    ACQUISITIONS HISTORY
+═══════════════════════════════ */
+
+// تحميل قائمة الالتقاطات
+async function loadCaptures() {
+  const tbody = document.getElementById('captures-tbody');
+  const skip = (acqCurrentPage - 1) * acqItemsPerPage;
+  
+  tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-t2 font-mono text-[0.75rem]"><i class="fa-solid fa-circle-notch fa-spin ml-2"></i> جاري التحميل...</td></tr>`;
+  
+  try {
+    const response = await fetch(`/acquisition/history?skip=${skip}&limit=${acqItemsPerPage}`);
+    const result = await response.json();
+    
+    acqTotalItems = result.total || 0;
+    const data = result.data || [];
+    
+    if (!Array.isArray(data) || data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-t2 font-mono text-[0.75rem]">لا توجد الالتقاطات محفوظة</td></tr>`;
+      updateAcqPagination();
+      return;
+    }
+    
+    tbody.innerHTML = data.map((capture, index) => {
+      const typeLabel = capture.analysis_type === 'acquisition_light' ? 'خفيف' : 'ثقل';
+      const typeClass = capture.analysis_type === 'acquisition_light' ? 'text-fg' : 'text-danger';
+      const statusClass = capture.status === 'completed' ? 'text-fg' : 'text-danger';
+      const sizeStr = formatFileSize(capture.file_size || 0);
+      const dateStr = capture.created_at ? new Date(capture.created_at).toLocaleString('ar-SA') : '-';
+      
+      return `
+        <tr class="border-b border-white/[0.04] hover:bg-white/[0.02] transition-all">
+          <td class="px-3 py-3 font-mono text-t2 text-[0.7rem]">${index + 1 + skip}</td>
+          <td class="px-3 py-3 font-kufi text-t0 text-[0.8rem]">${capture.analysis_name || '-'}</td>
+          <td class="px-3 py-3"><span class="font-mono text-[0.65rem] px-2 py-1 rounded ${typeClass} bg-${typeClass}/10 border border-${typeClass}/20">${typeLabel}</span></td>
+          <td class="px-3 py-3 font-mono text-t1 text-[0.7rem]">${sizeStr}</td>
+          <td class="px-3 py-3 font-mono text-t1 text-[0.7rem]">${dateStr}</td>
+          <td class="px-3 py-3"><span class="font-mono text-[0.6rem] px-2 py-1 rounded ${statusClass} bg-${statusClass}/10 border border-${statusClass}/20">${capture.status === 'completed' ? 'مكتمل' : 'فشل'}</span></td>
+          <td class="px-3 py-3 text-center">
+            <div class="flex items-center justify-center gap-1">
+              <button onclick="downloadCapture(${capture.id}, '${capture.original_filename}')" class="w-8 h-8 rounded-lg bg-ice/10 text-ice hover:bg-ice/20 transition-all flex items-center justify-center" title="تحميل">
+                <i class="fa-solid fa-download text-xs"></i>
+              </button>
+              <button onclick="analyzeCapture(${capture.id})" class="w-8 h-8 rounded-lg bg-fg/10 text-fg hover:bg-fg/20 transition-all flex items-center justify-center" title="تحليل">
+                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+              </button>
+              <button onclick="deleteCapture(${capture.id})" class="w-8 h-8 rounded-lg bg-danger/10 text-danger hover:bg-danger/20 transition-all flex items-center justify-center" title="حذف">
+                <i class="fa-solid fa-trash text-xs"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+    
+    updateAcqPagination();
+    
+  } catch (error) {
+    console.error('Error loading captures:', error);
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-danger font-mono text-[0.75rem]">خطأ في تحميل الالتقاطات</td></tr>`;
+  }
+}
+
+// Pagination state for acquisitions
+let acqCurrentPage = 1;
+const acqItemsPerPage = 10;
+let acqTotalItems = 0;
+
+function updateAcqPagination() {
+  const totalPages = Math.ceil(acqTotalItems / acqItemsPerPage);
+  const paginationEl = document.getElementById('acq-pagination-controls');
+  
+  if (!paginationEl) return;
+  
+  let html = '';
+  
+  if (acqCurrentPage > 1) {
+    html += `<button onclick="changeAcqPage(${acqCurrentPage - 1})" class="px-3 py-1.5 rounded bg-bg3 text-t1 hover:bg-bg4 transition-all"><i class="fa-solid fa-chevron-right"></i></button>`;
+  }
+  
+  for (let i = 1; i <= totalPages && i <= 5; i++) {
+    const active = i === acqCurrentPage ? 'bg-fg/20 text-fg border-fg/30' : 'bg-bg3 text-t1 hover:bg-bg4';
+    html += `<button onclick="changeAcqPage(${i})" class="px-3 py-1.5 rounded border border-white/5 ${active} transition-all font-mono text-[0.7rem]">${i}</button>`;
+  }
+  
+  if (totalPages > 5) {
+    html += `<span class="px-2 text-t2">...</span>`;
+    html += `<button onclick="changeAcqPage(${totalPages})" class="px-3 py-1.5 rounded border border-white/5 bg-bg3 text-t1 hover:bg-bg4 transition-all font-mono text-[0.7rem]">${totalPages}</button>`;
+  }
+  
+  if (acqCurrentPage < totalPages) {
+    html += `<button onclick="changeAcqPage(${acqCurrentPage + 1})" class="px-3 py-1.5 rounded bg-bg3 text-t1 hover:bg-bg4 transition-all"><i class="fa-solid fa-chevron-left"></i></button>`;
+  }
+  
+  html += `<span class="mr-3 font-mono text-[0.65rem] text-t2">${acqTotalItems} إجمالي</span>`;
+  
+  paginationEl.innerHTML = html;
+}
+
+function changeAcqPage(page) {
+  acqCurrentPage = page;
+  loadCaptures();
+}
+
+// تنسيق حجم الملف
+function formatFileSize(bytes) {
+  if (bytes === 0) return '0 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+// تحميل ملف الالتقاط
+function downloadCapture(id, filename) {
+  window.open(`/acquisition/download/${id}?filename=${encodeURIComponent(filename)}`, '_blank');
+}
+
+// تحليل الالتقاط
+async function analyzeCapture(id) {
+  if (!confirm('هل تريد إرسال هذا الالتقاط للتحليل؟')) return;
+  
+  try {
+    const response = await fetch(`/acquisition/analyze/${id}`, { method: 'POST' });
+    const data = await response.json();
+    
+    if (data.analysis_id) {
+      alert('تم إرسال الالتقاط للتحليل!\nسيتم توجيهك لصفحة النتيجة.');
+      window.location.href = `/result/${data.analysis_id}`;
+    } else {
+      alert('حدث خطأ: ' + (data.error || 'unknown'));
+    }
+  } catch (error) {
+    alert('حدث خطأ في الاتصال بالخادم');
+  }
+}
+
+// حذف الالتقاط
+async function deleteCapture(id) {
+  if (!confirm('هل أنت متأكد من حذف هذا الالتقاط؟\nسيتم حذف الملف نهائياً.')) return;
+  
+  try {
+    const response = await fetch(`/acquisition/${id}`, { method: 'DELETE' });
+    const data = await response.json();
+    
+    if (response.ok) {
+      alert('تم حذف الالتقاط بنجاح');
+      loadCaptures();
+    } else {
+      alert('حدث خطأ: ' + (data.error || 'unknown'));
+    }
+  } catch (error) {
+    alert('حدث خطأ في الاتصال بالخادم');
+  }
+}
+
+// تحميل الالتقاطات عند فتح الصفحة
+document.addEventListener('DOMContentLoaded', loadCaptures);
+</script>
+
+<script src="/static/theme.js"></script>
+</body>
+</html>

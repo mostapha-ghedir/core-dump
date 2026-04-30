@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dodo Security — تقرير التحليل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600;700&family=Noto+Kufi+Arabic:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════
+   THEME SYSTEM — منسوخ من LearnPage.html للحفاظ على التناسق
+═══════════════════════════════════════════ */
+:root {
+  --accent:        #00ff88;
+  --accent-dim:    #00c96a;
+  --accent-ice:    #7af0ff;
+  --accent-amber:  #ffb020;
+  --accent-danger: #ff3b3b;
+  --accent-purple: #a78bfa;
+
+  --bg0: #060809;
+  --bg1: #090c0f;
+  --bg2: #0d1117;
+  --bg3: #131920;
+  --bg4: #1a2230;
+
+  --t0:  #e4ede5;
+  --t1:  #8a9e8c;
+  --t2:  #3f5241;
+
+  --border:        rgba(0,255,136,0.08);
+  --border-strong: rgba(0,255,136,0.2);
+  --border-muted:  rgba(255,255,255,0.05);
+
+  --card-bg:    rgba(13,17,23,0.8);
+  --code-bg:    #020404;
+  --code-text:  #7af0ff;
+
+  --scrollbar:  rgba(0,255,136,0.15);
+
+  --sidebar-bg:   #090c0f;
+  --content-bg:   #060809;
+  --nav-bg:       #090c0f;
+  --header-bg:    #090c0f;
+
+  --badge-green-bg:   rgba(0,255,136,0.1);
+  --badge-green-text: #00ff88;
+  --badge-green-bdr:  rgba(0,255,136,0.25);
+  --badge-ice-bg:   rgba(122,240,255,0.1);
+  --badge-ice-text: #7af0ff;
+  --badge-ice-bdr:  rgba(122,240,255,0.25);
+  --badge-amber-bg:   rgba(255,176,32,0.1);
+  --badge-amber-text: #ffb020;
+  --badge-amber-bdr:  rgba(255,176,32,0.25);
+  --badge-red-bg:   rgba(255,59,59,0.1);
+  --badge-red-text: #ff3b3b;
+  --badge-red-bdr:  rgba(255,59,59,0.25);
+  --badge-purple-bg:   rgba(167,139,250,0.1);
+  --badge-purple-text: #a78bfa;
+  --badge-purple-bdr:  rgba(167,139,250,0.25);
+
+  --table-head-bg:  #0d1117;
+  --table-head-txt: #8a9e8c;
+  --table-bdr:      rgba(0,255,136,0.07);
+  --table-row-bdr:  rgba(255,255,255,0.025);
+  --table-hover:    rgba(0,255,136,0.02);
+
+  --grad-text:    linear-gradient(130deg, #00ff88 0%, #6effb8 50%, #7af0ff 100%);
+  --dot-color:    rgba(0,255,136,0.1);
+  --scanline:     rgba(0,255,136,0.18);
+
+  --nav-active-bg:     rgba(0,255,136,0.05);
+  --nav-active-border: rgba(0,255,136,0.14);
+
+  --risk-low-bg: rgba(0,255,136,0.1);
+  --risk-low-txt: #00ff88;
+  --risk-medium-bg: rgba(255,176,32,0.1);
+  --risk-medium-txt: #ffb020;
+  --risk-high-bg: rgba(255,59,59,0.1);
+  --risk-high-txt: #ff3b3b;
+  --risk-critical-bg: rgba(167,139,250,0.1);
+  --risk-critical-txt: #a78bfa;
+}
+
+body.theme-pro {
+  --accent:        #0066ff;
+  --accent-dim:    #0052cc;
+  --accent-ice:    #06b6d4;
+  --accent-amber:  #d97706;
+  --accent-danger: #dc2626;
+  --accent-purple: #7c3aed;
+
+  --bg0: #f8fafc;
+  --bg1: #ffffff;
+  --bg2: #f1f5f9;
+  --bg3: #e2e8f0;
+  --bg4: #cbd5e1;
+
+  --t0:  #0f172a;
+  --t1:  #334155;
+  --t2:  #64748b;
+
+  --border:        rgba(0,102,255,0.1);
+  --border-strong: rgba(0,102,255,0.25);
+  --border-muted:  rgba(0,0,0,0.07);
+
+  --card-bg:    #ffffff;
+  --code-bg:    #1e293b;
+  --code-text:  #7dd3fc;
+
+  --scrollbar:  rgba(0,102,255,0.18);
+
+  --sidebar-bg:   #ffffff;
+  --content-bg:   #f8fafc;
+  --nav-bg:       #ffffff;
+  --header-bg:    #ffffff;
+
+  --badge-green-bg:   rgba(0,102,255,0.07);
+  --badge-green-text: #0052cc;
+  --badge-green-bdr:  rgba(0,102,255,0.2);
+  --badge-ice-bg:   rgba(6,182,212,0.07);
+  --badge-ice-text: #0891b2;
+  --badge-ice-bdr:  rgba(6,182,212,0.2);
+  --badge-amber-bg:   rgba(217,119,6,0.07);
+  --badge-amber-text: #b45309;
+  --badge-amber-bdr:  rgba(217,119,6,0.2);
+  --badge-red-bg:   rgba(220,38,38,0.07);
+  --badge-red-text: #b91c1c;
+  --badge-red-bdr:  rgba(220,38,38,0.2);
+  --badge-purple-bg:   rgba(124,58,237,0.07);
+  --badge-purple-text: #6d28d9;
+  --badge-purple-bdr:  rgba(124,58,237,0.2);
+
+  --table-head-bg:  #f1f5f9;
+  --table-head-txt: #64748b;
+  --table-bdr:      rgba(0,0,0,0.06);
+  --table-row-bdr:  rgba(0,0,0,0.035);
+  --table-hover:    rgba(0,102,255,0.025);
+
+  --grad-text:    linear-gradient(130deg, #0066ff 0%, #06b6d4 50%, #7c3aed 100%);
+  --dot-color:    rgba(0,102,255,0.05);
+  --scanline:     rgba(0,102,255,0.06);
+
+  --nav-active-bg:     rgba(0,102,255,0.05);
+  --nav-active-border: rgba(0,102,255,0.14);
+
+  --risk-low-bg: rgba(22, 163, 74, 0.1);
+  --risk-low-txt: #15803d;
+  --risk-medium-bg: rgba(217, 119, 6, 0.1);
+  --risk-medium-txt: #b45309;
+  --risk-high-bg: rgba(220, 38, 38, 0.1);
+  --risk-high-txt: #b91c1c;
+  --risk-critical-bg: rgba(124, 58, 237, 0.1);
+  --risk-critical-txt: #6d28d9;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  background-color: var(--bg0);
+  color: var(--t0);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 10px; }
+
+.app { display: flex; min-height: 100vh; }
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes blink { 0%,100%{opacity:1}  50%{opacity:0.15} }
+
+/* ─── Layout ─── */
+.sidebar {
+  width: 240px; background: var(--sidebar-bg); border-left: 1px solid var(--border-muted);
+  position: fixed; top: 0; right: 0; height: 100vh;
+  display: flex; flex-direction: column; z-index: 50;
+}
+.logo-wrap { display: flex; align-items: center; gap: 12px; padding: 20px 18px; border-bottom: 1px solid var(--border-muted); }
+.logo-name { font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 0.88rem; color: var(--t0); }
+.logo-sub  { font-family: 'IBM Plex Mono', monospace; font-size: 0.48rem; letter-spacing: 0.2em; color: var(--accent); opacity: 0.6; margin-top: 3px; }
+.sidebar-nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
+.nav-section-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.5rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--t2); padding: 12px 8px 6px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px;
+  font-size: 0.83rem; font-weight: 500; color: var(--t1); text-decoration: none;
+  border: 1px solid transparent; cursor: pointer; width: 100%; text-align: right;
+  background: transparent; transition: all 0.2s ease; margin-bottom: 1px;
+}
+.nav-item:hover { color: var(--t0); background: var(--bg3); }
+.nav-item.active { color: var(--accent); background: var(--nav-active-bg); border-color: var(--nav-active-border); }
+.nav-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; flex-shrink: 0; background: var(--bg3); color: var(--t1); transition: all 0.2s; }
+.nav-item.active .nav-icon { background: var(--nav-active-bg); color: var(--accent); }
+
+.main { flex: 1; margin-right: 240px; display: flex; flex-direction: column; min-height: 100vh; background: var(--content-bg); }
+.page-header { background: var(--header-bg); border-bottom: 1px solid var(--border-muted); padding: 40px 40px 36px; position: relative; overflow: hidden; }
+.page-title { font-size: 2.2rem; font-weight: 900; line-height: 1.2; margin-bottom: 10px; }
+.page-subtitle { font-size: 0.9rem; color: var(--t1); max-width: 680px; line-height: 1.7; }
+.grad-text { background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.stats-bar { display: flex; gap: 28px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-muted); }
+.stat-item { display: flex; flex-direction: column; gap: 3px; }
+.stat-num { font-family: 'IBM Plex Mono', monospace; font-size: 1.2rem; font-weight: 700; color: var(--t0); }
+.stat-lbl { font-size: 0.72rem; color: var(--t2); }
+
+.content-body { padding: 32px 36px; animation: fadeIn 0.4s ease; }
+
+/* ─── Components ─── */
+.section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border-muted); }
+.section-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.section-title { font-size: 1.7rem; font-weight: 900; color: var(--t0); }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 9999px; font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.04em; }
+.badge-low { background: var(--risk-low-bg); color: var(--risk-low-txt); border: 1px solid var(--risk-low-txt); }
+.badge-medium { background: var(--risk-medium-bg); color: var(--risk-medium-txt); border: 1px solid var(--risk-medium-txt); }
+.badge-high { background: var(--risk-high-bg); color: var(--risk-high-txt); border: 1px solid var(--risk-high-txt); }
+.badge-critical { background: var(--risk-critical-bg); color: var(--risk-critical-txt); border: 1px solid var(--risk-critical-txt); }
+
+.table-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+.table-head { padding: 12px 16px; background: var(--bg2); border-bottom: 1px solid var(--border-muted); }
+.table-head-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t2); }
+.art-table { width: 100%; border-collapse: collapse; }
+.art-table th { background: var(--table-head-bg); color: var(--table-head-txt); font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 14px; border-bottom: 1px solid var(--table-bdr); text-align: right; font-weight: 600; }
+.art-table td { padding: 11px 14px; border-bottom: 1px solid var(--table-row-bdr); font-size: 0.82rem; color: var(--t0); }
+.art-table tr:last-child td { border-bottom: none; }
+.art-table tr:hover td { background: var(--table-hover); }
+.art-table .mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; }
+.art-table .accent { color: var(--accent); }
+.art-table .danger { color: var(--accent-danger); }
+.art-table .amber { color: var(--accent-amber); }
+.art-table .purple { color: var(--accent-purple); }
+.art-table .ice { color: var(--accent-ice); }
+.art-table .muted { color: var(--t1); }
+
+.code-block {
+  background: var(--code-bg); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem;
+  line-height: 1.7; color: var(--code-text); overflow-x: auto;
+  white-space: pre-wrap; word-break: break-all;
+}
+
+.loading-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 10000; color: var(--accent); text-align: center;
+}
+.loading-text { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; margin-top: 16px; animation: blink 1.5s infinite; }
+
+.tab-row { display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.tab-btn {
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+  padding: 7px 16px; border-radius: 6px; cursor: pointer;
+  border: 1px solid transparent; color: var(--t1);
+  background: transparent; transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--t0); background: var(--bg3); }
+.tab-btn.active { color: var(--accent); border-color: var(--border-strong); background: var(--nav-active-bg); }
+.tab-panel { display: none; }
+.tab-panel.visible { display: block; }
+
+/* Theme Toggle */
+#theme-toggle {
+  position: fixed; bottom: 22px; left: 22px; z-index: 9999;
+  display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 9999px;
+  border: 1px solid var(--border-strong); background: var(--bg1); color: var(--t1);
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.05em; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: all 0.25s ease; user-select: none;
+}
+#theme-toggle:hover { transform: translateY(-2px); }
+.toggle-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent); animation: blink 2s ease infinite; }
+
+</style>
+</head>
+
+<body>
+
+<div class="loading-overlay" id="loader">
+    <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+    <div class="loading-text">جاري تحميل تقرير التحليل...</div>
+</div>
+
+<div class="app">
+
+<!-- ═══════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="logo-wrap">
+    <div>
+      <div class="logo-name">dodo Security</div>
+      <div class="logo-sub">FORENSICS SUITE</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">main</div>
+    <a href="/home" class="nav-item">
+      <div class="nav-icon"><i class="fa-solid fa-house"></i></div>
+      الرئيسية
+    </a>
+    <div class="nav-section-label">analysis</div>
+    <a href="/analyzer" class="nav-item active">
+      <div class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      التحليل (Analyzer)
+    </a>
+    <a href="/acquisition" class="nav-item">
+      <div class="nav-icon"><i class="fa-solid fa-download"></i></div>
+      الالتقاط (Acquisition)
+    </a>
+    <div class="nav-section-label">learn</div>
+    <a href="/learn" class="nav-item">
+      <div class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      أكاديمية الجنائيات
+    </a>
+  </nav>
+</aside>
+
+<!-- ═══════════════════════════════════════
+     MAIN
+═══════════════════════════════════════ -->
+<main class="main">
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <h1 class="page-title">
+      <span class="grad-text">تقرير التحليل</span>
+      <span id="analysis-name"></span>
+    </h1>
+    <p class="page-subtitle" id="analysis-subtitle"></p>
+
+    <div class="stats-bar" id="stats-bar">
+        <!-- سيتم تعبئتها بواسطة JS -->
+    </div>
+  </header>
+
+  <!-- Content Body -->
+  <div class="content-body">
+    <div>
+        <div class="tab-row" id="main-tabs">
+            <!-- سيتم تعبئة الأزرار هنا -->
+        </div>
+
+        <!-- ═════════ THREATS PANEL ═════════ -->
+        <div id="panel-threats" class="tab-panel visible">
+            <!-- Persistence Table -->
+            <div id="persistence-container"></div>
+            <!-- Process Anomaly Table -->
+            <div id="process-anomalies-container"></div>
+            <!-- PowerShell Table -->
+            <div id="powershell-container"></div>
+            <!-- Injection Table -->
+            <div id="injection-container"></div>
+            <!-- Ransomware Table -->
+            <div id="ransomware-container"></div>
+            <!-- Rootkit Table -->
+            <div id="rootkit-container"></div>
+            <!-- C2 Table -->
+            <div id="c2-container"></div>
+        </div>
+
+        <!-- ═════════ ARTIFACTS PANEL ═════════ -->
+        <div id="panel-artifacts" class="tab-panel">
+            <!-- Processes Table -->
+            <div id="processes-container"></div>
+            <!-- Network Table -->
+            <div id="network-container"></div>
+            <!-- DLLs Table -->
+            <div id="dlls-container"></div>
+        </div>
+    </div>
+  </div>
+</main>
+
+<!-- Theme Toggle -->
+<button id="theme-toggle" onclick="toggleThemeSimple()">
+  <span class="toggle-dot"></span>
+  <i id="theme-toggle-icon" class="fa-solid fa-briefcase"></i>
+  <span id="theme-toggle-label">Pro Mode</span>
+</button>
+
+<script>
+// ═══════════════════════════════════════════════
+// THEME SYSTEM
+// ═══════════════════════════════════════════════
+function applyTheme(theme) {
+  const body  = document.body;
+  const icon  = document.getElementById('theme-toggle-icon');
+  const label = document.getElementById('theme-toggle-label');
+
+  if (theme === 'pro') {
+    body.classList.add('theme-pro');
+    if (icon)  icon.className = 'fa-solid fa-terminal';
+    if (label) label.textContent = 'Dark Mode';
+  } else {
+    body.classList.remove('theme-pro');
+    if (icon)  icon.className = 'fa-solid fa-briefcase';
+    if (label) label.textContent = 'Pro Mode';
+  }
+  localStorage.setItem('dodo-theme', theme);
+}
+
+function toggleThemeSimple() {
+  const current = localStorage.getItem('dodo-theme') || 'dark';
+  applyTheme(current === 'dark' ? 'pro' : 'dark');
+}
+
+(function() {
+  const saved = localStorage.getItem('dodo-theme') || 'dark';
+  applyTheme(saved);
+})();
+
+// ═══════════════════════════════════════════════
+// DATA FETCHING & RENDERING
+// ═══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+    const pathParts = window.location.pathname.split('/');
+    const analysisId = pathParts[pathParts.length - 1];
+
+    if (!analysisId) {
+        document.getElementById('loader').innerHTML = '<h2>خطأ: لم يتم تحديد معرف التحليل.</h2>';
+        return;
+    }
+
+    fetch(`/analyzer/result/${analysisId}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            document.getElementById('loader').style.display = 'none';
+            renderHeader(data);
+            renderTabs(data);
+            renderAllTables(data);
+        })
+        .catch(error => {
+            console.error('Error fetching analysis data:', error);
+            document.getElementById('loader').innerHTML = `<h2>فشل تحميل التقرير: ${error.message}</h2>`;
+        });
+});
+
+function renderHeader(data) {
+    document.getElementById('analysis-name').textContent = ` #${data.id}: ${data.analysis_name}`;
+    const date = new Date(data.created_at).toLocaleString('ar-EG');
+    document.getElementById('analysis-subtitle').textContent = `تم إنشاؤه في ${date} | الملف: ${data.original_filename}`;
+
+    const summary = data.threat_summary;
+    const statsBar = document.getElementById('stats-bar');
+    statsBar.innerHTML = `
+        <div class="stat-item">
+            <div class="stat-num" style="color: var(--risk-${summary.risk_level}-txt)">${summary.overall_risk_score.toFixed(1)}</div>
+            <div class="stat-lbl">مستوى الخطورة</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">${summary.total_indicators}</div>
+            <div class="stat-lbl">إجمالي المؤشرات</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">${data.metadata.total_processes}</div>
+            <div class="stat-lbl">العمليات</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">${data.metadata.total_network_connections}</div>
+            <div class="stat-lbl">الاتصالات</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">${(data.metadata.duration_seconds || 0).toFixed(2)}s</div>
+            <div class="stat-lbl">مدة التحليل</div>
+        </div>
+    `;
+}
+
+function renderTabs(data) {
+    const tabsContainer = document.getElementById('main-tabs');
+    tabsContainer.innerHTML = `
+        <button class="tab-btn active" onclick="switchTab(this, 'threats')">التهديدات المكتشفة (${data.threat_summary.total_indicators})</button>
+        <button class="tab-btn" onclick="switchTab(this, 'artifacts')">الآثار الجنائية</button>
+    `;
+}
+
+function switchTab(btn, panelId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('visible'));
+    document.getElementById(`panel-${panelId}`).classList.add('visible');
+}
+
+function renderAllTables(data) {
+    // Threat Tables
+    renderTable('persistence-container', 'آليات التثبيت (Persistence)', ['النوع', 'الموقع', 'الأمر/المسار', 'الخطورة'], data.fileless_indicators, item => `
+        <tr>
+            <td><span class="badge badge-purple">${item.indicator_type}</span></td>
+            <td class="mono muted">${item.persistence_location || 'N/A'}</td>
+            <td><div class="code-block">${item.command || 'N/A'}</div></td>
+            <td>${renderSeverity(item.severity)}</td>
+        </tr>
+    `);
+
+    renderTable('process-anomalies-container', 'شذوذ العمليات (Anomalies)', ['PID', 'العملية', 'نوع الشذوذ', 'الوصف', 'الخطورة'], data.process_anomalies, item => `
+        <tr>
+            <td class="mono accent">${item.pid}</td>
+            <td class="mono">${item.process_name}</td>
+            <td><span class="badge badge-ice">${item.anomaly_type}</span></td>
+            <td class="muted">${item.description}</td>
+            <td>${renderSeverity(item.severity)}</td>
+        </tr>
+    `);
+
+    renderTable('powershell-container', 'تهديدات PowerShell', ['PID', 'العملية', 'نوع التهديد', 'الأمر', 'الخطورة'], data.powershell_threats, item => `
+        <tr>
+            <td class="mono accent">${item.pid}</td>
+            <td class="mono">${item.process_name}</td>
+            <td><span class="badge badge-ice">${item.threat_type}</span></td>
+            <td><div class="code-block">${item.command}${item.decoded_content ? `<hr style="border-color:var(--border);margin:5px 0;"><span class="amber">Decoded:</span> ${item.decoded_content}` : ''}</div></td>
+            <td>${renderSeverity(item.severity)}</td>
+        </tr>
+    `);
+
+    renderTable('injection-container', 'حقن الذاكرة (Injection)', ['PID', 'العملية المستهدفة', 'نوع الحقن', 'التفاصيل', 'الخطورة'], data.injection_indicators, item => `
+        <tr>
+            <td class="mono accent">${item.pid}</td>
+            <td class="mono">${item.target_process_name}</td>
+            <td><span class="badge badge-purple">${item.injection_type}</span></td>
+            <td class="muted">${item.description}</td>
+            <td>${renderSeverity(item.severity)}</td>
+        </tr>
+    `);
+
+    renderTable('ransomware-container', 'مؤشرات برامج الفدية', ['PID', 'العملية', 'النوع', 'الوصف', 'الخطورة'], data.ransomware_indicators, item => `
+        <tr>
+            <td class="mono accent">${item.pid}</td>
+            <td class="mono">${item.process_name}</td>
+            <td><span class="badge badge-danger">${item.indicator_type}</span></td>
+            <td class="muted">${item.description}</td>
+            <td>${renderSeverity(item.severity)}</td>
+        </tr>
+    `);
+
+    renderTable('rootkit-container', 'مؤشرات Rootkit', ['PID', 'العملية', 'النوع', 'الوصف', 'الخطورة'], data.rootkit_indicators, item => `
+        <tr>
+            <td class="mono accent">${item.pid}</td>
+            <td class="mono">${item.process_name}</td>
+            <td><span class="badge badge-danger">${item.indicator_type}</span></td>
+            <td class="muted">${item.description}</td>
+            <td>${renderSeverity(item.severity)}</td>
+        </tr>
+    `);
+
+    renderTable('c2-container', 'اتصالات القيادة والتحكم (C2)', ['PID', 'العملية', 'النوع', 'العنوان عن بعد', 'الخطورة'], data.c2_indicators, item => `
+        <tr>
+            <td class="mono accent">${item.pid}</td>
+            <td class="mono">${item.process_name}</td>
+            <td><span class="badge badge-amber">${item.indicator_type}</span></td>
+            <td class="mono muted">${item.remote_address}:${item.remote_port || ''}</td>
+            <td>${renderSeverity(item.severity)}</td>
+        </tr>
+    `);
+
+    // Artifact Tables
+    renderTable('processes-container', 'العمليات (Processes)', ['PID', 'PPID', 'الاسم', 'المسار', 'سطر الأوامر'], data.processes, item => `
+        <tr>
+            <td class="mono accent">${item.pid}</td>
+            <td class="mono muted">${item.ppid}</td>
+            <td class="mono">${item.name}</td>
+            <td class="mono muted">${item.path || 'N/A'}</td>
+            <td><div class="code-block">${item.command_line || 'N/A'}</div></td>
+        </tr>
+    `);
+
+    renderTable('network-container', 'اتصالات الشبكة', ['PID', 'البروتوكول', 'العنوان المحلي', 'العنوان عن بعد', 'الحالة'], data.network_connections, item => `
+        <tr>
+            <td class="mono accent">${item.pid}</td>
+            <td class="mono">${item.protocol}</td>
+            <td class="mono muted">${item.local_address}:${item.local_port}</td>
+            <td class="mono muted">${item.remote_address}:${item.remote_port}</td>
+            <td><span class="badge badge-ice">${item.state || 'N/A'}</span></td>
+        </tr>
+    `);
+
+    renderTable('dlls-container', 'المكتبات المحملة (DLLs)', ['PID', 'الاسم', 'المسار'], data.dlls, item => `
+        <tr>
+            <td class="mono accent">${item.pid}</td>
+            <td class="mono">${item.dll_name}</td>
+            <td class="mono muted">${item.path || 'N/A'}</td>
+        </tr>
+    `);
+}
+
+function renderTable(containerId, title, headers, data, rowRenderer) {
+    const container = document.getElementById(containerId);
+    if (!data || data.length === 0) {
+        container.innerHTML = `
+            <div class="table-wrap">
+                <div class="table-head"><span class="table-head-label">${title} (0)</span></div>
+                <div style="padding: 20px; text-align: center; color: var(--t2);">لم يتم العثور على مؤشرات من هذا النوع.</div>
+            </div>
+        `;
+        return;
+    }
+
+    const headerHtml = headers.map(h => `<th>${h}</th>`).join('');
+    const rowsHtml = data.map(rowRenderer).join('');
+
+    container.innerHTML = `
+        <div class="table-wrap">
+            <div class="table-head"><span class="table-head-label">${title} (${data.length})</span></div>
+            <table class="art-table">
+                <thead><tr>${headerHtml}</tr></thead>
+                <tbody>${rowsHtml}</tbody>
+            </table>
+        </div>
+    `;
+}
+
+function renderSeverity(severity) {
+    const severityClass = `badge-${severity.toLowerCase()}`;
+    return `<span class="badge ${severityClass}">${severity}</span>`;
+}
+
+</script>
+
+</body>
+</html>

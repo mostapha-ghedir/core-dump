@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dodo Security — الرئيسية</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600;700&family=Noto+Kufi+Arabic:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- ══ dodo Theme System ══ -->
+<link id="theme-link" rel="stylesheet" href="/static/theme-dark.css">
+<link rel="stylesheet" href="/static/shared.css">
+
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          kufi: ['Noto Kufi Arabic', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace'],
+        },
+        colors: {
+          fg:     '#00ff88',
+          'fg-dim':'#00c96a',
+          ice:    '#7af0ff',
+          amber:  '#ffb020',
+          danger: '#ff3b3b',
+          bg0:    '#060809',
+          bg1:    '#090c0f',
+          bg2:    '#0d1117',
+          bg3:    '#131920',
+          bg4:    '#1a2230',
+          t0:     '#e4ede5',
+          t1:     '#8a9e8c',
+          t2:     '#3f5241',
+        },
+        animation: {
+          'blink':     'blink 2s ease infinite',
+          'float':     'float 4s ease-in-out infinite',
+          'scan':      'scan 8s linear infinite',
+          'px':        'px 3.5s ease infinite',
+          'rise0':     'rise 0.8s ease both',
+          'rise1':     'rise 0.8s ease 0.1s both',
+          'rise2':     'rise 0.8s ease 0.2s both',
+          'rise3':     'rise 0.8s ease 0.32s both',
+          'pulse-ring':'pulse-ring 2.8s ease infinite',
+          'hfl':       'hfl 5s ease-in-out infinite',
+          'hfl2':      'hfl 5s ease-in-out 1.2s infinite',
+          'hfl3':      'hfl 5s ease-in-out 0.6s infinite',
+          'hfl4':      'hfl 5s ease-in-out 2s infinite',
+          'vscan':     'vscan 6s linear infinite',
+          'px2':       'px 3.5s ease 0.7s infinite',
+          'px3':       'px 3.5s ease 1.4s infinite',
+          'px4':       'px 3.5s ease 2.1s infinite',
+          'cardIn':    'cardIn 0.5s ease both',
+          'scr':       'scr 1.9s ease infinite',
+        },
+        keyframes: {
+          blink:      {'0%,100%':{opacity:'1'},'50%':{opacity:'0.15'}},
+          float:      {'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-10px)'}},
+          scan:       {'0%':{top:'-2px'},'100%':{top:'100%'}},
+          px:         {'0%,75%,100%':{background:'#131920'},'40%':{background:'#00ff88',boxShadow:'0 0 5px #00ff88'}},
+          rise:       {from:{opacity:'0',transform:'translateY(22px)'},to:{opacity:'1',transform:'translateY(0)'}},
+          'pulse-ring':{'0%,100%':{opacity:'0.5',transform:'scale(1)'},'50%':{opacity:'0',transform:'scale(1.08)'}},
+          hfl:        {'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-8px)'}},
+          vscan:      {'0%':{transform:'scaleY(0.3) translateY(-200%)'},'100%':{transform:'scaleY(0.3) translateY(400%)'}},
+          cardIn:     {from:{opacity:'0',transform:'translateY(20px) rotateX(6deg)'},to:{opacity:'1',transform:'translateY(0) rotateX(0)'}},
+          scr:        {'0%':{top:'4px',opacity:'1'},'100%':{top:'18px',opacity:'0'}},
+        }
+      }
+    }
+  }
+</script>
+
+
+</head>
+<body class="bg-bg0 text-t0 overflow-x-hidden">
+<div class="flex min-h-screen">
+
+<!-- ═══════════════════════════════
+     SIDEBAR
+═══════════════════════════════ -->
+<aside class="sidebar-vscan w-60 bg-bg1 border-l border-white/[0.06] fixed top-0 right-0 h-screen flex flex-col z-50 overflow-hidden">
+
+  <!-- Logo -->
+  <div class="flex items-center gap-3 px-5 py-6 border-b border-white/[0.06]">
+    <div class="logo-px grid grid-cols-4 gap-0.5 w-9 h-9 flex-shrink-0">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div>
+      <div class="font-mono font-bold text-[0.9rem] text-t0 tracking-wide">dodo Security</div>
+      <div class="font-mono text-[0.52rem] text-fg opacity-60 tracking-widest mt-1">FORENSICS SUITE</div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+    <div class="font-mono text-[0.54rem] text-t2 tracking-widest uppercase px-2 pb-1.5 pt-2">main</div>
+
+    <a href="/home" class="nav-active relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[0.85rem] font-medium transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-fg/10 text-fg flex-shrink-0">
+        <i class="fa-solid fa-house"></i>
+      </div>
+      الرئيسية
+    </a>
+
+    <div class="font-mono text-[0.54rem] text-t2 tracking-widest uppercase px-2 pb-1.5 pt-3">analysis</div>
+
+    <a href="/analyzer" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-fg-trace hover:text-t0 hover:border-white/[0.07] transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      التحليل (Analyzer)
+    </a>
+
+    <a href="/acquisition" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-fg-trace hover:text-t0 hover:border-white/[0.07] transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0">
+        <i class="fa-solid fa-download"></i>
+      </div>
+      الالتقاط (Acquisition)
+    </a>
+    <div class="font-mono text-[0.54rem] tracking-widest uppercase px-2 pb-1.5 pt-3" style="color:var(--t2)">learn</div>
+
+<a href="/learn" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-fg-trace hover:text-t0 hover:border-white/[0.07] transition-all">
+  <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0">
+    <i class="fa-solid fa-graduation-cap"></i>  <!-- تم تغيير الأيقونة من fa-download إلى fa-graduation-cap -->
+  </div>
+  أكاديمية الجنائيات
+</a>
+
+
+
+
+  </nav>
+
+  <!-- Footer -->
+  <div class="px-4 py-3.5 border-t border-white/[0.06]">
+    <div class="flex items-center gap-2 mb-2.5">
+      <div class="w-1.5 h-1.5 rounded-full bg-fg shadow-[0_0_6px_#00ff88] animate-blink flex-shrink-0"></div>
+      <div class="font-mono text-[0.6rem] text-t1">
+        النظام يعمل
+        <span class="block text-t2 text-[0.52rem] mt-0.5">System Online</span>
+      </div>
+    </div>
+    <div class="flex justify-between items-center">
+      <span class="font-mono text-[0.54rem] text-t2">dodo / main</span>
+      <span class="font-mono text-[0.52rem] px-2 py-0.5 rounded-sm bg-fg/[0.07] border border-fg/[0.15] text-fg">v2026</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════
+     MAIN
+═══════════════════════════════ -->
+<main class="flex-1 mr-60 min-h-screen flex flex-col">
+
+  <!-- ─────────────── HERO ─────────────── -->
+  <section class="relative flex flex-col items-center justify-center min-h-screen overflow-hidden bg-bg0">
+
+    <!-- dot grid bg -->
+    <div class="dot-grid absolute inset-0 pointer-events-none"></div>
+
+    <!-- perspective floor -->
+    <div class="hero-floor absolute bottom-0 left-0 right-0 h-2/5 pointer-events-none"></div>
+
+    <!-- glow orbs -->
+    <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-[520px] h-[300px] rounded-full bg-fg/[0.07] blur-[90px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 left-[10%] w-[180px] h-[180px] rounded-full bg-ice/[0.05] blur-[80px] pointer-events-none"></div>
+    <div class="absolute bottom-1/5 right-[8%] w-[160px] h-[160px] rounded-full bg-fg/[0.05] blur-[70px] pointer-events-none"></div>
+
+    <!-- scanline -->
+    <div class="scanline pointer-events-none"></div>
+
+    <!-- THREE.JS canvas -->
+    <canvas id="ram-canvas" class="absolute inset-0 z-10 pointer-events-none"></canvas>
+
+    <!-- HUD labels -->
+    <div class="hud absolute top-[22%] left-[8%] z-20 flex items-center gap-1.5 font-mono text-[0.6rem] text-fg border border-fg/[0.14] bg-bg0/70 backdrop-blur-md rounded px-3 py-1.5 animate-hfl">
+      <div class="w-1 h-1 rounded-full bg-fg animate-blink"></div>
+      DDR5 / 6400 MT/s
+    </div>
+    <div class="hud absolute top-[22%] right-[8%] z-20 flex items-center gap-1.5 font-mono text-[0.6rem] text-fg border border-fg/[0.14] bg-bg0/70 backdrop-blur-md rounded px-3 py-1.5 animate-hfl2">
+      <div class="w-1 h-1 rounded-full bg-fg animate-blink"></div>
+      XMP 3.0 Ready
+    </div>
+    <div class="hud absolute bottom-[26%] left-[7%] z-20 flex items-center gap-1.5 font-mono text-[0.6rem] text-fg border border-fg/[0.14] bg-bg0/70 backdrop-blur-md rounded px-3 py-1.5 animate-hfl3">
+      <div class="w-1 h-1 rounded-full bg-ice animate-blink"></div>
+      ECC Supported
+    </div>
+    <div class="hud absolute bottom-[26%] right-[7%] z-20 flex items-center gap-1.5 font-mono text-[0.6rem] text-fg border border-fg/[0.14] bg-bg0/70 backdrop-blur-md rounded px-3 py-1.5 animate-hfl4">
+      <div class="w-1 h-1 rounded-full bg-amber animate-blink"></div>
+      64-bit Bus Width
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-30 flex flex-col items-center text-center px-6 pointer-events-none">
+      <!-- Kicker -->
+      <div class="animate-rise0 inline-flex items-center gap-2 font-mono text-[0.66rem] text-fg tracking-widest border border-fg/[0.2] bg-fg/[0.05] rounded-sm px-4 py-1.5 mb-7">
+        <span class="w-1.5 h-1.5 rounded-full bg-fg animate-blink"></span>
+        DIGITAL FORENSICS — SYSTEM ACTIVE
+      </div>
+
+      <!-- Title -->
+      <h1 class="animate-rise1 font-kufi font-black leading-[1.08] mb-4" style="font-size:clamp(2.4rem,5.5vw,4.6rem)">
+        <span class="block text-t0">مرحباً بك في</span>
+        <span class="block grad-text">dodo Security</span>
+      </h1>
+
+      <!-- Sub -->
+      <p class="animate-rise2 text-t1 max-w-md leading-[1.85] mb-10" style="font-size:1rem">
+        نظام متكامل للتحليل الجنائي الرقمي — يجمع بين قوة تحليل الذاكرة المتقدم واكتشاف التهديدات بالذكاء الاصطناعي.
+      </p>
+
+      <!-- CTA -->
+      <div class="animate-rise3 flex gap-3 flex-wrap justify-center pointer-events-auto">
+        <a href="/analyzer"
+           class="inline-flex items-center gap-2 px-7 py-3 rounded-md font-bold text-fg text-[0.9rem] bg-fg/[0.1] border border-fg/[0.28] hover:bg-fg/[0.2] hover:shadow-[0_0_24px_rgba(0,255,136,0.25)] hover:-translate-y-0.5 transition-all">
+          <i class="fa-solid fa-play text-xs"></i>
+          ابدأ التحليل الآن
+        </a>
+        <a href="/acquisition"
+           class="inline-flex items-center gap-2 px-7 py-3 rounded-md font-bold text-t0 text-[0.9rem] bg-white/[0.04] border border-white/[0.07] hover:bg-white/[0.09] hover:border-fg/[0.18] hover:-translate-y-0.5 transition-all">
+          <i class="fa-solid fa-download text-xs"></i>
+          الالتقاط
+        </a>
+      </div>
+
+      <!-- Metrics strip -->
+      <div class="animate-rise3 mt-12 flex border border-fg/[0.18] rounded-xl overflow-hidden backdrop-blur-md">
+        <div class="px-7 py-4 border-l border-fg/[0.08] bg-bg0/60">
+          <span class="block font-mono font-bold text-fg text-xl leading-none" id="h-ram">8 192</span>
+          <span class="block font-mono text-t2 text-[0.56rem] tracking-widest uppercase mt-1.5">Total RAM (MB)</span>
+        </div>
+        <div class="px-7 py-4 border-l border-fg/[0.08] bg-bg0/60">
+          <span class="block font-mono font-bold text-fg text-xl leading-none" id="h-pct">--%</span>
+          <span class="block font-mono text-t2 text-[0.56rem] tracking-widest uppercase mt-1.5">Usage</span>
+        </div>
+        <div class="px-7 py-4 bg-bg0/60">
+          <span class="block font-mono font-bold text-fg text-xl leading-none" id="h-cnt">0</span>
+          <span class="block font-mono text-t2 text-[0.56rem] tracking-widest uppercase mt-1.5">Analyses</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 font-mono text-[0.56rem] text-t2">
+      <div class="scroll-mouse relative w-[18px] h-[30px] border border-fg/[0.18] rounded-[9px]"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- ─────────────── INFO CARDS ─────────────── -->
+  <section class="relative bg-bg1 px-10 py-20 overflow-hidden">
+    <!-- bg grid -->
+    <div class="absolute inset-0 pointer-events-none"
+         style="background-image:linear-gradient(rgba(0,255,136,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,0.025) 1px,transparent 1px);background-size:40px 40px"></div>
+
+    <!-- section header -->
+    <div class="relative z-10 text-center mb-14">
+      <span class="font-mono text-[0.62rem] text-fg tracking-[0.2em] uppercase opacity-70 block mb-3">// forensics.knowledge_base</span>
+      <h2 class="font-kufi font-black text-3xl text-t0 mb-2">
+        أساسيات <span class="grad-text">تحليل الذاكرة</span>
+      </h2>
+      <p class="font-mono text-t2 text-[0.72rem]">_ memory forensics fundamentals</p>
+    </div>
+
+    <!-- grid -->
+    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 perspective-[1400px]" id="cardsGrid" style="perspective:1400px"></div>
+
+    <!-- Pagination -->
+    <div class="relative z-10 flex items-center justify-center gap-4 mt-12">
+      <button id="prevBtn" onclick="prevPage()"
+              class="w-9 h-9 rounded-full flex items-center justify-center bg-fg/[0.05] border border-fg/[0.15] text-fg text-[0.78rem] hover:bg-fg/[0.12] hover:scale-105 transition-all disabled:opacity-25 disabled:pointer-events-none">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <div class="flex gap-1.5 items-center" id="pagerDots"></div>
+      <span class="font-mono text-t2 text-[0.68rem]" id="pageInfo"></span>
+      <button id="nextBtn" onclick="nextPage()"
+              class="w-9 h-9 rounded-full flex items-center justify-center bg-fg/[0.05] border border-fg/[0.15] text-fg text-[0.78rem] hover:bg-fg/[0.12] hover:scale-105 transition-all disabled:opacity-25 disabled:pointer-events-none">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ─────────────── FOOTER ─────────────── -->
+  <footer class="bg-bg0 border-t border-fg/[0.06] px-10 py-6 flex justify-between items-center">
+    <div class="font-mono text-t2 text-[0.6rem] tracking-wide">© 2026 dodo Security System</div>
+    <div class="flex items-center gap-2">
+      <div class="w-1.5 h-1.5 rounded-full bg-fg animate-blink shadow-[0_0_5px_#00ff88]"></div>
+      <span class="font-mono text-t1 text-[0.6rem]">All Systems Operational</span>
+    </div>
+  </footer>
+
+</main>
+</div>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════
+   THREE.JS — 3D RAM SCENE  (Theme-Aware v2)
+   يدعم الثيم الداكن (terminal/hacker) والاحترافي (realistic)
+══════════════════════════════════════════════════════ */
+(function(){
+  const canvas = document.getElementById('ram-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setClearColor(0,0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40,1,.1,100);
+  camera.position.set(0, .5, 8);
+  camera.lookAt(0, .2, 0);
+
+  function resize(){
+    const sec = canvas.parentElement;
+    const w = sec.clientWidth, h = sec.clientHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* ══════════════════════════════
+     THEME PALETTES
+     dark  = terminal/hacker أخضر نيون
+     pro   = realistic RAM واقعي
+  ══════════════════════════════ */
+  const PALETTES = {
+    dark: {
+      // PCB داكن مع مسحة خضراء — مظهر circuit board مضاء بالنيون
+      pcb:     { color:0x081209, roughness:.40, metalness:.55 },
+      chip:    { color:0x0a1a0d, roughness:.55, metalness:.50 },
+      chipF:   { color:0x040a05, roughness:.90, metalness:.00 },
+      gold:    { color:0xd4a843, roughness:.06, metalness:1.0 },
+      heat:    { color:0x0c1a10, roughness:.10, metalness:.95 },
+      fin:     { color:0x142018, roughness:.15, metalness:.90 },
+      trace:   { color:0x103018, roughness:.70, metalness:.20 },
+      notch:   { color:0x050905, roughness:.80, metalness:.00 },
+      // LEDs تُضيء بالأخضر والأزرق
+      ledA:    { color:0x00ff88, roughness:.05, metalness:.05, emissive:0x00ff88, emissiveIntensity:4.0 },
+      ledB:    { color:0x7af0ff, roughness:.05, metalness:.05, emissive:0x7af0ff, emissiveIntensity:2.5 },
+      ledW:    { color:0xffffff, roughness:.10, metalness:.10, emissive:0xffffff, emissiveIntensity:1.5 },
+      // Particles
+      particleColor: 0x00ff88,
+      particleOpacity: 0.38,
+      // Lights
+      ambientColor:0xffffff,  ambientIntensity:.20,
+      keyColor:   0x00ff88,   keyIntensity:2.5,
+      fillColor:  0x003d15,   fillIntensity:1.8,
+      rimColor:   0x7af0ff,   rimIntensity:.90,
+      ptColor:    0x00ff88,   ptIntensity:5,
+      // LED animation base intensity
+      ledBaseIntensity: 2.5,
+    },
+    pro: {
+      // PCB أخضر صناعي حقيقي (FR4 board) — واقعي 100%
+      pcb:     { color:0x1a5c2a, roughness:.55, metalness:.15 },
+      chip:    { color:0x1a1a2e, roughness:.60, metalness:.30 },  // chips سوداء/رمادية داكنة
+      chipF:   { color:0x0d0d1a, roughness:.85, metalness:.00 },
+      gold:    { color:0xc8943a, roughness:.08, metalness:1.00 },  // ذهبي طبيعي
+      heat:    { color:0x2a2a2a, roughness:.20, metalness:.90 },   // heatspreader ألومنيوم
+      fin:     { color:0x3a3a3a, roughness:.25, metalness:.85 },   // fins ألومنيوم
+      trace:   { color:0xc8943a, roughness:.10, metalness:.80 },   // مسارات نحاسية ذهبية
+      notch:   { color:0x0d1a10, roughness:.75, metalness:.00 },
+      // LEDs بيضاء باردة — مظهر RAM حقيقي
+      ledA:    { color:0xddeeff, roughness:.05, metalness:.05, emissive:0xaaccff, emissiveIntensity:1.8 },
+      ledB:    { color:0xffffff, roughness:.05, metalness:.05, emissive:0xe0f0ff, emissiveIntensity:1.2 },
+      ledW:    { color:0xffffff, roughness:.10, metalness:.10, emissive:0xffffff, emissiveIntensity:0.8 },
+      // Particles خفيفة / غير ملحوظة في الثيم الاحترافي
+      particleColor: 0x4488bb,
+      particleOpacity: 0.15,
+      // Lights — إضاءة استوديو محايدة
+      ambientColor:0xffffff,  ambientIntensity:.60,
+      keyColor:   0xffffff,   keyIntensity:1.8,
+      fillColor:  0xddeeff,   fillIntensity:1.2,
+      rimColor:   0xaabbcc,   rimIntensity:.70,
+      ptColor:    0xffffff,   ptIntensity:2,
+      // LED animation base intensity (أقل وميضاً للمظهر الواقعي)
+      ledBaseIntensity: 1.2,
+    }
+  };
+
+  /* ── Material factory ── */
+  const M = (def) => {
+    const mat = new THREE.MeshStandardMaterial({ color:def.color, roughness:def.roughness, metalness:def.metalness });
+    if(def.emissive !== undefined){
+      mat.emissive = new THREE.Color(def.emissive);
+      mat.emissiveIntensity = def.emissiveIntensity || 1;
+    }
+    return mat;
+  };
+
+  /* ── Current theme detection ── */
+  function getCurrentTheme(){
+    return localStorage.getItem('dodo-theme') === 'pro' ? 'pro' : 'dark';
+  }
+
+  /* ── Create materials for given theme ── */
+  function buildMaterials(theme){
+    const P = PALETTES[theme];
+    return {
+      pcbM:   M(P.pcb),
+      chipM:  M(P.chip),
+      chipFM: M(P.chipF),
+      goldM:  M(P.gold),
+      heatM:  M(P.heat),
+      finM:   M(P.fin),
+      traceM: M(P.trace),
+      notchM: M(P.notch),
+      ledA:   M(P.ledA),
+      ledB:   M(P.ledB),
+      ledW:   M(P.ledW),
+    };
+  }
+
+  /* ── Build one RAM stick ── */
+  function buildStick(mats){
+    const { pcbM,chipM,chipFM,goldM,heatM,finM,traceM,notchM,ledA,ledB,ledW } = mats;
+    const g = new THREE.Group();
+
+    // PCB body
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(4.4,1.5,.12), pcbM));
+
+    // Copper traces (vertical lines on PCB surface)
+    for(let i=-1.9; i<=1.9; i+=.28){
+      const t = new THREE.Mesh(new THREE.BoxGeometry(.035,.85,.001), traceM);
+      t.position.set(i,0,.062); g.add(t);
+    }
+
+    // Gold finger contacts (bottom edge)
+    for(let i=-1.9; i<=1.9; i+=.12){
+      const c = new THREE.Mesh(new THREE.BoxGeometry(.055,.4,.14), goldM);
+      c.position.set(i,-.86,0); g.add(c);
+    }
+
+    // Notch (keying slot at bottom)
+    const notch = new THREE.Mesh(new THREE.BoxGeometry(.22,.44,.16), notchM);
+    notch.position.set(.5,-1.05,0); g.add(notch);
+
+    // Memory chips (front + back)
+    [-1.62,-.98,-.34,.3,.94,1.58].forEach(x=>{
+      ['front','back'].forEach(side=>{
+        const z = side==='front' ? .095 : -.095;
+        const ch = new THREE.Mesh(new THREE.BoxGeometry(.54,.6,.04), chipM);
+        ch.position.set(x,.06,z); g.add(ch);
+        // chip face markings
+        const cf = new THREE.Mesh(new THREE.BoxGeometry(.42,.47,.01), chipFM);
+        cf.position.set(x,.06,z+(side==='front'?.022:-.022)); g.add(cf);
+        // small indicator dot on front chips
+        if(side==='front'){
+          const dot = new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.012), ledA);
+          dot.position.set(x-.17,.26,z+.025); g.add(dot);
+        }
+      });
+    });
+
+    // Heatspreader (top bar)
+    const hs = new THREE.Mesh(new THREE.BoxGeometry(4.4,.24,.2), heatM);
+    hs.position.set(0,.75,0); g.add(hs);
+
+    // Cooling fins
+    for(let i=-2; i<=2; i+=.2){
+      const f = new THREE.Mesh(new THREE.BoxGeometry(.09,.3,.08), finM);
+      f.position.set(i,.9,0); g.add(f);
+    }
+
+    // RGB LED strip (top of heatspreader)
+    const ledPattern = [ledA,ledB,ledA,ledA,ledW,ledA,ledB,ledA,ledA];
+    ledPattern.forEach((mat,i)=>{
+      const l = new THREE.Mesh(new THREE.BoxGeometry(.33,.075,.025), mat);
+      l.position.set(-1.8+i*.46,.74,.105); g.add(l);
+    });
+
+    // Side retention clips
+    [-2.22,2.22].forEach(x=>{
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(.07,1.5,.2), heatM);
+      cap.position.set(x,0,0); g.add(cap);
+    });
+
+    return g;
+  }
+
+  /* ── Lights ── */
+  const ambientLight = new THREE.AmbientLight(0xffffff, .2);
+  scene.add(ambientLight);
+  const keyLight  = new THREE.DirectionalLight(0x00ff88, 2.5); keyLight.position.set(2,5,4);   scene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight(0x003d15, 1.8); fillLight.position.set(-5,2,-2); scene.add(fillLight);
+  const rimLight  = new THREE.DirectionalLight(0x7af0ff, .9);  rimLight.position.set(0,-3,4);   scene.add(rimLight);
+  const ptLight   = new THREE.PointLight(0x00ff88, 5, 10);     ptLight.position.set(0,4,2);     scene.add(ptLight);
+
+  /* ── RAM group ── */
+  const ramGrp = new THREE.Group(); scene.add(ramGrp);
+  window.ramGrp = ramGrp;
+
+  /* ── Particles system ── */
+  const N=280, ppos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){
+    ppos[i*3]=(Math.random()-.5)*12;
+    ppos[i*3+1]=(Math.random()-.5)*6;
+    ppos[i*3+2]=(Math.random()-.5)*5-2;
+  }
+  const pg = new THREE.BufferGeometry();
+  pg.setAttribute('position', new THREE.BufferAttribute(ppos,3));
+  const particleMat = new THREE.PointsMaterial({color:0x00ff88, size:.018, transparent:true, opacity:.38});
+  const particles = new THREE.Points(pg, particleMat);
+  scene.add(particles);
+
+  /* ── Collect LED materials for animation ── */
+  let ledAMats = [], ledBMats = [];
+
+  /* ── Build scene for given theme ── */
+  function buildScene(theme){
+    // Clear previous sticks
+    while(ramGrp.children.length) ramGrp.remove(ramGrp.children[0]);
+    ledAMats = []; ledBMats = [];
+
+    const P    = PALETTES[theme];
+    const mats = buildMaterials(theme);
+
+    // Rebuild sticks and collect LED material refs
+    [{x:-1.75,ry:-.2},{x:0,ry:0},{x:1.75,ry:.2}].forEach(cfg=>{
+      const s = buildStick(mats);
+      s.position.set(cfg.x,-.2,0);
+      s.rotation.y = cfg.ry;
+      ramGrp.add(s);
+    });
+
+    // Collect all ledA and ledB materials from the scene for animation
+    ramGrp.traverse(obj=>{
+      if(obj.isMesh){
+        if(obj.material === mats.ledA) ledAMats.push(obj.material);
+        if(obj.material === mats.ledB) ledBMats.push(obj.material);
+      }
+    });
+    // Deduplicate (same material instance used multiple times)
+    ledAMats = [...new Set(ledAMats)];
+    ledBMats = [...new Set(ledBMats)];
+
+    // Update lights
+    ambientLight.color.setHex(P.ambientColor);  ambientLight.intensity = P.ambientIntensity;
+    keyLight.color.setHex(P.keyColor);           keyLight.intensity     = P.keyIntensity;
+    fillLight.color.setHex(P.fillColor);         fillLight.intensity    = P.fillIntensity;
+    rimLight.color.setHex(P.rimColor);           rimLight.intensity     = P.rimIntensity;
+    ptLight.color.setHex(P.ptColor);             ptLight.intensity      = P.ptIntensity;
+
+    // Update particles
+    particleMat.color.setHex(P.particleColor);
+    particleMat.opacity = P.particleOpacity;
+    particleMat.needsUpdate = true;
+  }
+
+  // Build initial scene
+  buildScene(getCurrentTheme());
+
+  /* ── Watch for theme changes (via localStorage or custom event) ── */
+  window.addEventListener('dodo-theme-change', ()=>{
+    buildScene(getCurrentTheme());
+  });
+
+  /* ── Also expose rebuild function for theme.js to call ── */
+  window.rebuildRAM = ()=> buildScene(getCurrentTheme());
+
+  /* ── Mouse tilt ── */
+  let tX=0,tY=0,cX=0,cY=0;
+  document.addEventListener('mousemove',e=>{
+    const hero = document.querySelector('section');
+    const r = hero.getBoundingClientRect();
+    tY=((e.clientX-r.left)/r.width -.5)*.7;
+    tX=((e.clientY-r.top) /r.height-.5)*-.3;
+  });
+
+  /* ── Render loop ── */
+  let t=0;
+  (function animate(){
+    requestAnimationFrame(animate);
+    t+=.007;
+    cX+=(tX-cX)*.04; cY+=(tY-cY)*.04;
+    ramGrp.rotation.y = t*.22+cY;
+    ramGrp.rotation.x = Math.sin(t*.28)*.07+cX;
+    ramGrp.children.forEach((s,i)=>{
+      s.position.y = -.2+Math.sin(t+i*1.1)*.07;
+    });
+
+    // Pulse LED intensity based on current theme
+    const P = PALETTES[getCurrentTheme()];
+    const base = P.ledBaseIntensity;
+    const pulse = Math.sin(t*3);
+    // في الثيم الداكن: وميض قوي وحيوي
+    // في الثيم الاحترافي: وميض هادئ وخفيف
+    const ampA = getCurrentTheme()==='dark' ? .9 : .25;
+    const ampB = getCurrentTheme()==='dark' ? .7 : .15;
+    ledAMats.forEach(m=> m.emissiveIntensity = base + pulse*ampA);
+    ledBMats.forEach(m=> m.emissiveIntensity = (base*.7) + pulse*ampB);
+
+    renderer.render(scene,camera);
+  })();
+})();
+
+/* ══════════════════════════════
+   CARDS DATA + PAGINATION
+══════════════════════════════ */
+const CARDS=[
+  {icon:'fa-memory',          col:'text-fg   bg-fg/10',   num:'01', title:'ذاكرة الوصول العشوائي (RAM)', desc:'الذاكرة المتطايرة التي تحتوي على حالة النظام والعمليات والاتصالات النشطة في الوقت الفعلي.',           method:'أهمية التحليل',    items:['استخراج ملفات مشفرة','كشف البرمجيات الخبيثة','هجمات عديمة الملفات','استعادة كلمات المرور']},
+  {icon:'fa-cube',            col:'text-ice  bg-ice/10',  num:'02', title:'بنية EPROCESS',               desc:'هيكل بيانات Windows kernel يمثّل كل عملية ويحتوي على PID وPPID والمسار التنفيذي والرموز الأمنية.',      method:'المكونات الرئيسية', items:['ImageFileName','Token الأمان','ThreadListHead','VadRoot']},
+  {icon:'fa-diagram-project', col:'text-amber bg-amber/10',num:'03',title:'VAD Descriptor',              desc:'شجرة ثنائية تدير الذاكرة الظاهرية وتساعد في اكتشاف مناطق حقن الكود غير الطبيعية والمشبوهة.',           method:'الاستخدامات',      items:['كشف الذاكرة القابلة للتنفيذ','مناطق PE غير معتادة','صفحات الصفر','خريطة الذاكرة']},
+  {icon:'fa-clipboard-list',  col:'text-fg   bg-fg/10',   num:'04', title:'أدوات Volatility',            desc:'الإطار الأساسي مفتوح المصدر لتحليل الذاكرة عبر plugins متخصصة لكل مهمة جنائية.',                       method:'أهم البلاجينات',   items:['pslist / psscan','netscan / connscan','dlllist / malfind','hivelist / hashdump']},
+  {icon:'fa-shield-halved',   col:'text-danger bg-danger/10',num:'05',title:'كشف Rootkits',              desc:'برمجيات تعمل في kernel mode لإخفاء وجودها عن أدوات النظام والأمان وتفادي الكشف.',                       method:'طرق الكشف',        items:['مقارنة قوائم API','فحص SSDT hooks','تحليل IRP handlers','إخفاء العمليات']},
+  {icon:'fa-wifi',            col:'text-ice  bg-ice/10',  num:'06', title:'تحليل الشبكة',                desc:'استخراج الاتصالات النشطة والمنافذ المفتوحة وحزم البيانات من صور الذاكرة المحفوظة.',                      method:'المعلومات المستخرجة',items:['اتصالات TCP/UDP','منافذ الاستماع','اتصالات DNS','بيانات الشبكة']},
+  {icon:'fa-key',             col:'text-amber bg-amber/10',num:'07',title:'استخراج المفاتيح',            desc:'استعادة المفاتيح الخاصة وشهادات SSL وكلمات المرور والرموز الأمنية من صور الذاكرة.',                       method:'طرق الاستخراج',    items:['مفاتيح RSA','شهادات SSL','كلمات مرور','رموز المصادقة']},
+  {icon:'fa-file-code',       col:'text-danger bg-danger/10',num:'08',title:'حقن الكود',                 desc:'تقنيات يستخدمها الملوير لحقن كوده في عمليات شرعية وتنفيذه دون الكشف من أدوات الحماية.',                   method:'أنماط الحقن',       items:['Process Hollowing','DLL Injection','Reflective DLL','APC Injection']},
+  {icon:'fa-gears',           col:'text-fg   bg-fg/10',   num:'09', title:'برامج الفدية',               desc:'كشف وتحليل Ransomware عبر آثار التشفير ومفاتيح الفدية المتبقية في الذاكرة المؤقتة.',                      method:'الآثار في الذاكرة', items:['مفاتيح التشفير المؤقتة','رسائل الفدية','اتصالات C2','مفاتيح RSA المتبقية']},
+  {icon:'fa-clock',           col:'text-ice  bg-ice/10',  num:'10', title:'الجدول الزمني',              desc:'إعادة بناء تسلسل الأحداث الكاملة لفهم مراحل الهجوم وتحديد نقطة الاختراق الأولى بدقة.',                   method:'المصادر الزمنية',   items:['أوقات إنشاء العمليات','توقيت اتصالات الشبكة','وصول الملفات','أحداث السجل']},
+  {icon:'fa-globe',           col:'text-amber bg-amber/10',num:'11',title:'ذاكرة المتصفحات',            desc:'استخراج بيانات التصفح والجلسات وكلمات المرور من ذاكرة المتصفحات الشائعة في الوقت الفعلي.',                 method:'البيانات المستخرجة',items:['كلمات مرور محفوظة','جلسات نشطة','ملفات الكوكيز','WebSocket']},
+  {icon:'fa-eye-slash',       col:'text-danger bg-danger/10',num:'12',title:'تقنيات الإخفاء',           desc:'طرق متقدمة لإخفاء الوجود في الذاكرة وتجنب أدوات الكشف الحديثة ورادارات الأمان.',                          method:'أنماط الإخفاء',     items:['إخفاء العمليات','تشفير الذاكرة','تجزئة الكود','حقن kernel']},
+];
+
+const PER=3;
+let page=0, total=Math.ceil(CARDS.length/PER);
+
+function renderCards(){
+  const grid=document.getElementById('cardsGrid');
+  grid.innerHTML='';
+  CARDS.slice(page*PER, page*PER+PER).forEach((c,i)=>{
+    const delays=['delay-0','delay-1','delay-2'];
+    const div=document.createElement('div');
+    div.className=`tcard relative rounded-xl p-6 overflow-hidden border border-fg/[0.1] bg-gradient-to-b from-[#0d1419] to-bg1 animate-cardIn cursor-default ${delays[i]}`;
+    div.innerHTML=`
+      <div class="card-glow w-0 h-0" id="glow${i}"></div>
+      <div class="font-mono text-t2 text-[0.54rem] tracking-wide absolute top-4 left-4">${c.num}</div>
+      <div class="relative z-10">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg mb-4 ${c.col}">
+          <i class="fa-solid ${c.icon}"></i>
+        </div>
+        <div class="font-kufi font-bold text-[0.98rem] text-t0 mb-2">${c.title}</div>
+        <div class="text-t1 text-[0.78rem] leading-relaxed mb-4">${c.desc}</div>
+        <div class="h-px bg-gradient-to-l from-transparent to-fg/[0.15] mb-3"></div>
+        <div class="font-mono text-[0.62rem] text-fg opacity-70 flex items-center gap-1.5 mb-2">▸ ${c.method}</div>
+        <ul class="space-y-0.5">
+          ${c.items.map(x=>`
+          <li class="flex items-start gap-2 text-t1 text-[0.76rem] py-1 border-b border-dashed border-white/[0.04] last:border-0">
+            <span class="text-fg flex-shrink-0">›</span>${x}
+          </li>`).join('')}
+        </ul>
+      </div>`;
+
+    div.addEventListener('mousemove',e=>{
+      const r=div.getBoundingClientRect();
+      const x=((e.clientX-r.left)/r.width-.5),y=((e.clientY-r.top)/r.height-.5);
+      div.style.transform=`translateY(-10px) rotateX(${-y*9}deg) rotateY(${x*12}deg)`;
+      const glow=div.querySelector('.card-glow');
+      glow.style.left=(e.clientX-r.left)+'px';
+      glow.style.top=(e.clientY-r.top)+'px';
+      glow.style.width='260px'; glow.style.height='260px';
+    });
+    div.addEventListener('mouseleave',()=>{
+      div.style.transform='';
+      const glow=div.querySelector('.card-glow');
+      glow.style.width='0'; glow.style.height='0';
+    });
+    grid.appendChild(div);
+  });
+
+  // dots
+  const dots=document.getElementById('pagerDots');
+  dots.innerHTML='';
+  for(let i=0;i<total;i++){
+    const s=document.createElement('span');
+    s.className=`rounded-full cursor-pointer transition-all ${i===page ? 'bg-fg w-5 h-2 rounded' : 'bg-bg4 w-2 h-2'}`;
+    s.onclick=()=>{page=i;renderCards();};
+    dots.appendChild(s);
+  }
+  document.getElementById('pageInfo').textContent=`${page+1} / ${total}`;
+  document.getElementById('prevBtn').disabled=page===0;
+  document.getElementById('nextBtn').disabled=page===total-1;
+}
+
+function nextPage(){ if(page<total-1){page++;renderCards();} }
+function prevPage(){ if(page>0){page--;renderCards();} }
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderCards();
+  // Try load real stats
+  fetch('/api/dashboard/stats')
+    .then(r=>r.json())
+    .then(d=>{
+      const pct=Math.round((d.used_ram_mb/d.total_ram_mb)*100);
+      document.getElementById('h-ram').textContent=d.total_ram_mb.toLocaleString();
+      document.getElementById('h-pct').textContent=pct+'%';
+      document.getElementById('h-cnt').textContent=d.total_analyses;
+    }).catch(()=>{});
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft') nextPage();
+  if(e.key==='ArrowRight') prevPage();
+});
+
+/* ═══════════════════════════════
+   THEME TOGGLE
+══════════════════════════════ */
+let isDarkTheme = true;
+
+function toggleTheme() {
+  isDarkTheme = !isDarkTheme;
+  localStorage.setItem('theme', isDarkTheme ? 'dark' : 'light');
+}
+
+// Load saved theme
+document.addEventListener('DOMContentLoaded', () => {
+  // Theme functionality disabled - using dark theme only
+});
+
+/* ═══════════════════════════════
+   3D RAM TILT EFFECT
+══════════════════════════════ */
+const ramSection = document.querySelector('.hero-section');
+if (ramSection) {
+  ramSection.addEventListener('mousemove', (e) => {
+    const rect = ramSection.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    
+    // Rotate the 3D scene based on mouse position
+    if (window.ramGrp) {
+      window.ramGrp.rotation.y = x * 0.3;
+      window.ramGrp.rotation.x = -y * 0.2;
+    }
+  });
+  
+  ramSection.addEventListener('mouseleave', () => {
+    if (window.ramGrp) {
+      window.ramGrp.rotation.y = 0;
+      window.ramGrp.rotation.x = 0;
+    }
+  });
+}
+</script>
+
+<script src="/static/theme.js"></script>
+</body>
+</html>

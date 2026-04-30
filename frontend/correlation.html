@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberTrace — تحليل سلسلة الهجوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;600;700;900&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0d14;
+  --ink2:#0e1520;
+  --ink3:#141c2e;
+  --ink4:#1a2540;
+  --ink5:#223058;
+  --glass:rgba(255,255,255,0.03);
+  --glass2:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --neon:#00ffe0;
+  --neon2:#00b8a0;
+  --red:#ff3f5e;
+  --red2:#c41f3a;
+  --amber:#ffb830;
+  --violet:#9b6dff;
+  --blue:#4da6ff;
+  --green:#22ff88;
+  --t0:#e8edf8;
+  --t1:#8899bb;
+  --t2:#445577;
+  --r:12px;
+  --r2:8px;
+  --mono:'JetBrains Mono',monospace;
+  --ar:'Noto Kufi Arabic',sans-serif;
+}
+html{font-size:14px;scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--t0);
+  font-family:var(--ar);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── CANVAS BACKGROUND ── */
+#bg-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;opacity:0.45;
+}
+
+/* ── LAYOUT ── */
+.app{position:relative;z-index:1}
+
+/* ── HEADER ── */
+.hdr{
+  position:sticky;top:0;z-index:200;
+  background:rgba(10,13,20,0.88);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--border);
+  padding:0 28px;
+  height:56px;
+  display:flex;align-items:center;gap:16px;
+}
+.hdr-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:1.05rem;font-weight:700;color:var(--neon);
+  letter-spacing:0.05em;text-transform:uppercase;
+  font-family:var(--mono);
+}
+.hdr-logo-mark{
+  width:30px;height:30px;
+  border:1.5px solid var(--neon);
+  border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;
+  box-shadow:0 0 12px rgba(0,255,224,0.2);
+  position:relative;overflow:hidden;
+}
+.hdr-logo-mark::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,255,224,0.15),transparent);
+}
+.hdr-divider{width:1px;height:24px;background:var(--border2);margin:0 4px}
+.hdr-id{
+  font-family:var(--mono);font-size:0.72rem;color:var(--t2);
+  padding:4px 10px;border:1px solid var(--border);border-radius:20px;
+  letter-spacing:0.04em;
+}
+.hdr-spacer{flex:1}
+.hdr-live{
+  display:flex;align-items:center;gap:6px;
+  font-size:0.72rem;color:var(--green);font-family:var(--mono);
+}
+.hdr-live-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green);
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* ── HERO SCORE ── */
+.hero{
+  padding:40px 28px 32px;
+  display:grid;grid-template-columns:1fr 320px;gap:28px;
+  max-width:1100px;margin:0 auto;
+}
+.hero-left{}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:0.7rem;color:var(--neon);
+  letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-eyebrow::before{
+  content:'';display:inline-block;
+  width:20px;height:1px;background:var(--neon);
+}
+.hero-title{
+  font-size:2.6rem;font-weight:900;line-height:1.1;
+  margin-bottom:10px;
+  background:linear-gradient(135deg,var(--t0) 40%,var(--t1));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:0.88rem;color:var(--t1);line-height:1.7;
+  max-width:480px;margin-bottom:24px;
+}
+.hero-threat-level{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 18px;border-radius:30px;
+  background:rgba(255,63,94,0.12);border:1px solid rgba(255,63,94,0.3);
+  font-size:0.82rem;color:var(--red);font-weight:700;
+}
+.hero-threat-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--red);
+  box-shadow:0 0 10px var(--red);
+  animation:blink 1.2s ease-in-out infinite;
+}
+
+.hero-right{display:flex;align-items:center;justify-content:center}
+
+/* ── THREAT RING ── */
+.threat-ring-wrap{position:relative;width:240px;height:240px}
+.threat-ring-svg{width:240px;height:240px;transform:rotate(-90deg)}
+.threat-ring-bg{fill:none;stroke:var(--ink3);stroke-width:14}
+.threat-ring-fill{
+  fill:none;stroke-width:14;stroke-linecap:round;
+  stroke-dasharray:628;stroke-dashoffset:628;
+  transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1);
+}
+.threat-ring-fill.danger{stroke:url(#ringGrad)}
+.threat-ring-center{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.threat-ring-num{
+  font-family:var(--mono);font-size:3rem;font-weight:700;
+  color:var(--red);line-height:1;
+  text-shadow:0 0 20px rgba(255,63,94,0.4);
+}
+.threat-ring-label{font-size:0.72rem;color:var(--t1);margin-top:4px}
+.threat-ring-sublabel{
+  font-family:var(--mono);font-size:0.65rem;color:var(--t2);
+  margin-top:3px;
+}
+
+/* ── STAT GRID ── */
+.stat-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  max-width:1100px;margin:0 auto 32px;padding:0 28px;
+}
+.stat-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:18px 16px;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  transition:border-color 0.2s,transform 0.15s;
+}
+.stat-card::before{
+  content:'';position:absolute;
+  inset:0;border-radius:var(--r);
+  opacity:0;transition:opacity 0.25s;
+}
+.stat-card:hover{transform:translateY(-3px)}
+.stat-card:hover::before{opacity:1}
+.stat-card.s-red{border-color:rgba(255,63,94,0.25)}
+.stat-card.s-red::before{background:radial-gradient(ellipse at top,rgba(255,63,94,0.08),transparent 70%)}
+.stat-card.s-red:hover{border-color:rgba(255,63,94,0.5);box-shadow:0 8px 32px rgba(255,63,94,0.12)}
+.stat-card.s-violet{border-color:rgba(155,109,255,0.25)}
+.stat-card.s-violet::before{background:radial-gradient(ellipse at top,rgba(155,109,255,0.08),transparent 70%)}
+.stat-card.s-violet:hover{border-color:rgba(155,109,255,0.5);box-shadow:0 8px 32px rgba(155,109,255,0.12)}
+.stat-card.s-amber{border-color:rgba(255,184,48,0.25)}
+.stat-card.s-amber::before{background:radial-gradient(ellipse at top,rgba(255,184,48,0.08),transparent 70%)}
+.stat-card.s-amber:hover{border-color:rgba(255,184,48,0.5);box-shadow:0 8px 32px rgba(255,184,48,0.12)}
+.stat-card.s-neon{border-color:rgba(0,255,224,0.2)}
+.stat-card.s-neon::before{background:radial-gradient(ellipse at top,rgba(0,255,224,0.06),transparent 70%)}
+.stat-card.s-neon:hover{border-color:rgba(0,255,224,0.4);box-shadow:0 8px 32px rgba(0,255,224,0.08)}
+
+.stat-icon{
+  width:36px;height:36px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;margin-bottom:12px;
+}
+.s-red .stat-icon{background:rgba(255,63,94,0.12);color:var(--red)}
+.s-violet .stat-icon{background:rgba(155,109,255,0.12);color:var(--violet)}
+.s-amber .stat-icon{background:rgba(255,184,48,0.12);color:var(--amber)}
+.s-neon .stat-icon{background:rgba(0,255,224,0.08);color:var(--neon)}
+
+.stat-num{font-family:var(--mono);font-size:2.2rem;font-weight:700;line-height:1}
+.s-red .stat-num{color:var(--red)}
+.s-violet .stat-num{color:var(--violet)}
+.s-amber .stat-num{color:var(--amber)}
+.s-neon .stat-num{color:var(--neon)}
+
+.stat-label{font-size:0.78rem;color:var(--t1);margin-top:4px}
+.stat-mini{font-family:var(--mono);font-size:0.65rem;color:var(--t2);margin-top:2px}
+
+/* ── NAV TABS ── */
+.nav{
+  max-width:1100px;margin:0 auto 24px;padding:0 28px;
+  display:flex;gap:4px;
+  border-bottom:1px solid var(--border);
+}
+.nav-tab{
+  padding:10px 20px 12px;
+  border:none;background:none;color:var(--t2);
+  font-family:var(--ar);font-size:0.86rem;
+  cursor:pointer;position:relative;
+  transition:color 0.2s;
+  display:flex;align-items:center;gap:7px;
+}
+.nav-tab:hover{color:var(--t0)}
+.nav-tab.active{color:var(--neon)}
+.nav-tab.active::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;
+  height:2px;background:var(--neon);
+  border-radius:2px 2px 0 0;
+  box-shadow:0 0 8px var(--neon);
+}
+.nav-tab-icon{font-size:0.85rem}
+.nav-badge{
+  background:rgba(255,63,94,0.18);color:var(--red);
+  font-size:0.65rem;font-family:var(--mono);font-weight:700;
+  padding:1px 6px;border-radius:10px;
+}
+
+/* ── CONTENT AREA ── */
+.content{max-width:1100px;margin:0 auto;padding:0 28px 60px}
+.view{display:none}
+.view.active{display:block}
+
+/* ── GLOSSARY STRIP ── */
+.glossary{
+  background:rgba(0,255,224,0.04);
+  border:1px solid rgba(0,255,224,0.12);
+  border-radius:var(--r2);
+  padding:10px 16px;
+  margin-bottom:24px;
+  display:flex;flex-wrap:wrap;gap:6px 20px;
+  align-items:center;font-size:0.78rem;color:var(--t1);
+}
+.glossary-hd{color:var(--neon);font-weight:700;font-size:0.75rem;letter-spacing:0.05em}
+.glossary code{
+  font-family:var(--mono);background:rgba(0,255,224,0.1);
+  color:var(--neon);padding:1px 7px;border-radius:4px;font-size:0.75rem;
+}
+
+/* ── SIMPLE SUMMARY BOX (for beginners) ── */
+.simple-box{
+  background:linear-gradient(135deg,rgba(155,109,255,0.06),rgba(0,255,224,0.04));
+  border:1px solid rgba(155,109,255,0.2);
+  border-radius:var(--r);
+  padding:24px 28px;
+  margin-bottom:28px;
+  position:relative;overflow:hidden;
+}
+.simple-box::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:180px;height:180px;
+  background:radial-gradient(circle,rgba(155,109,255,0.08),transparent 70%);
+  pointer-events:none;
+}
+.simple-box-title{
+  font-size:0.75rem;font-weight:700;color:var(--violet);
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.simple-box-title svg{width:16px;height:16px;fill:var(--violet)}
+.simple-rows{display:grid;gap:10px}
+.simple-row{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 14px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  cursor:pointer;
+  transition:all 0.18s;
+}
+.simple-row:hover{background:rgba(255,255,255,0.06);border-color:var(--border2)}
+.simple-icon{
+  width:38px;height:38px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.simple-text{flex:1}
+.simple-name{font-weight:700;font-size:0.88rem;margin-bottom:3px}
+.simple-desc{font-size:0.8rem;color:var(--t1);line-height:1.5}
+.simple-conf{flex-shrink:0;text-align:center}
+.conf-ring{position:relative;width:44px;height:44px}
+.conf-svg{width:44px;height:44px;transform:rotate(-90deg)}
+.conf-bg{fill:none;stroke:var(--ink3);stroke-width:4}
+.conf-fill{fill:none;stroke-width:4;stroke-linecap:round}
+.conf-num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:0.65rem;font-weight:700;
+}
+.conf-label{font-size:0.62rem;color:var(--t2);text-align:center;margin-top:2px}
+
+/* ── TIMELINE ── */
+.tl-wrap{position:relative;padding-right:32px}
+.tl-spine{
+  position:absolute;right:12px;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--red),var(--violet),var(--neon));
+  opacity:0.35;border-radius:2px;
+}
+.tl-card{
+  margin-bottom:16px;
+  border-radius:var(--r);
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--glass);
+  transition:border-color 0.2s;
+  animation:slideUp 0.4s both;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.tl-card:nth-child(1){animation-delay:0.05s}
+.tl-card:nth-child(2){animation-delay:0.15s}
+.tl-card:nth-child(3){animation-delay:0.25s}
+.tl-card:hover{border-color:var(--border2)}
+
+.tl-head{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 18px;cursor:pointer;
+  border-bottom:1px solid transparent;
+  transition:border-color 0.2s;
+  user-select:none;
+}
+.tl-card.open .tl-head{border-bottom-color:var(--border)}
+.tl-dot{
+  position:absolute;right:-30px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;border-radius:50%;
+  border:2.5px solid var(--ink);
+  box-shadow:0 0 10px currentColor;
+}
+.tl-cat-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.tl-meta{flex:1}
+.tl-meta-name{font-weight:700;font-size:0.92rem;margin-bottom:3px}
+.tl-meta-pid{
+  font-family:var(--mono);font-size:0.72rem;color:var(--t1);
+  display:flex;align-items:center;gap:8px;
+}
+.pid-chip{
+  background:var(--ink3);border:1px solid var(--border);
+  border-radius:4px;padding:1px 7px;
+  font-size:0.68rem;color:var(--t2);
+}
+.tl-score{text-align:center;margin:0 8px}
+.tl-score-num{font-family:var(--mono);font-size:1.3rem;font-weight:700;line-height:1}
+.tl-score-sub{font-size:0.62rem;color:var(--t2)}
+.tl-conf-badge{
+  padding:4px 12px;border-radius:20px;
+  font-size:0.72rem;font-weight:700;
+  flex-shrink:0;
+}
+.badge-confirmed{
+  background:rgba(255,63,94,0.15);color:var(--red);
+  border:1px solid rgba(255,63,94,0.3);
+}
+.badge-high{
+  background:rgba(255,184,48,0.12);color:var(--amber);
+  border:1px solid rgba(255,184,48,0.28);
+}
+.tl-chevron{color:var(--t2);font-size:0.8rem;transition:transform 0.25s}
+.tl-card.open .tl-chevron{transform:rotate(180deg)}
+
+/* severity bar */
+.sev-bar-wrap{padding:10px 18px;background:var(--ink2);border-bottom:1px solid var(--border)}
+.sev-bar-row{display:flex;justify-content:space-between;font-size:0.74rem;color:var(--t1);margin-bottom:6px}
+.sev-bar-track{height:6px;background:var(--ink4);border-radius:3px;overflow:hidden}
+.sev-bar-fill{height:100%;border-radius:3px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+
+/* card body */
+.tl-body{padding:18px;display:none}
+.tl-card.open .tl-body{display:block;animation:fadeIn 0.25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.proc-block{
+  display:flex;gap:12px;
+  padding:12px 14px;
+  background:var(--ink3);border:1px solid var(--border);
+  border-radius:var(--r2);margin-bottom:16px;
+}
+.proc-block-icon{
+  width:32px;height:32px;border-radius:7px;
+  background:rgba(0,255,224,0.08);color:var(--neon);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;flex-shrink:0;
+}
+.proc-name{font-weight:600;font-size:0.85rem;margin-bottom:4px}
+.proc-path{
+  font-family:var(--mono);font-size:0.72rem;color:var(--t1);
+  direction:ltr;text-align:right;word-break:break-all;
+}
+
+.ind-title{
+  font-size:0.75rem;font-weight:700;color:var(--t1);
+  letter-spacing:0.05em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;align-items:center;gap:6px;
+}
+.ind-list{display:grid;gap:9px}
+.ind-card{
+  display:flex;gap:12px;
+  padding:12px 14px;
+  background:var(--ink3);border:1px solid var(--border);
+  border-radius:var(--r2);
+  transition:border-color 0.18s;
+}
+.ind-card:hover{border-color:var(--border2)}
+.ind-num-chip{
+  font-family:var(--mono);font-size:0.68rem;color:var(--t2);
+  background:var(--ink4);width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:5px;flex-shrink:0;margin-top:1px;
+}
+.ind-body{flex:1}
+.ind-row1{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.ind-type-name{font-size:0.82rem;font-weight:600}
+.sev-pill{
+  font-size:0.65rem;font-weight:700;padding:2px 8px;
+  border-radius:10px;
+}
+.sev-pill.critical{background:rgba(255,63,94,0.15);color:var(--red);border:1px solid rgba(255,63,94,0.3)}
+.sev-pill.high{background:rgba(255,184,48,0.12);color:var(--amber);border:1px solid rgba(255,184,48,0.28)}
+.sev-pill.medium{background:rgba(77,166,255,0.1);color:var(--blue);border:1px solid rgba(77,166,255,0.25)}
+.ind-desc{font-size:0.82rem;color:var(--t1);line-height:1.55;direction:ltr;text-align:right}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mitre-tag{
+  font-family:var(--mono);font-size:0.68rem;
+  padding:2px 9px;border-radius:4px;
+  background:rgba(155,109,255,0.1);color:var(--violet);
+  border:1px solid rgba(155,109,255,0.22);
+}
+.tactic-tag{
+  font-size:0.68rem;padding:2px 9px;border-radius:4px;
+  background:rgba(77,166,255,0.08);color:var(--blue);
+  border:1px solid rgba(77,166,255,0.2);
+}
+
+.rec-box{
+  margin-top:16px;padding:14px 16px;
+  border-radius:var(--r2);
+  background:rgba(255,63,94,0.06);
+  border:1px solid rgba(255,63,94,0.18);
+}
+.rec-title{
+  font-size:0.78rem;font-weight:700;color:var(--red);
+  margin-bottom:7px;display:flex;align-items:center;gap:6px;
+}
+.rec-text{font-size:0.83rem;color:var(--t0);line-height:1.65}
+
+/* ── VERDICT BOX ── */
+.verdict-box{
+  display:flex;align-items:center;gap:16px;
+  background:linear-gradient(135deg,rgba(255,63,94,0.08),rgba(155,109,255,0.06));
+  border:1px solid rgba(255,63,94,0.25);
+  border-radius:var(--r);padding:18px 22px;
+  margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.verdict-box::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at right,rgba(255,63,94,0.06),transparent 60%);
+  pointer-events:none;
+}
+.verdict-icon{font-size:2rem;flex-shrink:0}
+.verdict-body{flex:1}
+.verdict-label{font-size:0.7rem;font-weight:700;color:var(--t2);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:5px}
+.verdict-name{font-size:1.3rem;font-weight:900;color:var(--red);letter-spacing:0.02em;font-family:var(--mono)}
+.verdict-conf-wrap{text-align:center;flex-shrink:0}
+.verdict-conf-num{font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--red);line-height:1;text-shadow:0 0 16px rgba(255,63,94,0.35)}
+.verdict-conf-label{font-size:0.68rem;color:var(--t2);margin-top:2px}
+
+/* ── SPAWN / ENTRY BANNERS ── */
+.spawn-banner{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 14px;margin-bottom:14px;
+  background:rgba(155,109,255,0.07);
+  border:1px solid rgba(155,109,255,0.18);
+  border-radius:var(--r2);
+  border-right:3px solid var(--violet);
+}
+.spawn-arrow{
+  font-family:var(--mono);font-size:1rem;color:var(--violet);
+  flex-shrink:0;margin-top:1px;
+}
+.spawn-text{font-size:0.82rem;color:var(--t1);line-height:1.55}
+.spawn-text strong{color:var(--violet)}
+.spawn-entry-note{
+  padding:10px 14px;margin-bottom:14px;
+  background:rgba(0,255,224,0.05);
+  border:1px solid rgba(0,255,224,0.14);
+  border-radius:var(--r2);
+  border-right:3px solid var(--neon);
+  font-size:0.82rem;color:var(--t1);line-height:1.55;
+}
+
+/* ── DETECTIVE STORY ── */
+.story-wrap{
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  margin-bottom:16px;
+  overflow:hidden;
+}
+.story-header{
+  padding:11px 16px;
+  background:rgba(255,255,255,0.03);
+  border-bottom:1px solid var(--border);
+  font-size:0.78rem;font-weight:700;color:var(--t1);
+  letter-spacing:0.04em;
+  display:flex;align-items:center;gap:7px;
+}
+.story-steps{padding:16px}
+.story-step{
+  display:flex;gap:14px;
+  position:relative;
+}
+.story-step-left{
+  display:flex;flex-direction:column;align-items:center;
+  flex-shrink:0;width:36px;
+}
+.story-step-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--ink3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+  position:relative;z-index:1;
+}
+/* color icon background by type */
+.story-step[data-type="proc"] .story-step-icon{background:rgba(0,255,224,0.08);border-color:rgba(0,255,224,0.18)}
+.story-step[data-type="c2"]   .story-step-icon{background:rgba(155,109,255,0.1);border-color:rgba(155,109,255,0.22)}
+.story-step[data-type="inject"] .story-step-icon{background:rgba(77,166,255,0.08);border-color:rgba(77,166,255,0.2)}
+.story-step[data-type="crypto"] .story-step-icon{background:rgba(255,184,48,0.08);border-color:rgba(255,184,48,0.2)}
+.story-step[data-type="shadow"] .story-step-icon{background:rgba(255,63,94,0.1);border-color:rgba(255,63,94,0.22)}
+.story-step[data-type="ransom"] .story-step-icon{background:rgba(255,63,94,0.1);border-color:rgba(255,63,94,0.22)}
+.story-step[data-type="spawn"]  .story-step-icon{background:rgba(34,255,136,0.07);border-color:rgba(34,255,136,0.16)}
+.story-step[data-type="net"]       .story-step-icon{background:rgba(61,217,245,0.07);border-color:rgba(61,217,245,0.18)}
+.story-step[data-type="rootkit"]   .story-step-icon{background:rgba(244,114,182,0.1);border-color:rgba(244,114,182,0.22)}
+.story-step[data-type="handle"]    .story-step-icon{background:rgba(255,159,67,0.08);border-color:rgba(255,159,67,0.2)}
+.story-step[data-type="masquerade"].story-step-icon{background:rgba(255,63,94,0.1);border-color:rgba(255,63,94,0.22)}
+.story-step[data-type="persist"]   .story-step-icon{background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.22)}
+.story-step[data-type="malware"]   .story-step-icon{background:rgba(255,63,94,0.12);border-color:rgba(255,63,94,0.28)}
+.story-step[data-type="credential"].story-step-icon{background:rgba(255,184,48,0.1);border-color:rgba(255,184,48,0.22)}
+.story-step[data-type="evasion"]   .story-step-icon{background:rgba(77,166,255,0.08);border-color:rgba(77,166,255,0.2)}
+.story-step[data-type="lateral"]   .story-step-icon{background:rgba(96,165,250,0.08);border-color:rgba(96,165,250,0.2)}
+.story-step[data-type="privesc"]   .story-step-icon{background:rgba(255,159,67,0.1);border-color:rgba(255,159,67,0.24)}
+.story-step[data-type="exfil"]     .story-step-icon{background:rgba(255,63,94,0.1);border-color:rgba(255,63,94,0.22)}
+.story-step[data-type="anomaly"]   .story-step-icon{background:rgba(255,184,48,0.07);border-color:rgba(255,184,48,0.16)}
+
+.story-step-arrow{
+  font-family:var(--mono);font-size:0.9rem;
+  color:var(--t2);margin:4px 0;
+  line-height:1;flex:1;
+  display:flex;align-items:center;justify-content:center;
+  /* vertical dashed line */
+  border-right:1.5px dashed rgba(255,255,255,0.1);
+  min-height:28px;
+}
+.story-step-right{
+  flex:1;padding-bottom:22px;
+}
+.story-step:last-child .story-step-right{padding-bottom:0}
+.story-step-label{
+  font-size:0.82rem;font-weight:700;color:var(--t0);
+  margin-bottom:5px;margin-top:7px;
+}
+.story-step[data-type="proc"]   .story-step-label{color:var(--neon)}
+.story-step[data-type="c2"]     .story-step-label{color:var(--violet)}
+.story-step[data-type="inject"] .story-step-label{color:var(--blue)}
+.story-step[data-type="crypto"] .story-step-label{color:var(--amber)}
+.story-step[data-type="shadow"] .story-step-label{color:var(--red)}
+.story-step[data-type="ransom"] .story-step-label{color:var(--red)}
+.story-step[data-type="spawn"]  .story-step-label{color:var(--green)}
+.story-step[data-type="net"]       .story-step-label{color:var(--cyan)}
+.story-step[data-type="rootkit"]   .story-step-label{color:#f472b6}
+.story-step[data-type="handle"]    .story-step-label{color:#ff9f43}
+.story-step[data-type="masquerade"].story-step-label{color:var(--red)}
+.story-step[data-type="persist"]   .story-step-label{color:#a78bfa}
+.story-step[data-type="malware"]   .story-step-label{color:var(--red)}
+.story-step[data-type="credential"].story-step-label{color:var(--amber)}
+.story-step[data-type="evasion"]   .story-step-label{color:var(--blue)}
+.story-step[data-type="lateral"]   .story-step-label{color:#60a5fa}
+.story-step[data-type="privesc"]   .story-step-label{color:#ff9f43}
+.story-step[data-type="exfil"]     .story-step-label{color:var(--red)}
+.story-step[data-type="anomaly"]   .story-step-label{color:var(--amber)}
+
+.story-step-text{
+  font-size:0.83rem;color:var(--t1);line-height:1.65;
+}
+
+/* conclusion row at bottom of story */
+.story-conclusion{
+  margin:12px 16px 16px;
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px;
+  background:rgba(255,63,94,0.08);
+  border:1px solid rgba(255,63,94,0.22);
+  border-radius:var(--r2);
+}
+.story-conclusion-arrow{
+  font-family:var(--mono);font-size:0.85rem;color:var(--red);flex-shrink:0;
+}
+.story-conclusion-text{
+  font-size:0.83rem;font-weight:700;color:var(--red);
+}
+
+/* ── GRAPH VIEW ── */
+#graphView{padding-bottom:20px}
+.graph-toolbar{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:16px;flex-wrap:wrap;
+}
+.graph-toolbar-label{font-size:0.78rem;color:var(--t2)}
+.graph-btn{
+  padding:5px 14px;border-radius:20px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--t1);font-family:var(--ar);font-size:0.78rem;
+  cursor:pointer;transition:all 0.18s;
+}
+.graph-btn:hover{border-color:var(--border2);color:var(--t0)}
+.graph-btn.active{background:var(--ink3);border-color:var(--border2);color:var(--t0)}
+.graph-box{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+  position:relative;min-height:500px;
+}
+#graphCanvas{width:100%;height:500px;display:block}
+.graph-hint{
+  position:absolute;bottom:16px;right:16px;
+  font-size:0.72rem;color:var(--t2);font-family:var(--mono);
+  background:rgba(10,13,20,0.7);padding:6px 12px;border-radius:6px;
+}
+.graph-legend-row{
+  display:flex;gap:16px;flex-wrap:wrap;
+  padding:14px 18px;
+  border-top:1px solid var(--border);
+  background:var(--ink2);
+}
+.gl-item{display:flex;align-items:center;gap:7px;font-size:0.78rem;color:var(--t1)}
+.gl-dot{width:10px;height:10px;border-radius:50%}
+
+/* ── TREE VIEW ── */
+#treeCanvas{width:100%;height:800px;display:block}
+.tree-box{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;min-height:800px;
+  position:relative;
+}
+.tree-tooltip{
+  position:absolute;
+  background:rgba(10,13,20,0.95);
+  border:1px solid var(--border2);
+  border-radius:var(--r2);
+  padding:10px 14px;
+  font-size:0.78rem;pointer-events:none;
+  display:none;max-width:220px;z-index:10;
+}
+.tree-tooltip.visible{display:block}
+.tree-tooltip-name{font-weight:700;margin-bottom:4px;color:var(--t0)}
+.tree-tooltip-desc{color:var(--t1);line-height:1.5}
+
+/* ── STATS BAR CHART VIEW ── */
+.bar-section{margin-bottom:32px}
+.bar-section-title{
+  font-size:0.75rem;font-weight:700;color:var(--t2);
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.bar-rows{display:grid;gap:12px}
+.bar-row{display:flex;align-items:center;gap:12px}
+.bar-row-label{
+  width:130px;flex-shrink:0;
+  font-size:0.8rem;color:var(--t1);text-align:right;
+}
+.bar-track{
+  flex:1;height:8px;background:var(--ink3);
+  border-radius:4px;overflow:hidden;position:relative;
+}
+.bar-fill{
+  height:100%;border-radius:4px;
+  transition:width 1.2s cubic-bezier(.4,0,.2,1);width:0;
+}
+.bar-val{
+  width:40px;flex-shrink:0;
+  font-family:var(--mono);font-size:0.72rem;color:var(--t1);
+  text-align:left;
+}
+
+/* Mini confidence chart */
+.conf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px}
+.conf-card{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px;text-align:center;
+}
+.conf-card-num{
+  font-family:var(--mono);font-size:1.8rem;font-weight:700;
+  margin-bottom:4px;
+}
+.conf-card-label{font-size:0.78rem;color:var(--t1)}
+.conf-card-bar{
+  height:3px;border-radius:2px;margin-top:12px;
+  transition:width 1s ease;
+}
+
+/* filter */
+.filter-row{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:20px;flex-wrap:wrap;
+}
+.filter-label{font-size:0.75rem;color:var(--t2)}
+.filter-btn{
+  padding:5px 14px;border-radius:20px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--t1);font-family:var(--ar);font-size:0.78rem;
+  cursor:pointer;transition:all 0.18s;
+}
+.filter-btn:hover{border-color:var(--border2);color:var(--t0)}
+.filter-btn.active{background:var(--ink3);border-color:var(--border2);color:var(--t0)}
+
+/* ── EVENTS TIMELINE (chronological) ── */
+.evts-wrap{margin-bottom:28px}
+.evts-title{
+  font-size:0.75rem;font-weight:700;color:var(--t2);
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.evts-list{position:relative;padding-right:20px}
+.evts-spine{
+  position:absolute;right:6px;top:4px;bottom:4px;width:1.5px;
+  background:linear-gradient(180deg,var(--red),var(--violet),var(--neon));
+  opacity:0.3;border-radius:2px;
+}
+.evt-row{
+  display:flex;align-items:flex-start;gap:12px;
+  margin-bottom:10px;
+  padding:10px 14px;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  position:relative;
+  transition:border-color 0.18s;
+  animation:slideUp 0.3s both;
+}
+.evt-row:hover{border-color:var(--border2)}
+.evt-dot{
+  position:absolute;right:-17px;top:50%;transform:translateY(-50%);
+  width:10px;height:10px;border-radius:50%;
+  border:2px solid var(--ink);flex-shrink:0;
+}
+.evt-time{
+  font-family:var(--mono);font-size:0.68rem;color:var(--t2);
+  min-width:70px;flex-shrink:0;padding-top:2px;
+}
+.evt-sev{
+  font-size:0.62rem;font-weight:700;padding:2px 7px;
+  border-radius:8px;flex-shrink:0;margin-top:1px;
+  white-space:nowrap;
+}
+.evt-sev.critical{background:rgba(255,63,94,0.15);color:var(--red);border:1px solid rgba(255,63,94,0.3)}
+.evt-sev.high{background:rgba(255,184,48,0.12);color:var(--amber);border:1px solid rgba(255,184,48,0.28)}
+.evt-sev.medium{background:rgba(77,166,255,0.1);color:var(--blue);border:1px solid rgba(77,166,255,0.25)}
+.evt-sev.low{background:rgba(34,255,136,0.07);color:var(--green);border:1px solid rgba(34,255,136,0.18)}
+.evt-body{flex:1;min-width:0}
+.evt-proc{font-size:0.78rem;font-weight:700;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evt-desc{font-size:0.78rem;color:var(--t1);line-height:1.5}
+.evt-mitre{
+  font-family:var(--mono);font-size:0.62rem;color:var(--violet);
+  background:rgba(155,109,255,0.1);border:1px solid rgba(155,109,255,0.2);
+  padding:1px 6px;border-radius:4px;display:inline-block;margin-top:4px;
+}
+
+
+
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;padding:24px 16px}
+  .hero-right{display:none}
+  .stat-grid{grid-template-columns:repeat(2,1fr);padding:0 16px}
+  .content{padding:0 16px 40px}
+  .nav{padding:0 16px}
+  .hdr{padding:0 16px}
+  .conf-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<div class="app">
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-logo">
+    <div class="hdr-logo-mark">⬡</div>
+    CyberTrace
+  </div>
+  <div class="hdr-divider"></div>
+  <span class="hdr-id">تحليل #MEM-2024-0471</span>
+  <div class="hdr-spacer"></div>
+  <div class="hdr-live"><div class="hdr-live-dot"></div>نشط</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">تحليل ذاكرة متقدم</div>
+    <h1 class="hero-title">سلسلة هجوم<br>مكتشفة</h1>
+    <p class="hero-sub">تم اكتشاف 3 تهديدات نشطة في صورة الذاكرة. برمجية فدية مؤكدة مع اتصالات خارجية نشطة. يُنصح بعزل الجهاز فوراً.</p>
+    <div class="hero-threat-level">
+      <div class="hero-threat-dot"></div>
+      مستوى الخطر: حرج
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="threat-ring-wrap">
+      <svg class="threat-ring-svg" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ff3f5e"/>
+            <stop offset="100%" stop-color="#ff9020"/>
+          </linearGradient>
+        </defs>
+        <circle class="threat-ring-bg" cx="100" cy="100" r="80"/>
+        <circle class="threat-ring-fill danger" id="mainRing" cx="100" cy="100" r="80"/>
+      </svg>
+      <div class="threat-ring-center">
+        <div class="threat-ring-num" id="riskNum">0</div>
+        <div class="threat-ring-label">خطر كلي</div>
+        <div class="threat-ring-sublabel">/ 10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stat-grid">
+  <div class="stat-card s-red">
+    <div class="stat-icon">🔒</div>
+    <div class="stat-num">2</div>
+    <div class="stat-label">برمجيات فدية</div>
+    <div class="stat-mini">RANSOMWARE</div>
+  </div>
+  <div class="stat-card s-violet">
+    <div class="stat-icon">📡</div>
+    <div class="stat-num">1</div>
+    <div class="stat-label">اتصال قيادة</div>
+    <div class="stat-mini">C2 IMPLANT</div>
+  </div>
+  <div class="stat-card s-amber">
+    <div class="stat-icon">⚠️</div>
+    <div class="stat-num">4</div>
+    <div class="stat-label">مؤشرات خبيثة</div>
+    <div class="stat-mini">IOC FOUND</div>
+  </div>
+  <div class="stat-card s-neon">
+    <div class="stat-icon">🛡️</div>
+    <div class="stat-num">3</div>
+    <div class="stat-label">تهديدات محللة</div>
+    <div class="stat-mini">CHAINS TOTAL</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-tab active" data-view="tlView" onclick="switchView(this)">
+    <span class="nav-tab-icon">⏱</span> سلاسل الهجوم
+    <span class="nav-badge" id="chainsBadge">0</span>
+  </button>
+  <button class="nav-tab" data-view="eventsView" onclick="switchView(this)">
+    <span class="nav-tab-icon">📋</span> الخط الزمني
+  </button>
+  <button class="nav-tab" data-view="graphView" onclick="switchView(this)">
+    <span class="nav-tab-icon">◎</span> الرسم البياني
+  </button>
+  <button class="nav-tab" data-view="treeView" onclick="switchView(this)">
+    <span class="nav-tab-icon">🌿</span> شجرة العمليات
+  </button>
+  <button class="nav-tab" data-view="statsView" onclick="switchView(this)">
+    <span class="nav-tab-icon">📊</span> الإحصائيات
+  </button>
+</nav>
+
+<div class="content">
+
+<!-- ════════════════ VIEW: TIMELINE ════════════════ -->
+<div class="view active" id="tlView">
+
+  <div class="glossary">
+    <span class="glossary-hd">📖 مصطلحات:</span>
+    <span><code>PID</code> رقم هوية العملية</span>
+    <span><code>C2</code> خادم تحكم خارجي</span>
+    <span><code>T1486</code> كود تقنية MITRE ATT&CK</span>
+    <span><code>Rootkit</code> برنامج تخفٍّ</span>
+    <span><code>Shadow Copy</code> نسخة احتياطية ويندوز</span>
+  </div>
+
+  <!-- VERDICT -->
+  <div class="verdict-box">
+    <div class="verdict-icon">🎯</div>
+    <div class="verdict-body">
+      <div class="verdict-label">استنتاج المحقق</div>
+      <div class="verdict-name" id="verdictName">—</div>
+    </div>
+    <div class="verdict-conf-wrap">
+      <div class="verdict-conf-num" id="verdictConf">0%</div>
+      <div class="verdict-conf-label">نسبة التأكيد</div>
+    </div>
+  </div>
+
+  <!-- SIMPLE BOX -->
+  <div class="simple-box">
+    <div class="simple-box-title">
+      <svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 3a1 1 0 110 2 1 1 0 010-2zm0 3.5a.75.75 0 01.75.75v3a.75.75 0 01-1.5 0v-3A.75.75 0 018 7.5z"/></svg>
+      ماذا يحدث بلغة بسيطة؟
+    </div>
+    <div class="simple-rows" id="simpleRows"></div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-row">
+    <span class="filter-label">تصفية:</span>
+    <button class="filter-btn active" data-f="all">الكل</button>
+    <button class="filter-btn" data-f="ransomware">فدية</button>
+    <button class="filter-btn" data-f="c2_implant">C2</button>
+    <button class="filter-btn" data-f="code_injection">حقن</button>
+    <button class="filter-btn" data-f="credential_theft">بيانات اعتماد</button>
+    <button class="filter-btn" data-f="rootkit">Rootkit</button>
+  </div>
+
+  <!-- TIMELINE CARDS -->
+  <div class="tl-wrap">
+    <div class="tl-spine"></div>
+    <div id="tlCards"></div>
+  </div>
+</div>
+
+<!-- ════════════════ VIEW: GRAPH ════════════════ -->
+<div class="view" id="graphView">
+  <div class="graph-toolbar">
+    <span class="graph-toolbar-label">نوع العرض:</span>
+    <button class="graph-btn active" onclick="setGraphMode('force',this)">شبكة تفاعلية</button>
+    <button class="graph-btn" onclick="setGraphMode('radial',this)">دائري</button>
+  </div>
+  <div class="graph-box">
+    <canvas id="graphCanvas"></canvas>
+    <div class="graph-hint">انقر على العقدة لمزيد من التفاصيل</div>
+  </div>
+  <div class="graph-legend-row">
+    <div class="gl-item"><div class="gl-dot" style="background:var(--red)"></div> برمجية فدية</div>
+    <div class="gl-item"><div class="gl-dot" style="background:var(--violet)"></div> اتصال قيادة</div>
+    <div class="gl-item"><div class="gl-dot" style="background:var(--neon)"></div> عملية نظام</div>
+    <div class="gl-item"><div class="gl-dot" style="background:var(--amber)"></div> مؤشر خبيث</div>
+  </div>
+</div>
+
+<!-- ════════════════ VIEW: TREE ════════════════ -->
+<div class="view" id="treeView">
+  <div class="tree-controls" style="margin-bottom:10px;display:flex;gap:10px;align-items:center">
+    <input type="text" id="treeSearch" placeholder="بحث عن عملية..." 
+      style="background:#1a2540;border:1px solid #00ffe033;color:#e8edf8;padding:8px 12px;border-radius:6px;font-family:JetBrains Mono;font-size:12px;width:200px"
+      oninput="treeState.searchQuery=this.value;drawTree()">
+    <button onclick="treeState.scale=1;treeState.offsetX=0;treeState.offsetY=0;drawTree()"
+      style="background:#1a2540;border:1px solid #00ffe033;color:#00ffe0;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:12px">
+      إعادة تعيين
+    </button>
+    <span style="color:#8899bb;font-size:11px">🖱️ اسحب للتحريك | 🔍 عجلة للفوم/التصغير | ⬛+/- لتوسيع/طي</span>
+  </div>
+  <div class="tree-box">
+    <canvas id="treeCanvas"></canvas>
+    <div class="tree-tooltip" id="treeTooltip">
+      <div class="tree-tooltip-name" id="ttName"></div>
+      <div class="tree-tooltip-desc" id="ttDesc"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ VIEW: STATS ════════════════ -->
+<div class="view" id="statsView">
+
+  <div class="conf-grid">
+    <div class="conf-card">
+      <div class="conf-card-num" style="color:var(--red)">67%</div>
+      <div class="conf-card-label">نسبة التأكيد الكلية</div>
+      <div class="conf-card-bar" style="background:var(--red);width:67%"></div>
+    </div>
+    <div class="conf-card">
+      <div class="conf-card-num" style="color:var(--violet)">33%</div>
+      <div class="conf-card-label">محتمل (غير مؤكد)</div>
+      <div class="conf-card-bar" style="background:var(--violet);width:33%"></div>
+    </div>
+    <div class="conf-card">
+      <div class="conf-card-num" style="color:var(--amber)">6.0</div>
+      <div class="conf-card-label">أعلى درجة خطورة</div>
+      <div class="conf-card-bar" style="background:var(--amber);width:60%"></div>
+    </div>
+  </div>
+
+  <div class="bar-section">
+    <div class="bar-section-title">توزيع التقنيات المستخدمة (MITRE)</div>
+    <div class="bar-rows" id="mitreChart"></div>
+  </div>
+
+  <div class="bar-section">
+    <div class="bar-section-title">توزيع درجات الخطورة</div>
+    <div class="bar-rows" id="sevChart"></div>
+  </div>
+
+  <!-- Confidence ring chart (canvas) -->
+  <div class="bar-section">
+    <div class="bar-section-title">نسب التأكيد — تمثيل بياني</div>
+    <div style="display:flex;justify-content:center">
+      <canvas id="pieCanvas" width="260" height="260"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ VIEW: EVENTS TIMELINE ════════════════ -->
+<div class="view" id="eventsView">
+  <div class="evts-wrap">
+    <div class="evts-title">
+      <span>⏱</span> الخط الزمني الكرونولوجي للأحداث
+    </div>
+    <div class="evts-list" id="evtsList">
+      <div class="evts-spine"></div>
+      <div style="padding:40px;text-align:center;color:var(--t2);font-size:0.85rem">
+        لا توجد أحداث زمنية بعد — تأكد من وجود timeline_events في بيانات المحلل
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /app -->
+
+<script>
+/* ═══════════════════════════════════════
+   DATA (Dynamic)
+═══════════════════════════════════════ */
+let DATA = null;
+
+const CAT = {
+  ransomware:            {name:'برمجية فدية',          icon:'🔒', color:'#ff3f5e', exp:'برنامج يشفّر ملفاتك ويطلب فدية لاستعادتها — من أخطر التهديدات الإلكترونية.'},
+  c2_implant:            {name:'اتصال قيادة C2',        icon:'📡', color:'#9b6dff', exp:'برنامج خبيث على جهازك يتصل بخادم خارجي يتحكم به المهاجم عن بُعد.'},
+  code_injection:        {name:'حقن كود',               icon:'💉', color:'#4da6ff', exp:'كود خبيث يُزرع في عملية مشروعة لتنفيذ أوامر مخفية.'},
+  rootkit:               {name:'Rootkit / نواة',        icon:'👑', color:'#f472b6', exp:'تهديد خفي يعمل في نواة النظام (Kernel) لإخفاء العمليات والملفات عن برامج الحماية.'},
+  suspicious_behavior:   {name:'سلوك مشبوه',            icon:'⚠️', color:'#ffb830', exp:'نشاط غير طبيعي للعملية قد يشير إلى محاولة اختراق أو تخفي.'},
+  masquerading:          {name:'انتحال عملية',           icon:'🎭', color:'#ff3f5e', exp:'عملية خبيثة تنتحل اسم عملية نظام شرعية لتضليل المستخدم.'},
+  powershell_attack:     {name:'هجوم PowerShell',        icon:'⌨️', color:'#ff3f5e', exp:'استخدام أدوات النظام الشرعية (PowerShell) لتنفيذ أوامر خبيثة.'},
+  persistence:           {name:'تثبيت خبيث',             icon:'🔄', color:'#a78bfa', exp:'آلية لضمان بقاء البرمجية الخبيثة تعمل حتى بعد إعادة تشغيل الجهاز.'},
+  credential_theft:      {name:'سرقة بيانات اعتماد',     icon:'🔑', color:'#ffb830', exp:'استخراج كلمات مرور وبيانات الدخول من ذاكرة النظام أو ملفاته.'},
+  lateral_movement:      {name:'حركة جانبية',            icon:'🚪', color:'#60a5fa', exp:'انتقال المهاجم من جهاز إلى آخر داخل الشبكة بعد الاختراق الأولي.'},
+  data_exfiltration:     {name:'تسريب بيانات',           icon:'📤', color:'#ff3f5e', exp:'نقل بيانات حساسة خارج الشبكة دون إذن — سرقة المعلومات.'},
+  defense_evasion:       {name:'تعطيل الحماية',          icon:'🛡️', color:'#ff9f43', exp:'تعطيل برامج الأمان أو مسح الآثار لتجنب الاكتشاف.'},
+  privilege_escalation:  {name:'تصعيد صلاحيات',         icon:'🔼', color:'#ff9f43', exp:'الحصول على صلاحيات أعلى (Admin/System) لتنفيذ عمليات حساسة.'},
+  manipulation:          {name:'تلاعب بالمقابض',         icon:'🗝️', color:'#ff9f43', exp:'الوصول غير المصرح به لمقابض العمليات والنظام للتلاعب بها.'},
+};
+const IND_NAMES = {
+  c2_communication:'تواصل C2', suspicious_connection:'اتصال مشبوه',
+  shadow_copy_deletion:'حذف Shadow Copies', process_injection:'حقن عملية',
+};
+
+/* ═══════════════════════════════════════
+   ANIMATED BACKGROUND (particles)
+═══════════════════════════════════════ */
+(()=>{
+  const c=document.getElementById('bg-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<80;i++) pts.push({
+    x:Math.random()*1920,y:Math.random()*1080,
+    vx:(Math.random()-.5)*0.3,vy:(Math.random()-.5)*0.3,
+    r:Math.random()*1.5+0.5
+  });
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(0,255,224,0.4)';ctx.fill();
+    });
+    pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<120){
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(0,255,224,${0.08*(1-d/120)})`;
+        ctx.lineWidth=0.5;ctx.stroke();
+      }
+    }));
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ═══════════════════════════════════════
+   MAIN RING ANIMATION
+═══════════════════════════════════════ */
+function animateMainRing() {
+  if (!DATA) return;
+  const r=document.getElementById('mainRing');
+  const numEl=document.getElementById('riskNum');
+  const circ=2*Math.PI*80;
+  const pct=DATA.score/10;
+  setTimeout(()=>{
+    r.style.strokeDashoffset=circ*(1-pct);
+  },400);
+  let n=0;
+  const iv=setInterval(()=>{
+    n+=0.1;if(n>=DATA.score){n=DATA.score;clearInterval(iv);}
+    numEl.textContent=n.toFixed(1);
+  },30);
+}
+
+/* ═══════════════════════════════════════
+   SIMPLE BOX
+═══════════════════════════════════════ */
+function buildSimple(){
+  const el=document.getElementById('simpleRows');
+  el.innerHTML=DATA.chains.map(ch=>{
+    const c=CAT[ch.category]||{name:ch.category, icon:'⚠️', color:'#ffb830', exp:'نشاط خبيث مكتشف.'};
+    // Use actual confidence % from engine (0-100), fallback to label-based estimate
+    const pct = typeof ch.confidence === 'number'
+      ? Math.min(ch.confidence, 99)
+      : (ch.confidence === 'confirmed' ? 92 : 72);
+    const circ=2*Math.PI*18;
+    const col=ch.confidence==='confirmed'||pct>=85?'var(--red)':'var(--amber)';
+    return `
+    <div class="simple-row" onclick="document.querySelector('#tlCards .tl-card[data-id=${ch.id}]')?.scrollIntoView({behavior:'smooth'})">
+      <div class="simple-icon" style="background:${c.color}18;color:${c.color}">${c.icon}</div>
+      <div class="simple-text">
+        <div class="simple-name" style="color:${c.color}">${c.name}</div>
+        <div class="simple-desc">${c.exp}</div>
+      </div>
+      <div class="simple-conf">
+        <div class="conf-ring">
+          <svg class="conf-svg" viewBox="0 0 40 40">
+            <circle class="conf-bg" cx="20" cy="20" r="16"/>
+            <circle class="conf-fill" cx="20" cy="20" r="16"
+              stroke="${col}"
+              stroke-dasharray="${circ}"
+              stroke-dashoffset="${circ*(1-pct/100)}"
+            />
+          </svg>
+          <div class="conf-num" style="color:${col}">${pct}%</div>
+        </div>
+        <div class="conf-label">${ch.confidence==='confirmed'?'مؤكد':'محتمل'}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════
+   TIMELINE CARDS  (detective story mode)
+═══════════════════════════════════════ */
+function buildTimeline(){
+  /* Verdict */
+  const vEl=document.getElementById('verdictName');
+  vEl.textContent=DATA.verdict.name;
+  vEl.style.color=DATA.verdict.color||'var(--red)';
+  document.querySelector('.verdict-box').style.borderColor=(DATA.verdict.color||'#ff3f5e')+'44';
+
+  let vn=0;const vt=setInterval(()=>{vn+=2;if(vn>=DATA.verdict.confidence){vn=DATA.verdict.confidence;clearInterval(vt);}document.getElementById('verdictConf').textContent=vn+'%';},18);
+
+  /* Update chains badge */
+  const badgeEl=document.getElementById('chainsBadge');
+  if(badgeEl) badgeEl.textContent=DATA.chains.length;
+
+  /* Update stat-grid dynamically */
+  _updateStatGrid();
+
+  const el=document.getElementById('tlCards');
+  el.innerHTML=DATA.chains.map((ch,idx)=>{
+    const c=CAT[ch.category]||{name:ch.category, icon:'⚠️', color:'#ffb830', exp:''};
+    const isConf=ch.confidence==='confirmed';
+    const badgeCls=isConf?'badge-confirmed':'badge-high';
+    const badgeLabel=isConf?'مؤكد ✓':'عالي';
+    const scoreColor=ch.score>=8?'var(--red)':ch.score>=5?'var(--amber)':'var(--blue)';
+    const pct=Math.round(ch.score/10*100);
+
+    /* spawn/entry banner */
+    const spawnHtml= ch.spawned_by
+      ? `<div class="spawn-banner">
+          <span class="spawn-arrow">↳</span>
+          <div class="spawn-text">
+            أطلقتها: <strong>${ch.spawned_by.name} (PID ${ch.spawned_by.pid})</strong>
+            — ${ch.spawned_note}
+          </div>
+        </div>`
+      : `<div class="spawn-entry-note">${ch.spawned_note}</div>`;
+
+    /* detective story steps */
+    const storyHtml = ch.story.map((s,si)=>`
+      <div class="story-step" data-type="${s.type}">
+        <div class="story-step-left">
+          <div class="story-step-icon">${s.icon}</div>
+          ${si<ch.story.length-1?`<div class="story-step-arrow">↓</div>`:''}
+        </div>
+        <div class="story-step-right">
+          <div class="story-step-label">${s.label}</div>
+          <div class="story-step-text">${s.text}</div>
+        </div>
+      </div>`).join('');
+
+    const conclusionHtml = ch.conclusion
+      ? `<div class="story-conclusion">
+          <span class="story-conclusion-arrow">⇒</span>
+          <span class="story-conclusion-text">${ch.conclusion}</span>
+        </div>` : '';
+
+    /* raw indicators (collapsible detail) */
+    const indHtml=ch.indicators.map((ind,i)=>{
+      const sn=ind.sev==='critical'?'حرج':ind.sev==='high'?'عالي':'متوسط';
+      return `
+      <div class="ind-card">
+        <div class="ind-num-chip">#${i+1}</div>
+        <div class="ind-body">
+          <div class="ind-row1">
+            <span class="ind-type-name">${IND_NAMES[ind.type]||ind.type}</span>
+            <span class="sev-pill ${ind.sev}">${sn}</span>
+          </div>
+          <div class="ind-desc">${ind.desc}</div>
+          <div class="tag-row">
+            ${(ch.techniques[i]?[ch.techniques[i]]:[]).map(t=>`<span class="mitre-tag">${t}</span>`).join('')}
+            ${ch.tactics.map(t=>`<span class="tactic-tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    return `
+    <div class="tl-card ${idx===0?'open':''}" data-id="${ch.id}" data-cat="${ch.category}"
+         style="animation-delay:${idx*0.1}s">
+
+      <!-- HEAD -->
+      <div class="tl-head" onclick="toggleCard(this.parentElement)">
+        <div class="tl-cat-icon" style="background:${c.color}18;color:${c.color}">${c.icon}</div>
+        <div class="tl-meta">
+          <div class="tl-meta-name" style="color:${c.color}">${c.name}</div>
+          <div class="tl-meta-pid">
+            <span class="pid-chip">PID ${ch.process.pid}</span>
+            ${ch.process.name}
+          </div>
+        </div>
+        <div class="tl-score">
+          <div class="tl-score-num" style="color:${scoreColor}">${ch.score}<small style="font-size:0.55em;color:var(--t2)">/10</small></div>
+          <div class="tl-score-sub">خطورة</div>
+        </div>
+        <span class="tl-conf-badge ${badgeCls}">${badgeLabel}</span>
+        <span class="tl-chevron">▼</span>
+      </div>
+
+      <!-- SEVERITY BAR -->
+      <div class="sev-bar-wrap">
+        <div class="sev-bar-row">
+          <span>مستوى الخطورة</span>
+          <span style="font-family:var(--mono);color:${scoreColor}">${ch.score}/10</span>
+        </div>
+        <div class="sev-bar-track">
+          <div class="sev-bar-fill" style="width:${pct}%;background:${scoreColor}"></div>
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div class="tl-body">
+
+        <!-- spawn / entry note -->
+        ${spawnHtml}
+
+        <!-- process block -->
+        <div class="proc-block">
+          <div class="proc-block-icon">⚙</div>
+          <div>
+            <div class="proc-name">${ch.process.name}</div>
+            <div class="proc-path">${ch.process.path||'—'}</div>
+          </div>
+        </div>
+
+        <!-- DETECTIVE STORY -->
+        <div class="story-wrap">
+          <div class="story-header">
+            🕵️ كيف ربط المحقق الأدلة؟
+          </div>
+          <div class="story-steps">${storyHtml}</div>
+          ${conclusionHtml}
+        </div>
+
+        <!-- RAW INDICATORS (detail) -->
+        <div class="ind-title" style="margin-top:4px">
+          🔍 المؤشرات التقنية (${ch.indicators.length})
+          <span style="font-size:0.7rem;color:var(--t2);font-weight:400;text-transform:none;letter-spacing:0">— للمتقدمين</span>
+        </div>
+        <div class="ind-list">${indHtml}</div>
+
+        <!-- REC -->
+        <div class="rec-box">
+          <div class="rec-title">🛡 الإجراء الموصى به</div>
+          <div class="rec-text">${ch.rec}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  /* Filter buttons */
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f=btn.dataset.f;
+      document.querySelectorAll('#tlCards .tl-card').forEach(c=>{
+        c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';
+      });
+    });
+  });
+}
+
+function toggleCard(card){card.classList.toggle('open')}
+
+/* ═══════════════════════════════════════
+   STAT GRID — dynamic update
+═══════════════════════════════════════ */
+function _updateStatGrid(){
+  if(!DATA||!DATA.chains) return;
+  const chains = DATA.chains;
+  const cats = chains.map(c=>c.category);
+  const countCat = (cat) => cats.filter(c=>c===cat).length;
+  const totalIndicators = chains.reduce((s,c)=>s+c.indicators.length,0);
+  const criticalChains = chains.filter(c=>c.score>=8).length;
+
+  // Map the 4 hardcoded cards to dynamic values
+  const cards = document.querySelectorAll('.stat-card');
+  if(cards.length>=4){
+    // Card 0: ransomware count
+    const ransCount=countCat('ransomware');
+    cards[0].querySelector('.stat-num').textContent=ransCount;
+    // Card 1: C2 implant count
+    const c2Count=countCat('c2_implant');
+    cards[1].querySelector('.stat-num').textContent=c2Count;
+    // Card 2: total indicators
+    cards[2].querySelector('.stat-num').textContent=totalIndicators;
+    // Card 3: total chains
+    cards[3].querySelector('.stat-num').textContent=chains.length;
+  }
+
+  // Update hero sub-text
+  const critConf = chains.filter(c=>c.confidence==='confirmed').length;
+  const subEl = document.querySelector('.hero-sub');
+  if(subEl){
+    subEl.textContent = `تم اكتشاف ${chains.length} تهديد${chains.length!==1?'اً':''} نشط${chains.length!==1?'اً':''} في صورة الذاكرة. ${critConf} مؤكد${critConf!==1?'ة':''}. ${criticalChains>0?'يُنصح بعزل الجهاز فوراً.':'راجع التفاصيل أدناه.'}`;
+  }
+}
+
+/* ═══════════════════════════════════════
+   EVENTS TIMELINE (chronological)
+═══════════════════════════════════════ */
+function buildEventsTimeline(){
+  const el = document.getElementById('evtsList');
+  // Collect events from timeline_events in DATA (if present)
+  // Also synthesize events from chain story steps as fallback
+  let events = [];
+
+  if(DATA.timeline_events && DATA.timeline_events.length>0){
+    events = DATA.timeline_events.map(e=>({
+      time: e.timestamp || e.time || '—',
+      proc: e.process_name || e.proc || '—',
+      desc: e.description || e.desc || '—',
+      sev:  e.severity || 'medium',
+      mitre: e.technique || e.mitre || '',
+      color: e.severity==='critical'?'#ff3f5e':e.severity==='high'?'#ffb830':e.severity==='medium'?'#4da6ff':'#22ff88',
+    }));
+  } else {
+    // Synthesize from chain indicators as fallback
+    DATA.chains.forEach(ch=>{
+      ch.indicators.forEach(ind=>{
+        events.push({
+          time: '—',
+          proc: ch.process.name,
+          desc: ind.desc,
+          sev:  ind.sev,
+          mitre: ch.techniques[0]||'',
+          color: ind.sev==='critical'?'#ff3f5e':ind.sev==='high'?'#ffb830':'#4da6ff',
+        });
+      });
+    });
+  }
+
+  if(!events.length){
+    el.innerHTML='<div class="evts-spine"></div><div style="padding:40px;text-align:center;color:var(--t2);font-size:0.85rem">لا توجد أحداث زمنية</div>';
+    return;
+  }
+
+  const SEV_AR = {critical:'حرج', high:'عالي', medium:'متوسط', low:'منخفض'};
+  el.innerHTML = '<div class="evts-spine"></div>' + events.map((e,i)=>`
+    <div class="evt-row" style="animation-delay:${i*0.04}s">
+      <div class="evt-dot" style="background:${e.color};box-shadow:0 0 8px ${e.color}88"></div>
+      <div class="evt-time">${e.time}</div>
+      <span class="evt-sev ${e.sev}">${SEV_AR[e.sev]||e.sev}</span>
+      <div class="evt-body">
+        <div class="evt-proc">${e.proc}</div>
+        <div class="evt-desc">${e.desc}</div>
+        ${e.mitre?`<span class="evt-mitre">${e.mitre}</span>`:''}
+      </div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════
+   GRAPH (Canvas force-directed)
+═══════════════════════════════════════ */
+let graphMode='force';
+function setGraphMode(m,btn){
+  graphMode=m;
+  document.querySelectorAll('.graph-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  drawGraph();
+}
+
+function drawGraph(){
+  const canvas=document.getElementById('graphCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*devicePixelRatio;
+  canvas.height=canvas.offsetHeight*devicePixelRatio;
+  ctx.scale(devicePixelRatio,devicePixelRatio);
+  const W=canvas.offsetWidth,H=canvas.offsetHeight;
+
+  /* Build nodes */
+  const nodes=[];
+  const edges=[];
+  const procMap={};
+
+  DATA.chains.forEach(ch=>{
+    const key=`p_${ch.process.pid}`;
+    if(!procMap[key]){
+      procMap[key]={id:key,label:ch.process.name,type:'process',color:'#00ffe0',x:W/2+(Math.random()-.5)*100,y:H/2+(Math.random()-.5)*100,vx:0,vy:0,r:22};
+      nodes.push(procMap[key]);
+    }
+    const cn={id:ch.id,label:CAT[ch.category]?.name||ch.category,type:ch.category,color:CAT[ch.category]?.color||'#aaa',x:W/2+(Math.random()-.5)*200,y:H/2+(Math.random()-.5)*200,vx:0,vy:0,r:18};
+    nodes.push(cn);
+    edges.push({from:procMap[key],to:cn});
+    ch.indicators.forEach((ind,i)=>{
+      const inode={id:ch.id+'_i'+i,label:IND_NAMES[ind.type]||ind.type,type:'indicator',color:'#ffb830',x:W/2+(Math.random()-.5)*300,y:H/2+(Math.random()-.5)*300,vx:0,vy:0,r:12};
+      nodes.push(inode);
+      edges.push({from:cn,to:inode});
+    });
+  });
+
+  if(graphMode==='radial'){
+    /* Place in circles */
+    const procNodes=nodes.filter(n=>n.type==='process');
+    const midNodes=nodes.filter(n=>n.type!=='process'&&n.type!=='indicator');
+    const leafNodes=nodes.filter(n=>n.type==='indicator');
+    const cx=W/2,cy=H/2;
+    procNodes.forEach((n,i)=>{const a=i/procNodes.length*Math.PI*2;n.x=cx+70*Math.cos(a);n.y=cy+70*Math.sin(a)});
+    midNodes.forEach((n,i)=>{const a=i/midNodes.length*Math.PI*2;n.x=cx+170*Math.cos(a);n.y=cy+170*Math.sin(a)});
+    leafNodes.forEach((n,i)=>{const a=i/leafNodes.length*Math.PI*2;n.x=cx+280*Math.cos(a);n.y=cy+280*Math.sin(a)});
+  }
+
+  let frame=0;
+  function tick(){
+    if(graphMode==='force'){
+      /* repulsion */
+      nodes.forEach((a,i)=>nodes.slice(i+1).forEach(b=>{
+        const dx=b.x-a.x,dy=b.y-a.y;
+        const d=Math.max(Math.hypot(dx,dy),1);
+        const f=2500/(d*d);
+        a.vx-=f*dx/d;a.vy-=f*dy/d;
+        b.vx+=f*dx/d;b.vy+=f*dy/d;
+      }));
+      /* attraction */
+      edges.forEach(e=>{
+        const dx=e.to.x-e.from.x,dy=e.to.y-e.from.y;
+        const d=Math.max(Math.hypot(dx,dy),1);
+        const f=(d-120)*0.03;
+        e.from.vx+=f*dx/d;e.from.vy+=f*dy/d;
+        e.to.vx-=f*dx/d;e.to.vy-=f*dy/d;
+      });
+      /* center gravity */
+      nodes.forEach(n=>{
+        n.vx+=(W/2-n.x)*0.005;
+        n.vy+=(H/2-n.y)*0.005;
+        n.vx*=0.82;n.vy*=0.82;
+        n.x+=n.vx;n.y+=n.vy;
+        n.x=Math.max(30,Math.min(W-30,n.x));
+        n.y=Math.max(30,Math.min(H-30,n.y));
+      });
+    }
+
+    ctx.clearRect(0,0,W,H);
+
+    /* grid lines */
+    ctx.strokeStyle='rgba(255,255,255,0.03)';ctx.lineWidth=1;
+    for(let x=0;x<W;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+    for(let y=0;y<H;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+
+    /* edges */
+    edges.forEach(e=>{
+      const grd=ctx.createLinearGradient(e.from.x,e.from.y,e.to.x,e.to.y);
+      grd.addColorStop(0,e.from.color+'88');
+      grd.addColorStop(1,e.to.color+'44');
+      ctx.beginPath();ctx.moveTo(e.from.x,e.from.y);ctx.lineTo(e.to.x,e.to.y);
+      ctx.strokeStyle=grd;ctx.lineWidth=1.5;ctx.stroke();
+      /* arrow */
+      const dx=e.to.x-e.from.x,dy=e.to.y-e.from.y;
+      const ang=Math.atan2(dy,dx);
+      const len=Math.hypot(dx,dy);
+      const tx=e.from.x+dx/len*(len-e.to.r-6),ty=e.from.y+dy/len*(len-e.to.r-6);
+      ctx.save();ctx.translate(tx,ty);ctx.rotate(ang);
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-8,-4);ctx.lineTo(-8,4);ctx.closePath();
+      ctx.fillStyle=e.to.color+'99';ctx.fill();ctx.restore();
+    });
+
+    /* nodes */
+    nodes.forEach(n=>{
+      /* glow */
+      const glow=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r*2.5);
+      glow.addColorStop(0,n.color+'33');glow.addColorStop(1,'transparent');
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r*2.5,0,Math.PI*2);
+      ctx.fillStyle=glow;ctx.fill();
+      /* circle */
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fillStyle=n.color+'22';ctx.fill();
+      ctx.strokeStyle=n.color;ctx.lineWidth=1.5;ctx.stroke();
+      /* label */
+      ctx.fillStyle=n.type==='process'?'#00ffe0':'rgba(255,255,255,0.75)';
+      ctx.font=`${n.type==='process'?'600':'400'} 10px 'Noto Kufi Arabic'`;
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      /* icon */
+      const icon=n.type==='process'?'⚙':n.type==='ransomware'?'🔒':n.type==='c2_implant'?'📡':'⚠';
+      ctx.font='13px serif';ctx.fillText(icon,n.x,n.y);
+      ctx.font='10px Noto Kufi Arabic';ctx.fillStyle='rgba(255,255,255,0.55)';
+      ctx.fillText(n.label,n.x,n.y+n.r+12);
+    });
+
+    frame++;
+    if(frame<(graphMode==='force'?180:1)) requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+/* ═══════════════════════════════════════
+   PROCESS TREE (Canvas) - Interactive
+══════════════════════════════════════ */
+// Tree state
+let treeState = {
+  scale: 1,
+  offsetX: 0,
+  offsetY: 0,
+  isDragging: false,
+  lastMouseX: 0,
+  lastMouseY: 0,
+  expandedNodes: new Set(),
+  searchQuery: '',
+};
+
+function drawTree(){
+  if (!DATA || !DATA.tree) return;
+  
+  const canvas=document.getElementById('treeCanvas');
+  if (!canvas) return;
+  const ctx=canvas.getContext('2d');
+  
+  // Make canvas taller to fit deeper trees
+  const canvasW = 900;
+  const canvasH = 800;
+  
+  const dpr = typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1;
+  canvas.width = canvasW * dpr;
+  canvas.height = canvasH * dpr;
+  canvas.style.width = canvasW + 'px';
+  canvas.style.height = canvasH + 'px';
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0,0,canvasW,canvasH);
+
+  ctx.save();
+  ctx.translate(treeState.offsetX, treeState.offsetY);
+  ctx.scale(treeState.scale, treeState.scale);
+
+  /* grid */
+  ctx.strokeStyle='rgba(255,255,255,0.03)';ctx.lineWidth=1;
+  for(let x=0;x<canvasW;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvasH);ctx.stroke()}
+  for(let y=0;y<canvasH;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvasW,y);ctx.stroke()}
+
+  /* tree data */
+  const tree = DATA.tree;
+  const W_layout = canvasW;
+  const H_layout = canvasH;
+
+  function layout(node,depth,minX,maxX){
+    node.x = (minX + maxX) / 2;
+    node.y = 60 + depth * 80;  // reduced spacing for more nodes
+    // Always layout children (don't skip based on expanded state)
+    if(!node.children?.length) return;
+    const w = (maxX - minX) / node.children.length;
+    node.children.forEach((ch,i) => {
+      ch.x = (minX + i * w) + w / 2;
+      layout(ch, depth + 1, minX + i * w, minX + (i + 1) * w);
+    });
+  }
+  layout(tree, 0, 40, W_layout - 40);
+
+  // Expand all nodes by default to show full tree
+  function expandAll(node) {
+    if (node.children?.length) {
+      treeState.expandedNodes.add(node.name);
+      node.children.forEach(expandAll);
+    }
+  }
+  expandAll(tree);
+
+  function getColor(c) {
+    if (!c) return '#00ffe0';
+    if (c.startsWith('#')) return c;
+    if (c.startsWith('rgb')) return '#00ffe0';
+    return c;
+  }
+
+  function drawNode(node){
+    if (typeof node.x !== 'number' || typeof node.y !== 'number' || !isFinite(node.x) || !isFinite(node.y)) {
+      return;
+    }
+    
+    const nodeColor = getColor(node.color);
+    const isHighlighted = treeState.searchQuery && node.name.toLowerCase().includes(treeState.searchQuery.toLowerCase());
+    
+    // Draw connections to children if expanded
+    if(node.children?.length && treeState.expandedNodes.has(node.name)){
+      node.children.forEach(ch=>{
+        if (typeof ch.x === 'number' && typeof ch.y === 'number' && isFinite(ch.x) && isFinite(ch.y)) {
+          ctx.beginPath();
+          ctx.moveTo(node.x,node.y+18);
+          ctx.bezierCurveTo(node.x,node.y+55,ch.x,ch.y-55,ch.x,ch.y-18);
+          ctx.strokeStyle = nodeColor;
+          ctx.lineWidth = isHighlighted ? 3 : 1.5;
+          ctx.stroke();
+        }
+        drawNode(ch);
+      });
+    }
+    
+    // Draw expand/collapse button if has children
+    if(node.children?.length){
+      const btnX = node.x + 30;
+      const btnY = node.y;
+      ctx.beginPath();
+      ctx.arc(btnX, btnY, 10, 0, Math.PI*2);
+      ctx.fillStyle = '#1a2540';
+      ctx.fill();
+      ctx.strokeStyle = '#00ffe0';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = '#00ffe0';
+      ctx.font = '10px JetBrains Mono';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(treeState.expandedNodes.has(node.name) ? '−' : '+', btnX, btnY);
+    }
+    
+    // Draw glow
+    const glow=ctx.createRadialGradient(node.x,node.y,0,node.x,node.y,30);
+    glow.addColorStop(0,isHighlighted ? '#ff3f5e66' : nodeColor + '33');
+    glow.addColorStop(1,'transparent');
+    ctx.beginPath();ctx.arc(node.x,node.y,30,0,Math.PI*2);
+    ctx.fillStyle=glow;ctx.fill();
+    
+    // Draw circle
+    ctx.beginPath();ctx.arc(node.x,node.y,18,0,Math.PI*2);
+    ctx.fillStyle=nodeColor + '1a';ctx.fill();
+    ctx.strokeStyle=isHighlighted ? '#ff3f5e' : nodeColor;
+    ctx.lineWidth = isHighlighted ? 3 : 1.5;ctx.stroke();
+    
+    // Draw text
+    const lines=node.name.split('\n');
+    ctx.fillStyle=isHighlighted ? '#ff3f5e' : nodeColor;
+    ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.font='bold 9px JetBrains Mono,monospace';
+    lines.forEach((l,i)=>ctx.fillText(l,node.x,node.y+22+i*13));
+  }
+  
+  drawNode(tree);
+  ctx.restore();
+  
+  // Draw minimap
+  const mmW = 120, mmH = 75;
+  const mmX = canvas.width / dpr - mmW - 10, mmY = 10;
+  
+  ctx.fillStyle = 'rgba(10,13,20,0.8)';
+  ctx.fillRect(mmX, mmY, mmW, mmH);
+  ctx.strokeStyle = '#00ffe033';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(mmX, mmY, mmW, mmH);
+  
+  const scaleX = mmW / canvasW;
+  const scaleY = mmH / canvasH;
+  
+  function drawMinimapNode(node){
+    if(!node || typeof node.x !== 'number') return;
+    ctx.fillStyle = node.color || '#00ffe0';
+    ctx.fillRect(mmX + node.x * scaleX - 3, mmY + node.y * scaleY - 3, 6, 6);
+    if(node.children && treeState.expandedNodes.has(node.name)){
+      node.children.forEach(drawMinimapNode);
+    }
+  }
+  drawMinimapNode(tree);
+  
+  // Viewport indicator
+  const vpX = mmX + (-treeState.offsetX / treeState.scale) * scaleX;
+  const vpY = mmY + (-treeState.offsetY / treeState.scale) * scaleY;
+  const vpW = (canvasW / treeState.scale) * scaleX;
+  const vpH = (canvasH / treeState.scale) * scaleY;
+  ctx.strokeStyle = '#00ffe0';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(vpX, vpY, vpW, vpH);
+  
+  // Tooltip
+  const tip=document.getElementById('treeTooltip');
+  canvas.onmousemove = function(e){
+    const rect=canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left - treeState.offsetX) / treeState.scale;
+    const my = (e.clientY - rect.top - treeState.offsetY) / treeState.scale;
+    let found = false;
+    function check(node){
+      if(Math.hypot(mx-node.x,my-node.y)<20){
+        tip.style.display='block';
+        tip.style.left=(e.clientX - rect.left + 16)+'px';tip.style.top=(e.clientY - rect.top)+'px';
+        document.getElementById('ttName').textContent=node.name.replace('\n',' ');
+        document.getElementById('ttDesc').textContent=node.color==='#ff3f5e'?'عملية مشبوهة':node.color==='#9b6dff'?'اتصال C2':'عملية نظام';
+        found=true;
+      }
+      node.children?.forEach(check);
+    }
+    check(tree);
+    if(!found) tip.style.display='none';
+  };
+  
+  canvas.onclick = function(e){
+    const rect=canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left - treeState.offsetX) / treeState.scale;
+    const my = (e.clientY - rect.top - treeState.offsetY) / treeState.scale;
+    function checkClick(node){
+      if(node.children?.length){
+        const btnX = node.x + 30;
+        if(Math.hypot(mx-btnX,my-node.y)<10){
+          if(treeState.expandedNodes.has(node.name)){
+            treeState.expandedNodes.delete(node.name);
+          }else{
+            treeState.expandedNodes.add(node.name);
+          }
+          drawTree();
+          return true;
+        }
+      }
+      for(let ch of (node.children||[])){
+        if(checkClick(ch)) return true;
+      }
+      return false;
+    }
+    checkClick(tree);
+  };
+  
+  // Pan
+  canvas.onmousedown = function(e){
+    treeState.isDragging = true;
+    treeState.lastMouseX = e.clientX;
+    treeState.lastMouseY = e.clientY;
+    canvas.style.cursor = 'grabbing';
+  };
+  
+  canvas.onmouseup = function(){
+    treeState.isDragging = false;
+    canvas.style.cursor = 'grab';
+  };
+  
+  canvas.onmousemove = function(e){
+    if(treeState.isDragging){
+      treeState.offsetX += e.clientX - treeState.lastMouseX;
+      treeState.offsetY += e.clientY - treeState.lastMouseY;
+      treeState.lastMouseX = e.clientX;
+      treeState.lastMouseY = e.clientY;
+      drawTree();
+    }
+  };
+  
+  // Zoom
+  canvas.onwheel = function(e){
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? 0.9 : 1.1;
+    treeState.scale = Math.max(0.3, Math.min(3, treeState.scale * delta));
+    drawTree();
+  };
+  
+  canvas.style.cursor = 'grab';
+}
+
+/* ═══════════════════════════════════════
+   STATS VIEW
+═══════════════════════════════════════ */
+function buildStats(){
+  /* MITRE bar */
+  const mitreEl=document.getElementById('mitreChart');
+  // Use dynamic stats
+  const techniques = DATA.stats ? DATA.stats.mitre : [];
+  
+  mitreEl.innerHTML=techniques.map(t=>`
+    <div class="bar-row">
+      <div class="bar-row-label">${t.name}</div>
+      <div class="bar-track"><div class="bar-fill" data-w="${t.val}" style="background:${t.color};width:0"></div></div>
+      <div class="bar-val">${t.val}%</div>
+    </div>`).join('');
+
+  /* Severity bar */
+  const sevEl=document.getElementById('sevChart');
+  const sevs = DATA.stats ? DATA.stats.severity : [];
+  
+  sevEl.innerHTML=sevs.map(s=>`
+    <div class="bar-row">
+      <div class="bar-row-label">${s.name}</div>
+      <div class="bar-track"><div class="bar-fill" data-w="${s.val}" style="background:${s.color};width:0"></div></div>
+      <div class="bar-val">${s.val}%</div>
+    </div>`).join('');
+
+  /* Pie canvas */
+  const pie=document.getElementById('pieCanvas');
+  const pc=pie.getContext('2d');
+  // Clear previous drawing
+  pc.clearRect(0, 0, pie.width, pie.height);
+  
+  const cx=130,cy=130,rad=100;
+  
+  const conf = DATA.stats ? DATA.stats.conf_confirmed : 0;
+  const prob = DATA.stats ? DATA.stats.conf_probable : 0;
+  const maxScore = DATA.stats ? DATA.stats.max_score : 0;
+
+  const slices=[
+    {label:'مؤكد',pct:conf/100,color:'#ff3f5e'},
+    {label:'محتمل',pct:prob/100,color:'#9b6dff'},
+  ];
+  let startAngle=-Math.PI/2;
+  slices.forEach(s=>{
+    const end=startAngle+s.pct*Math.PI*2;
+    /* glow */
+    const g=pc.createRadialGradient(cx,cy,0,cx,cy,rad);
+    g.addColorStop(0,s.color+'55');g.addColorStop(1,s.color+'00');
+    pc.beginPath();pc.moveTo(cx,cy);
+    pc.arc(cx,cy,rad,startAngle,end);
+    pc.fillStyle=s.color+'cc';pc.fill();
+    pc.strokeStyle='rgba(10,13,20,0.6)';pc.lineWidth=3;pc.stroke();
+    /* label */
+    const mid=(startAngle+end)/2;
+    const lx=cx+Math.cos(mid)*(rad*0.65),ly=cy+Math.sin(mid)*(rad*0.65);
+    pc.fillStyle='#fff';pc.font='bold 13px Noto Kufi Arabic';pc.textAlign='center';pc.textBaseline='middle';
+    pc.fillText(Math.round(s.pct*100)+'%',lx,ly);
+    startAngle=end;
+  });
+  /* center */
+  pc.beginPath();pc.arc(cx,cy,40,0,Math.PI*2);
+  pc.fillStyle='#0a0d14';pc.fill();
+  pc.fillStyle='var(--neon)';pc.font='bold 12px JetBrains Mono';pc.textAlign='center';pc.textBaseline='middle';
+  pc.fillStyle='#00ffe0';pc.fillText(conf+'%',cx,cy-8);
+  pc.fillStyle='rgba(255,255,255,0.4)';pc.font='9px Noto Kufi Arabic';
+  pc.fillText('مؤكد',cx,cy+8);
+
+  /* Update top cards in stats view */
+  const confCards = document.querySelectorAll('.conf-card');
+  if(confCards.length >= 3) {
+     // Card 1: Confirmed
+     confCards[0].querySelector('.conf-card-num').textContent = conf + '%';
+     confCards[0].querySelector('.conf-card-bar').style.width = conf + '%';
+     // Card 2: Probable
+     confCards[1].querySelector('.conf-card-num').textContent = prob + '%';
+     confCards[1].querySelector('.conf-card-bar').style.width = prob + '%';
+     // Card 3: Max Score
+     confCards[2].querySelector('.conf-card-num').textContent = maxScore.toFixed(1);
+     confCards[2].querySelector('.conf-card-bar').style.width = (maxScore*10) + '%';
+  }
+}
+
+/* Animate bars */
+function animateBars(){
+  document.querySelectorAll('.bar-fill').forEach(el=>{
+    setTimeout(()=>{el.style.width=el.dataset.w+'%'},100);
+  });
+}
+
+/* ═══════════════════════════════════════
+   VIEW SWITCH
+═══════════════════════════════════════ */
+let graphDrawn=false,treeDrawn=false,statsBuilt=false,eventsBuilt=false;
+function switchView(btn){
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const target=document.getElementById(btn.dataset.view);
+  target.classList.add('active');
+  
+  if(btn.dataset.view==='graphView'){
+    if(!graphDrawn){graphDrawn=true;setTimeout(drawGraph,100);}
+  }
+  if(btn.dataset.view==='treeView'){
+    setTimeout(drawTree,100);
+  }
+  if(btn.dataset.view==='statsView'){
+    if(!statsBuilt){statsBuilt=true;setTimeout(function(){buildStats();animateBars();},100);}
+  }
+  if(btn.dataset.view==='eventsView'){
+    if(!eventsBuilt){eventsBuilt=true;setTimeout(buildEventsTimeline,100);}
+  }
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+
+/**
+ * Renders the full UI from a CorrelationResult object (output of engine.py).
+ * @param {Object} correlationResult - The JSON from /analyze or /analyzer/result
+ */
+function renderResult(correlationResult) {
+  DATA = correlationResult;
+
+  // Update hero title & threat level badge from verdict
+  const verdictColor = DATA.verdict?.color || '#ff3f5e';
+  document.querySelector('.hero-title').innerHTML = 'سلسلة هجوم<br>مكتشفة';
+
+  const threatEl = document.querySelector('.hero-threat-level');
+  if(threatEl){
+    const sevLabel = DATA.score >= 8 ? 'حرج' : DATA.score >= 5 ? 'عالي' : 'متوسط';
+    threatEl.style.background = verdictColor + '18';
+    threatEl.style.borderColor = verdictColor + '44';
+    threatEl.style.color = verdictColor;
+    threatEl.querySelector('.hero-threat-dot').style.background = verdictColor;
+    threatEl.querySelector('.hero-threat-dot').style.boxShadow = `0 0 10px ${verdictColor}`;
+    threatEl.lastChild.textContent = ` مستوى الخطر: ${sevLabel}`;
+  }
+
+  animateMainRing();
+  buildSimple();
+  buildTimeline();
+  
+  // Draw tree immediately on first load
+  setTimeout(function(){ drawTree(); }, 100);
+
+  // Reset lazy-draw flags so views rebuild with new data if user switches
+  graphDrawn = false;
+  treeDrawn  = false;
+  statsBuilt = false;
+  eventsBuilt= false;
+}
+
+/**
+ * Called when we have a rawDump (output of analyzer) — POSTs to /analyze
+ * and gets back a CorrelationResult.
+ */
+async function loadAnalysisResult(rawDump) {
+  document.querySelector('.hero-title').textContent = 'جاري تحليل الربط...';
+  document.body.style.cursor = 'wait';
+
+  try {
+    const response = await fetch('/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(rawDump)
+    });
+    if (!response.ok) throw new Error(`فشل التحليل — الحالة: ${response.status}`);
+    const result = await response.json();
+    renderResult(result);
+  } catch (e) {
+    console.error('loadAnalysisResult error:', e);
+    document.querySelector('.hero-title').textContent = 'فشل تحليل الربط';
+    document.querySelector('.hero-sub').textContent = e.message;
+  } finally {
+    document.body.style.cursor = 'default';
+  }
+}
+
+async function initializePage() {
+  const urlParams  = new URLSearchParams(window.location.search);
+  const analysisId = urlParams.get('analysis_id');
+
+  if (!analysisId) return;
+
+  document.querySelector('.hero-title').textContent = 'جاري تحميل البيانات...';
+  document.body.style.cursor = 'wait';
+
+  try {
+    const res = await fetch(`/analyzer/result/${analysisId}`);
+    if (!res.ok) throw new Error(`فشل تحميل البيانات — الحالة: ${res.status}`);
+    const json = await res.json();
+
+    const rawDump = {
+      'processes': json.processes || [],
+      'network_connections': json.network_connections || [],
+      'handles': json.handles || [],
+      'suspicious_strings': json.suspicious_strings || [],
+      'handle_indicators': json.handle_indicators || [],
+      'credential_indicators': json.credential_indicators || [],
+      'rootkit_indicators': json.rootkit_indicators || [],
+      'injection_indicators': json.injection_indicators || [],
+      'ransomware_indicators': json.ransomware_indicators || [],
+      'c2_indicators': json.c2_indicators || [],
+      'persistence_indicators': json.persistence_indicators || [],
+      'powershell_threats': json.powershell_threats || [],
+      'defense_evasion_indicators': json.defense_evasion_indicators || [],
+      'lateral_movement_indicators': json.lateral_movement_indicators || [],
+      'privilege_escalation_indicators': json.privilege_escalation_indicators || [],
+      'exfiltration_indicators': json.exfiltration_indicators || [],
+    };
+
+    const corrRes = await fetch('/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(rawDump)
+    });
+    if (!corrRes.ok) throw new Error(`فشل تحليل الربط — الحالة: ${corrRes.status}`);
+    const correlationResult = await corrRes.json();
+
+    renderResult(correlationResult);
+  } catch (e) {
+    console.error('initializePage error:', e);
+    document.querySelector('.hero-title').textContent = 'فشل التحميل';
+    document.querySelector('.hero-sub').textContent = e.message;
+  } finally {
+    document.body.style.cursor = 'default';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initializePage);
+</script>
+</body>
+</html>

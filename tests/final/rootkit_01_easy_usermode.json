@@ -1,0 +1,236 @@
+{
+  "source_file": "rootkit_easy_usermode.mem",
+  "metadata": {
+    "image_date": "2024-07-01 13:00:00",
+    "suggested_profile": "Win10x64_19041"
+  },
+  "processes": [
+    { "pid": 4,    "ppid": 0,   "name": "System",      "create_time": "2024-07-01 08:00:01" },
+    { "pid": 368,  "ppid": 4,   "name": "smss.exe",    "path": "C:\\Windows\\System32\\smss.exe",    "create_time": "2024-07-01 08:00:03" },
+    { "pid": 512,  "ppid": 368, "name": "csrss.exe",   "path": "C:\\Windows\\System32\\csrss.exe",   "create_time": "2024-07-01 08:00:05" },
+    { "pid": 580,  "ppid": 368, "name": "wininit.exe", "path": "C:\\Windows\\System32\\wininit.exe", "create_time": "2024-07-01 08:00:05" },
+    { "pid": 660,  "ppid": 580, "name": "services.exe","path": "C:\\Windows\\System32\\services.exe","create_time": "2024-07-01 08:00:06" },
+    { "pid": 668,  "ppid": 580, "name": "lsass.exe",   "path": "C:\\Windows\\System32\\lsass.exe",   "create_time": "2024-07-01 08:00:06" },
+    { "pid": 776,  "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p",  "create_time": "2024-07-01 08:00:08" },
+    { "pid": 860,  "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p",     "create_time": "2024-07-01 08:00:09" },
+    { "pid": 1020, "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k LocalService -p","create_time": "2024-07-01 08:00:10" },
+    { "pid": 1200, "ppid": 660, "name": "spoolsv.exe", "path": "C:\\Windows\\System32\\spoolsv.exe", "create_time": "2024-07-01 08:01:00" },
+    { "pid": 1640, "ppid": 776, "name": "explorer.exe","path": "C:\\Windows\\explorer.exe", "command_line": "C:\\Windows\\Explorer.EXE", "create_time": "2024-07-01 08:03:00" },
+    { "pid": 2100, "ppid": 1640,"name": "chrome.exe",  "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "create_time": "2024-07-01 08:20:00" },
+    { "pid": 2400, "ppid": 1640,"name": "notepad.exe", "path": "C:\\Windows\\System32\\notepad.exe", "create_time": "2024-07-01 09:00:00" },
+    {
+      "pid": 3100, "ppid": 660, "name": "rootkit_svc.exe",
+      "path": "C:\\Windows\\System32\\drivers\\rootkit_svc.exe",
+      "command_line": "rootkit_svc.exe --install --hide",
+      "create_time": "2024-07-01 08:01:05"
+    },
+    {
+      "pid": 3200, "ppid": 3100, "name": "cmd.exe",
+      "path": "C:\\Windows\\System32\\cmd.exe",
+      "command_line": "cmd.exe /c sc create RootkitDrv type= kernel binPath= C:\\Windows\\System32\\drivers\\evil_rk.sys start= boot",
+      "create_time": "2024-07-01 08:01:10"
+    }
+  ],
+  "psscan_results": [
+    { "pid": 4,    "name": "System",          "offset": "0x80000000" },
+    { "pid": 660,  "name": "services.exe",    "offset": "0x81000000" },
+    { "pid": 1640, "name": "explorer.exe",    "offset": "0x82000000" },
+    { "pid": 3100, "name": "rootkit_svc.exe", "offset": "0x83000000" },
+    {
+      "pid": 3300, "ppid": 3100, "name": "hidden_agent.exe", "offset": "0x84CCCCCC",
+      "create_time": "2024-07-01 08:01:30"
+    }
+  ],
+  "network_connections": [
+    {
+      "pid": 2100, "process_name": "chrome.exe",
+      "local_address": "192.168.1.90", "local_port": 52000,
+      "remote_address": "142.250.80.46", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 860, "process_name": "svchost.exe",
+      "local_address": "192.168.1.90", "local_port": 49300,
+      "remote_address": "20.190.128.100", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 3300, "process_name": "hidden_agent.exe",
+      "local_address": "192.168.1.90", "local_port": 55800,
+      "remote_address": "91.219.29.188", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    }
+  ],
+  "dns_cache": [
+    { "name": "rk-control.xyz",     "record_type": 1, "data": "91.219.29.188",  "ttl": 60   },
+    { "name": "www.google.com",     "record_type": 1, "data": "142.250.80.46",  "ttl": 3600 },
+    { "name": "update.microsoft.com","record_type": 1, "data": "20.190.128.100","ttl": 3600 }
+  ],
+  "handles": [
+    { "pid": 3100, "type": "File",   "name": "C:\\Windows\\System32\\drivers\\evil_rk.sys" },
+    { "pid": 3100, "type": "Mutant", "name": "\\BaseNamedObjects\\Global\\RootkitMutex_F1E2D3" },
+    { "pid": 2400, "type": "File",   "name": "C:\\Users\\User\\Documents\\notes.txt" },
+    { "pid": 1640, "type": "Key",    "name": "HKCU\\Software\\Microsoft\\Windows\\Shell\\Bags" }
+  ],
+  "vad_regions": [
+    {
+      "pid": 3100, "process_name": "rootkit_svc.exe",
+      "start": "0x00400000", "end": "0x0044FFFF",
+      "tag": "VadS", "protection": "PAGE_EXECUTE_READWRITE",
+      "private_memory": true, "mapped_file": "", "entropy": 7.45
+    },
+    {
+      "pid": 1640, "process_name": "explorer.exe",
+      "start": "0x00700000", "end": "0x008FFFFF",
+      "tag": "Vad", "protection": "PAGE_EXECUTE_READ",
+      "private_memory": false, "mapped_file": "C:\\Windows\\explorer.exe", "entropy": 5.10
+    }
+  ],
+  "suspicious_strings": [
+    { "pid": 3100, "process_name": "rootkit_svc.exe", "value": "ZwQuerySystemInformation hook installed" },
+    { "pid": 3100, "process_name": "rootkit_svc.exe", "value": "NtQueryDirectoryFile hook installed" },
+    { "pid": 3100, "process_name": "rootkit_svc.exe", "value": "Hiding PID: 3300 from process list" },
+    { "pid": 3100, "process_name": "rootkit_svc.exe", "value": "evil_rk.sys loaded successfully" },
+    { "pid": 3300, "process_name": "hidden_agent.exe","value": "91.219.29.188:443 connected" }
+  ],
+  "crypto_materials": [],
+  "modscan": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll"      },
+    { "name": "evil_rk.sys",  "base": "0xFFFFF880BBBBBBBB", "size": 45056,   "path": "C:\\Windows\\System32\\drivers\\evil_rk.sys" }
+  ],
+  "modules": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll"      }
+  ],
+  "ssdt_entries": [
+    { "index": 1,  "service": "NtOpenProcess",            "address": "0xFFFFF80012345678", "module": "ntoskrnl.exe" },
+    { "index": 5,  "service": "NtCreateFile",             "address": "0xFFFFF80012399000", "module": "ntoskrnl.exe" },
+    { "index": 23, "service": "NtQuerySystemInformation", "address": "0xFFFFF880BBBBCC00", "module": "evil_rk.sys"  },
+    { "index": 55, "service": "NtQueryDirectoryFile",     "address": "0xFFFFF880BBBBDD00", "module": "evil_rk.sys"  },
+    { "index": 62, "service": "NtEnumerateValueKey",      "address": "0xFFFFF880BBBBEE00", "module": "evil_rk.sys"  }
+  ],
+  "services": [
+    { "name": "DcomLaunch", "display_name": "DCOM Server Process Launcher", "state": "Running", "binary_path": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p", "start_type": "Auto"  },
+    { "name": "Spooler",    "display_name": "Print Spooler",                 "state": "Running", "binary_path": "C:\\Windows\\System32\\spoolsv.exe",                  "start_type": "Auto"  },
+    {
+      "name": "RootkitDrv",
+      "display_name": "Windows Kernel Helper Driver",
+      "state": "Running",
+      "binary_path": "C:\\Windows\\System32\\drivers\\evil_rk.sys",
+      "start_type": "Boot"
+    }
+  ],
+  "registry_keys": [
+    {
+      "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\RootkitDrv",
+      "value_name": "ImagePath",
+      "value_data": "C:\\Windows\\System32\\drivers\\evil_rk.sys"
+    },
+    {
+      "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\RootkitDrv",
+      "value_name": "Type",
+      "value_data": "0x00000001"
+    },
+    {
+      "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RecentDocs",
+      "value_name": "notes.txt",
+      "value_data": "notes.txt"
+    }
+  ],
+  "scheduled_tasks": [
+    {
+      "task_name": "GoogleUpdateTaskMachineCore",
+      "path": "\\",
+      "state": "Ready",
+      "command": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe /c"
+    }
+  ],
+  "wmi_subscriptions": [],
+  "filescan": [
+    { "offset": "0x1000", "name": "\\Device\\HarddiskVolume3\\Windows\\System32\\drivers\\evil_rk.sys",  "type": "File" },
+    { "offset": "0x2000", "name": "\\Device\\HarddiskVolume3\\Windows\\System32\\drivers\\rootkit_svc.exe","type": "File"},
+    { "offset": "0x3000", "name": "\\Device\\HarddiskVolume3\\Windows\\System32\\notepad.exe",            "type": "File" }
+  ],
+  "yarascan": [
+    { "rule": "Rootkit_SSDT_Hook",        "component": "Kernel", "offset": "0xFFFFF880BBBBCC00", "data": "SSDT hook on NtQuerySystemInformation" },
+    { "rule": "Rootkit_Driver_Generic",   "component": "Kernel", "offset": "0xFFFFF880BBBBBBBB", "data": "Unknown driver with hooks detected"    },
+    { "rule": "HiddenProcess_DKOM",       "component": "Memory", "offset": "0x84CCCCCC",          "data": "Process in psscan not in pslist"       }
+  ],
+  "mbrscan": [
+    { "offset": "0x0", "signature": "Windows Boot Manager (valid)", "stage": "Stage 1" }
+  ],
+  "dlls": [
+    { "pid": 3100, "dll_name": "ntdll.dll",   "path": "C:\\Windows\\System32\\ntdll.dll"   },
+    { "pid": 3100, "dll_name": "advapi32.dll", "path": "C:\\Windows\\System32\\advapi32.dll"},
+    { "pid": 1640, "dll_name": "ntdll.dll",   "path": "C:\\Windows\\System32\\ntdll.dll"   },
+    { "pid": 1640, "dll_name": "shell32.dll",  "path": "C:\\Windows\\System32\\shell32.dll" }
+  ],
+  "mft": [
+    { "offset": "0x1000", "record": 10010, "path": "C:\\Windows\\System32\\drivers\\evil_rk.sys",   "created": "2024-07-01 08:01:00", "link": 1 },
+    { "offset": "0x2000", "record": 10011, "path": "C:\\Windows\\System32\\drivers\\rootkit_svc.exe","created": "2024-07-01 08:01:00", "link": 1 }
+  ],
+  "idt": [
+    { "index": 14, "address": "0xFFFFF80004000000", "module": "ntoskrnl.exe", "section": ".text" },
+    { "index": 33, "address": "0xFFFFF80004100000", "module": "ntoskrnl.exe", "section": ".text" }
+  ],
+  "gdt": [
+    { "selector": "0x10", "base": "0x00000000", "limit": "0xFFFFFFFF", "type": "Code" },
+    { "selector": "0x18", "base": "0x00000000", "limit": "0xFFFFFFFF", "type": "Data" }
+  ],
+  "shimcache": [
+    { "path": "C:\\Windows\\System32\\drivers\\rootkit_svc.exe", "modified": "2024-07-01 08:01:00", "size": 98304 },
+    { "path": "C:\\Windows\\System32\\cmd.exe",                  "modified": "2022-01-10 08:00:00", "size": 282112}
+  ],
+  "userassist": [
+    { "path": "C:\\Windows\\System32\\drivers\\rootkit_svc.exe", "count": 1,  "last_run": "2024-07-01 08:01:05" },
+    { "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "count": 22, "last_run": "2024-07-01 08:20:00" }
+  ],
+  "callbacks": [
+    { "type": "PsSetCreateProcessNotifyRoutine", "callback": "0xFFFFF80012C10000", "module": "ntoskrnl.exe" },
+    { "type": "PsSetCreateProcessNotifyRoutine", "callback": "0xFFFFF880BBBB1000", "module": "evil_rk.sys"  },
+    { "type": "PsSetLoadImageNotifyRoutine",     "callback": "0xFFFFF880BBBB2000", "module": "evil_rk.sys"  },
+    { "type": "ObRegisterCallbacks",             "callback": "0xFFFFF880BBBB3000", "module": "evil_rk.sys"  }
+  ],
+  "drivers": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll"      },
+    { "name": "evil_rk.sys",  "base": "0xFFFFF880BBBBBBBB", "size": 45056,   "path": "C:\\Windows\\System32\\drivers\\evil_rk.sys" }
+  ],
+  "timers": [
+    { "offset": "0x100", "timer": "0xFFFFF80000000001", "module": "ntoskrnl.exe",  "due_time": "5000",  "period": 0    },
+    { "offset": "0x200", "timer": "0xFFFFF880BBBBF000", "module": "evil_rk.sys",   "due_time": "30000", "period": 30000}
+  ],
+  "arp_cache": [
+    { "ip_address": "192.168.1.1",  "mac_address": "C8:7F:54:AA:BB:01", "type": "Dynamic", "interface": "Ethernet0" },
+    { "ip_address": "192.168.1.90", "mac_address": "00:0C:29:D3:E4:F5", "type": "Static",  "interface": "Ethernet0" }
+  ],
+  "environment_variables": [
+    { "key": "PATH",     "value": "C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem" },
+    { "key": "TEMP",     "value": "C:\\Users\\User\\AppData\\Local\\Temp" },
+    { "key": "USERNAME", "value": "User" }
+  ],
+  "entropy_regions": [
+    {
+      "pid": 3100, "process_name": "rootkit_svc.exe",
+      "base_address": "0x00400000", "entropy": 7.45,
+      "protection": "PAGE_EXECUTE_READWRITE"
+    },
+    {
+      "pid": 1640, "process_name": "explorer.exe",
+      "base_address": "0x00700000", "entropy": 4.95,
+      "protection": "PAGE_EXECUTE_READ"
+    }
+  ],
+  "threads": [
+    { "pid": 3100, "tid": 3101, "process_name": "rootkit_svc.exe",  "start_address": "0x00401000", "priority": 9, "state": "Running" },
+    { "pid": 3300, "tid": 3301, "process_name": "hidden_agent.exe", "start_address": "0x00501000", "priority": 8, "state": "Running" },
+    { "pid": 1640, "tid": 1641, "process_name": "explorer.exe",     "start_address": "0x00701000", "priority": 6, "state": "Waiting" }
+  ],
+  "process_privileges": [
+    { "privilege": "SeLoadDriverPrivilege",   "description": "Load and unload device drivers", "state": "Enabled"  },
+    { "privilege": "SeDebugPrivilege",        "description": "Debug programs",                 "state": "Enabled"  },
+    { "privilege": "SeShutdownPrivilege",     "description": "Shut down the system",           "state": "Disabled" },
+    { "privilege": "SeChangeNotifyPrivilege", "description": "Bypass traverse checking",       "state": "Enabled"  }
+  ]
+}

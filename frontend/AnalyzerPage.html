@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dodo Analyzer — التحليل</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600;700&family=Noto+Kufi+Arabic:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- ══ dodo Theme System ══ -->
+<link id="theme-link" rel="stylesheet" href="/static/theme-dark.css">
+<link rel="stylesheet" href="/static/shared.css">
+
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        kufi: ['Noto Kufi Arabic','sans-serif'],
+        mono: ['IBM Plex Mono','monospace'],
+      },
+      colors: {
+        fg:     '#00ff88',
+        'fg-dim':'#00c96a',
+        ice:    '#7af0ff',
+        amber:  '#ffb020',
+        danger: '#ff3b3b',
+        bg0:    '#060809',
+        bg1:    '#090c0f',
+        bg2:    '#0d1117',
+        bg3:    '#131920',
+        bg4:    '#1a2230',
+        t0:     '#e4ede5',
+        t1:     '#8a9e8c',
+        t2:     '#3f5241',
+      },
+      animation: {
+        'blink':  'blink 2s ease infinite',
+        'px':     'px 3.5s ease infinite',
+        'px2':    'px 3.5s ease 0.7s infinite',
+        'px3':    'px 3.5s ease 1.4s infinite',
+        'px4':    'px 3.5s ease 2.1s infinite',
+        'rise0':  'rise 0.7s ease both',
+        'rise1':  'rise 0.7s ease 0.08s both',
+        'rise2':  'rise 0.7s ease 0.16s both',
+        'rise3':  'rise 0.7s ease 0.24s both',
+        'pulse-bar': 'pulse-bar 2s ease infinite',
+        'vscan':  'vscan 6s linear infinite',
+        'fadein': 'fadein 0.4s ease both',
+      },
+      keyframes: {
+        blink:       {'0%,100%':{opacity:'1'},'50%':{opacity:'0.15'}},
+        px:          {'0%,75%,100%':{background:'#131920'},'40%':{background:'#00ff88',boxShadow:'0 0 5px #00ff88'}},
+        rise:        {from:{opacity:'0',transform:'translateY(18px)'},to:{opacity:'1',transform:'translateY(0)'}},
+        'pulse-bar': {'0%,100%':{opacity:'.8'},'50%':{opacity:'1'}},
+        vscan:       {'0%':{transform:'scaleY(0.3) translateY(-200%)'},'100%':{transform:'scaleY(0.3) translateY(400%)'}},
+        fadein:      {from:{opacity:'0'},to:{opacity:'1'}},
+      }
+    }
+  }
+}
+</script>
+
+
+</head>
+<body class="bg-bg0 text-t0 overflow-x-hidden">
+<div class="flex min-h-screen">
+
+<!-- ═══════════════════════
+     SIDEBAR
+═══════════════════════ -->
+<aside class="sidebar-vscan w-60 bg-bg1 border-l border-white/[0.06] fixed top-0 right-0 h-screen flex flex-col z-50">
+
+  <!-- Logo -->
+  <div class="flex items-center gap-3 px-5 py-6 border-b border-white/[0.06]">
+    <div class="logo-px grid grid-cols-4 gap-0.5 w-9 h-9 flex-shrink-0">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div>
+      <div class="font-mono font-bold text-[0.9rem] text-t0 tracking-wide">dodo Security</div>
+      <div class="font-mono text-[0.52rem] text-fg opacity-60 tracking-widest mt-1">FORENSICS SUITE</div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+    <div class="font-mono text-[0.54rem] text-t2 tracking-widest uppercase px-2 pb-1.5 pt-1">main</div>
+    <a href="/home" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-white/[0.03] hover:text-t0 hover:border-white/[0.06] transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0"><i class="fa-solid fa-house"></i></div>
+      الرئيسية
+    </a>
+
+    <div class="font-mono text-[0.54rem] text-t2 tracking-widest uppercase px-2 pb-1.5 pt-3">analysis</div>
+    <a href="/analyzer" class="nav-active relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[0.85rem] font-medium transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-fg/10 text-fg flex-shrink-0"><i class="fa-solid fa-magnifying-glass"></i></div>
+      التحليل (Analyzer)
+    </a>
+    <a href="/acquisition" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-white/[0.03] hover:text-t0 hover:border-white/[0.06] transition-all">
+      <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0"><i class="fa-solid fa-download"></i></div>
+      الالتقاط (Acquisition)
+    </a>
+        <div class="font-mono text-[0.54rem] tracking-widest uppercase px-2 pb-1.5 pt-3" style="color:var(--t2)">learn</div>
+
+<a href="/learn" class="relative flex items-center gap-2.5 px-3 py-2.5 rounded-md text-t1 text-[0.85rem] font-medium border border-transparent hover:bg-fg-trace hover:text-t0 hover:border-white/[0.07] transition-all">
+  <div class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[0.75rem] bg-bg3 flex-shrink-0">
+    <i class="fa-solid fa-graduation-cap"></i>  <!-- تم تغيير الأيقونة من fa-download إلى fa-graduation-cap -->
+  </div>
+  أكاديمية الجنائيات
+</a>
+
+  </nav>
+
+  <!-- Footer -->
+  <div class="px-4 py-3.5 border-t border-white/[0.06]">
+    <div class="flex items-center gap-2 mb-2.5">
+      <div class="w-1.5 h-1.5 rounded-full bg-fg shadow-[0_0_6px_#00ff88] animate-blink flex-shrink-0"></div>
+      <div class="font-mono text-[0.6rem] text-t1">النظام يعمل <span class="block text-t2 text-[0.52rem] mt-0.5">System Online</span></div>
+    </div>
+    <div class="flex justify-between items-center">
+      <span class="font-mono text-[0.54rem] text-t2">dodo / main</span>
+      <span class="font-mono text-[0.52rem] px-2 py-0.5 rounded-sm bg-fg/[0.07] border border-fg/[0.15] text-fg">v2026</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════
+     MAIN
+═══════════════════════ -->
+<main class="flex-1 mr-60 min-h-screen flex flex-col bg-bg0">
+
+  <!-- page header bar -->
+  <div class="sticky top-0 z-40 bg-bg0/90 backdrop-blur-md border-b border-white/[0.05] px-8 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-fg/10 flex items-center justify-center text-fg text-sm">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <div>
+        <div class="font-kufi font-bold text-[1.05rem]">dodo <span class="grad-text">Analyzer</span></div>
+        <div class="font-mono text-t2 text-[0.55rem] tracking-widest">// memory_analysis.module</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="w-1.5 h-1.5 rounded-full bg-fg animate-blink shadow-[0_0_5px_#00ff88]"></div>
+      <span class="font-mono text-t2 text-[0.6rem]">READY</span>
+    </div>
+  </div>
+
+  <div class="flex-1 grid-bg p-8">
+    <div class="max-w-5xl mx-auto space-y-6">
+
+      <!-- ─── TABS ─── -->
+      <div class="animate-rise0 flex gap-2">
+        <button onclick="switchTab('json')" id="tab-json"
+          class="tab-active flex items-center gap-2 px-5 py-2.5 rounded-md font-mono text-[0.78rem] font-semibold border border-transparent transition-all">
+          <i class="fa-solid fa-file-code text-xs"></i> ملف JSON
+        </button>
+        <button onclick="switchTab('raw')" id="tab-raw"
+          class="flex items-center gap-2 px-5 py-2.5 rounded-md font-mono text-[0.78rem] font-semibold border border-white/[0.07] text-t1 bg-bg2 transition-all hover:border-ice/20 hover:text-ice">
+          <i class="fa-solid fa-brain text-xs"></i> ملف خام (RAW/DMP)
+        </button>
+      </div>
+
+      <!-- ─── JSON SECTION ─── -->
+      <div id="section-json" class="animate-rise1">
+        <div class="bg-bg1 border border-fg/[0.1] rounded-xl overflow-hidden">
+          <!-- card header -->
+          <div class="flex items-center gap-3 px-6 py-4 border-b border-white/[0.05]">
+            <div class="w-8 h-8 rounded-lg bg-fg/10 flex items-center justify-center text-fg text-sm">
+              <i class="fa-solid fa-file-code"></i>
+            </div>
+            <div>
+              <div class="font-kufi font-bold text-[0.95rem]">رفع ملف JSON للتحليل</div>
+              <div class="font-mono text-t2 text-[0.58rem] mt-0.5">// upload_json.analyze</div>
+            </div>
+          </div>
+          <div class="p-6 space-y-5">
+            <!-- name -->
+            <div>
+              <label class="block font-mono text-[0.65rem] text-fg opacity-70 tracking-widest uppercase mb-2">اسم الفحص</label>
+              <input type="text" id="json_analysis_name" class="f-input" placeholder="مثال: فحص يناير 2025">
+            </div>
+            <!-- file -->
+            <div>
+              <label class="block font-mono text-[0.65rem] text-fg opacity-70 tracking-widest uppercase mb-2">اختر ملف JSON</label>
+              <div class="dropzone" onclick="document.getElementById('json_file').click()" id="json-drop">
+                <input type="file" id="json_file" class="hidden" accept=".json" onchange="updateDropLabel('json-drop','json_file')">
+                <div class="text-fg/40 text-3xl mb-2"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <div class="text-t1 text-sm" id="json-drop-label">اسحب الملف هنا أو <span class="text-fg underline underline-offset-2 cursor-pointer">انقر للاختيار</span></div>
+                <div class="font-mono text-t2 text-[0.62rem] mt-1">يقبل: .json</div>
+              </div>
+            </div>
+            <button onclick="submitJson()"
+              class="w-full flex items-center justify-center gap-2 py-3 rounded-lg font-bold text-fg text-[0.9rem] bg-fg/10 border border-fg/[0.28] hover:bg-fg/20 hover:shadow-[0_0_20px_rgba(0,255,136,0.2)] transition-all">
+              <i class="fa-solid fa-play text-xs"></i> ابدأ التحليل
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── RAW SECTION ─── -->
+      <div id="section-raw" class="hidden animate-rise1">
+        <div class="bg-bg1 border border-ice/[0.1] rounded-xl overflow-hidden">
+          <div class="flex items-center gap-3 px-6 py-4 border-b border-white/[0.05]">
+            <div class="w-8 h-8 rounded-lg bg-ice/10 flex items-center justify-center text-ice text-sm">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <div>
+              <div class="font-kufi font-bold text-[0.95rem]">رفع ملف ذاكرة خام</div>
+              <div class="font-mono text-t2 text-[0.58rem] mt-0.5">// upload_raw.transform → analyze</div>
+            </div>
+          </div>
+          <div class="p-6 space-y-5">
+            <!-- info -->
+            <div class="flex items-start gap-3 bg-ice/[0.05] border border-ice/[0.15] rounded-lg px-4 py-3">
+              <i class="fa-solid fa-circle-info text-ice mt-0.5 flex-shrink-0 text-sm"></i>
+              <div class="font-mono text-t1 text-[0.72rem] leading-relaxed">
+                سيتم تحويل الملف تلقائياً إلى JSON ثم تحليله.
+                <br>الصيغ المقبولة: <span class="text-ice">.raw</span> &nbsp;<span class="text-ice">.mem</span> &nbsp;<span class="text-ice">.dmp</span>
+              </div>
+            </div>
+            <!-- name -->
+            <div>
+              <label class="block font-mono text-[0.65rem] text-ice opacity-70 tracking-widest uppercase mb-2">اسم الفحص</label>
+              <input type="text" id="raw_analysis_name" class="f-input" style="border-color:rgba(122,240,255,0.12);" placeholder="مثال: فحص ذاكرة مشبوهة">
+            </div>
+            <!-- file -->
+            <div>
+              <label class="block font-mono text-[0.65rem] text-ice opacity-70 tracking-widest uppercase mb-2">اختر ملف الذاكرة</label>
+              <div class="dropzone" style="border-color:rgba(122,240,255,0.2)" onclick="document.getElementById('raw_file').click()" id="raw-drop">
+                <input type="file" id="raw_file" class="hidden" accept=".raw,.mem,.dmp" onchange="updateDropLabel('raw-drop','raw_file')">
+                <div class="text-ice/40 text-3xl mb-2"><i class="fa-solid fa-memory"></i></div>
+                <div class="text-t1 text-sm" id="raw-drop-label">اسحب الملف هنا أو <span class="text-ice underline underline-offset-2 cursor-pointer">انقر للاختيار</span></div>
+                <div class="font-mono text-t2 text-[0.62rem] mt-1">يقبل: .raw .mem .dmp</div>
+              </div>
+            </div>
+            <button onclick="submitRaw()"
+              class="w-full flex items-center justify-center gap-2 py-3 rounded-lg font-bold text-ice text-[0.9rem] bg-ice/10 border border-ice/[0.28] hover:bg-ice/20 hover:shadow-[0_0_20px_rgba(122,240,255,0.2)] transition-all">
+              <i class="fa-solid fa-bolt text-xs"></i> ابدأ التحليل الخام
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── PROGRESS CARD ─── -->
+      <div id="analysis-progress-card" class="hidden animate-fadein">
+        <div class="bg-bg1 border border-fg/[0.12] rounded-xl overflow-hidden">
+          <!-- header -->
+          <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.05]">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-fg/10 flex items-center justify-center text-fg text-sm animate-pulse">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <div>
+                <div class="font-kufi font-bold text-[0.95rem]">حالة التحليل</div>
+                <div class="font-mono text-t2 text-[0.58rem] mt-0.5">// analysis.live_status</div>
+              </div>
+            </div>
+            <span id="status-badge"
+              class="font-mono text-[0.65rem] px-3 py-1 rounded bg-fg/10 text-fg border border-fg/20 animate-pulse">
+              جاري التحضير...
+            </span>
+          </div>
+
+          <div class="p-6 space-y-5">
+            <!-- progress -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-mono text-t1 text-[0.65rem] tracking-widest uppercase">التقدم العام</span>
+                <span id="progress-text" class="font-mono text-fg font-bold text-[0.85rem]">0%</span>
+              </div>
+              <div class="h-2.5 bg-bg3 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bar-fill h-full rounded-full" style="width:0%"></div>
+              </div>
+            </div>
+
+            <!-- live logs -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-t2 text-[0.6rem] tracking-widest uppercase">سجل العمليات</span>
+                <span class="font-mono text-t2 text-[0.58rem]">Live Logs</span>
+              </div>
+              <div id="live-logs"
+                class="bg-bg0 border border-fg/[0.07] rounded-lg p-4 font-mono text-[0.72rem] h-52 overflow-y-auto leading-relaxed">
+                <p class="text-t2 italic">> في انتظار بدء التحليل...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── MESSAGE ─── -->
+      <div id="message" class="hidden animate-fadein"></div>
+
+      <!-- ─── ERROR DETAILS ─── -->
+      <div id="errorDetails" class="hidden animate-fadein bg-bg1 border border-danger/20 rounded-xl overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-3 border-b border-danger/10">
+          <div class="flex items-center gap-2 font-mono text-danger text-[0.65rem] tracking-widest uppercase">
+            <i class="fa-solid fa-triangle-exclamation text-xs"></i> تفاصيل الخطأ — للمطور
+          </div>
+          <button onclick="document.getElementById('errorDetails').classList.add('hidden')"
+            class="font-mono text-t2 text-[0.6rem] hover:text-t0 transition-colors">إخفاء</button>
+        </div>
+        <div class="p-5">
+          <pre id="errorDetailsText" class="font-mono text-[0.7rem] text-t1 whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <!-- ─── ANALYSES TABLE ─── -->
+      <div class="animate-rise3">
+        <div class="bg-bg1 border border-white/[0.06] rounded-xl overflow-hidden">
+          <!-- header -->
+          <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.05]">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-amber/10 flex items-center justify-center text-amber text-sm">
+                <i class="fa-solid fa-list-ul"></i>
+              </div>
+              <div>
+                <div class="font-kufi font-bold text-[0.95rem]">التحليلات السابقة</div>
+                <div class="font-mono text-t2 text-[0.58rem] mt-0.5">// analyses.history</div>
+              </div>
+            </div>
+            <button onclick="fetchAnalyses()"
+              class="flex items-center gap-1.5 font-mono text-t1 text-[0.65rem] px-3 py-1.5 rounded border border-white/[0.07] hover:border-fg/20 hover:text-fg transition-all">
+              <i class="fa-solid fa-rotate text-xs"></i> تحديث
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="dtable w-full text-right">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>اسم الفحص</th>
+                  <th>الملف</th>
+                  <th>النوع</th>
+                  <th>مستوى الخطر</th>
+                  <th>الحالة</th>
+                  <th>المدة (ث)</th>
+                  <th>التاريخ</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="analysesBody">
+                <tr>
+                  <td colspan="7" class="text-center py-8 text-t2">
+                    <div class="flex flex-col items-center gap-2">
+                      <i class="fa-solid fa-spinner fa-spin text-fg text-lg"></i>
+                      <span class="font-mono text-[0.68rem]">جارٍ التحميل...</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Pagination -->
+          <div class="flex items-center justify-center gap-2 mt-4 pt-4 border-t border-white/[0.06]" id="pagination-controls">
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /max-w -->
+  </div><!-- /content -->
+</main>
+</div>
+
+<script>
+/* ═══════════════════════════════
+   TAB SWITCH
+═══════════════════════════════ */
+function switchTab(tab) {
+  const isJson = tab === 'json';
+  document.getElementById('section-json').classList.toggle('hidden', !isJson);
+  document.getElementById('section-raw').classList.toggle('hidden', isJson);
+
+  const jBtn = document.getElementById('tab-json');
+  const rBtn = document.getElementById('tab-raw');
+
+  if(isJson){
+    jBtn.className = 'tab-active flex items-center gap-2 px-5 py-2.5 rounded-md font-mono text-[0.78rem] font-semibold border transition-all';
+    rBtn.className = 'flex items-center gap-2 px-5 py-2.5 rounded-md font-mono text-[0.78rem] font-semibold border border-white/[0.07] text-t1 bg-bg2 transition-all hover:border-ice/20 hover:text-ice';
+  } else {
+    rBtn.className = 'tab-raw-active flex items-center gap-2 px-5 py-2.5 rounded-md font-mono text-[0.78rem] font-semibold border transition-all';
+    jBtn.className = 'flex items-center gap-2 px-5 py-2.5 rounded-md font-mono text-[0.78rem] font-semibold border border-white/[0.07] text-t1 bg-bg2 transition-all hover:border-fg/20 hover:text-fg';
+  }
+}
+
+/* ─ Dropzone label update ─ */
+function updateDropLabel(zoneId, inputId) {
+  const f = document.getElementById(inputId).files[0];
+  if(!f) return;
+  const label = document.getElementById(zoneId === 'json-drop' ? 'json-drop-label' : 'raw-drop-label');
+  const color = zoneId === 'json-drop' ? 'text-fg' : 'text-ice';
+  label.innerHTML = `<span class="${color} font-mono text-xs">${f.name}</span>`;
+  document.getElementById(zoneId).classList.add('drag-over');
+}
+
+/* drag & drop */
+['json-drop','raw-drop'].forEach(id => {
+  const zone = document.getElementById(id);
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave',() => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('drag-over');
+    const inp = document.getElementById(id === 'json-drop' ? 'json_file' : 'raw_file');
+    inp.files = e.dataTransfer.files;
+    updateDropLabel(id, inp.id);
+  });
+});
+
+/* ═══════════════════════════════
+   MESSAGES
+═══════════════════════════════ */
+function showMessage(text, isError=false) {
+  const el = document.getElementById('message');
+  el.innerHTML = `
+    <div class="flex items-start gap-3 p-4 rounded-lg border ${isError
+      ? 'bg-danger/5 border-danger/20 text-danger'
+      : 'bg-fg/5 border-fg/20 text-fg'}">
+      <i class="fa-solid ${isError ? 'fa-triangle-exclamation' : 'fa-circle-check'} mt-0.5 flex-shrink-0"></i>
+      <span class="text-sm leading-relaxed">${text}</span>
+    </div>`;
+  el.classList.remove('hidden');
+}
+
+function showErrorDetails(data, rawText) {
+  const lines = [];
+  if(data){
+    lines.push('=== الخطأ ===');
+    lines.push('error:    '+(data.error   || 'غير محدد'));
+    lines.push('details:  '+(data.details  || 'لا يوجد'));
+    if(data.solution) lines.push('solution: '+data.solution);
+    if(data.traceback){ lines.push('\n=== Traceback ==='); lines.push(data.traceback); }
+  }
+  if(rawText?.length){ lines.push('\n=== الرد الخام ==='); lines.push(rawText.substring(0,1000)); }
+  document.getElementById('errorDetailsText').textContent = lines.join('\n');
+  document.getElementById('errorDetails').classList.remove('hidden');
+}
+
+/* ═══════════════════════════════
+   SAFE FETCH
+═══════════════════════════════ */
+async function safeFetch(url, options) {
+  let res, rawText;
+  try {
+    res     = await fetch(url, options);
+    rawText = await res.text();
+  } catch(e) {
+    return { ok:false, status:0, data:{error:'خطأ في الشبكة',details:e.message}, rawText:'' };
+  }
+  try {
+    return { ok:res.ok, status:res.status, data:JSON.parse(rawText), rawText };
+  } catch(_) {
+    return { ok:false, status:res.status, data:{error:`خطأ HTTP ${res.status}`, details:'رد غير JSON من السيرفر'}, rawText };
+  }
+}
+
+/* ═══════════════════════════════
+   LIVE LOGS
+═══════════════════════════════ */
+function addLog(msg, colorClass='text-fg') {
+  const logs = document.getElementById('live-logs');
+  const time = new Date().toLocaleTimeString('en-GB');
+  const p = document.createElement('p');
+  p.className = `${colorClass} mb-1 pb-1 border-b border-white/[0.04] last:border-0`;
+  p.innerHTML = `<span class="text-t2">[${time}]</span> ${msg}`;
+  logs.appendChild(p);
+  logs.scrollTop = logs.scrollHeight;
+}
+
+function translateStage(s) {
+  return ({
+    validating:'فحص الملف', normalizing:'توحيد البيانات',
+    extracting_processes:'استخراج العمليات', extracting_network:'استخراج الشبكة',
+    detecting:'كشف التهديدات', completed:'مكتمل ✓',
+    initializing:'تهيئة المحوّل', vol_check:'فحص Volatility',
+    vol_plugin:'تشغيل Volatility', transform_complete:'اكتمل الاستخراج',
+    saving_db:'حفظ النتائج', failed:'فشل ✗'
+  })[s] || s;
+}
+
+function initProgress(msg) {
+  document.getElementById('message').classList.add('hidden');
+  document.getElementById('errorDetails').classList.add('hidden');
+  document.getElementById('analysis-progress-card').classList.remove('hidden');
+  document.getElementById('progress-bar').style.width='0%';
+  document.getElementById('progress-text').textContent='0%';
+  const badge=document.getElementById('status-badge');
+  badge.className='font-mono text-[0.65rem] px-3 py-1 rounded bg-fg/10 text-fg border border-fg/20 animate-pulse';
+  badge.textContent='جاري الاتصال...';
+  document.getElementById('live-logs').innerHTML='<p class="text-t2 italic">> جاري بدء الجلسة...</p>';
+  addLog(msg||'جاري التهيئة...');
+}
+
+function setupWS(clientId) {
+  const proto = location.protocol==='https:'?'wss:':'ws:';
+  const ws = new WebSocket(`${proto}//${location.host}/analyzer/ws/${clientId}`);
+  ws.onopen = ()=> addLog('تم الاتصال بنظام التتبع المباشر 📡');
+  ws.onmessage = e => {
+    const d = JSON.parse(e.data);
+    if(d.percentage){ document.getElementById('progress-bar').style.width=d.percentage+'%'; document.getElementById('progress-text').textContent=d.percentage+'%'; }
+    if(d.stage){
+      const badge=document.getElementById('status-badge');
+      badge.textContent=translateStage(d.stage);
+      badge.className = d.stage==='completed'
+        ? 'font-mono text-[0.65rem] px-3 py-1 rounded bg-fg/10 text-fg border border-fg/20'
+        : d.stage==='failed'
+          ? 'font-mono text-[0.65rem] px-3 py-1 rounded bg-danger/10 text-danger border border-danger/20'
+          : 'font-mono text-[0.65rem] px-3 py-1 rounded bg-fg/10 text-fg border border-fg/20 animate-pulse';
+    }
+    if(d.message) addLog(d.message);
+  };
+  return ws;
+}
+
+/* ═══════════════════════════════
+   SUBMIT JSON
+═══════════════════════════════ */
+async function submitJson() {
+  const name = document.getElementById('json_analysis_name').value.trim();
+  const fi   = document.getElementById('json_file');
+  if(!name)           { showMessage('يرجى إدخال اسم الفحص', true); return; }
+  if(!fi.files.length){ showMessage('يرجى اختيار ملف JSON', true); return; }
+
+  initProgress(`> جاري رفع: ${fi.files[0].name}`);
+  const clientId = Date.now().toString();
+  setupWS(clientId);
+
+  const fd = new FormData();
+  fd.append('analysis_name', name); fd.append('file', fi.files[0]); fd.append('client_id', clientId);
+  const { data, rawText } = await safeFetch('/analyzer/upload', { method:'POST', body:fd });
+
+  if(data.detail) {
+    document.getElementById('analysis-progress-card').classList.add('hidden');
+    const isMP = data.detail==='There was an error parsing the body';
+    showMessage(isMP ? '❌ فشل رفع الملف: python-multipart غير مثبت' : `❌ خطأ: ${data.detail}`, true);
+    showErrorDetails({ error:data.detail, details:isMP?'الحل: pip install python-multipart':'' }, rawText);
+  } else if(data.id) {
+    addLog(`✅ تم الحفظ! ID: ${data.id}`, 'text-fg font-bold');
+    document.getElementById('progress-bar').style.width='100%';
+    fetchAnalyses();
+    document.getElementById('json_analysis_name').value=''; fi.value='';
+    setTimeout(()=>{ location.href=`/result/${data.id}`; }, 1500);
+  } else {
+    document.getElementById('analysis-progress-card').classList.add('hidden');
+    showMessage(`❌ ${data.error||'خطأ'}: ${data.details||''}`, true);
+    showErrorDetails(data, rawText);
+  }
+}
+
+/* ═══════════════════════════════
+   SUBMIT RAW
+═══════════════════════════════ */
+async function submitRaw() {
+  const name = document.getElementById('raw_analysis_name').value.trim();
+  const fi   = document.getElementById('raw_file');
+  if(!name)           { showMessage('يرجى إدخال اسم الفحص', true); return; }
+  if(!fi.files.length){ showMessage('يرجى اختيار ملف الذاكرة', true); return; }
+
+  initProgress(`> جاري رفع الملف الخام: ${fi.files[0].name}... (قد يستغرق وقتاً)`);
+  const clientId = Date.now().toString();
+  setupWS(clientId);
+
+  const fd = new FormData();
+  fd.append('analysis_name', name); fd.append('file', fi.files[0]); fd.append('client_id', clientId);
+  const { data, rawText } = await safeFetch('/raw/upload', { method:'POST', body:fd });
+
+  if(data.id) {
+    addLog(`✅ تم التحليل الكامل! ID: ${data.id}`, 'text-fg font-bold');
+    document.getElementById('progress-bar').style.width='100%';
+    fetchAnalyses();
+    document.getElementById('raw_analysis_name').value=''; fi.value='';
+    setTimeout(()=>{ location.href=`/result/${data.id}`; }, 1500);
+  } else {
+    document.getElementById('analysis-progress-card').classList.add('hidden');
+    const sol = data.solution ? `\n💡 ${data.solution}` : '';
+    showMessage(`❌ ${data.error||'خطأ'}\n${data.details||''}${sol}`, true);
+    showErrorDetails(data, rawText);
+  }
+}
+
+/* ═══════════════════════════════
+   FETCH ANALYSES TABLE
+═══════════════════════════════ */
+const RISK_CLS = {
+  low:'risk-low', medium:'risk-medium', high:'risk-high', critical:'risk-critical'
+};
+const TYPE_LBL = { memory:'JSON', raw_memory:'RAW' };
+const TYPE_ICON = { memory:'fa-file-code text-fg', raw_memory:'fa-brain text-ice' };
+
+// Pagination state
+let currentPage = 1;
+const itemsPerPage = 10;
+let totalItems = 0;
+
+async function fetchAnalyses() {
+  const tbody = document.getElementById('analysesBody');
+  const skip = (currentPage - 1) * itemsPerPage;
+  
+  tbody.innerHTML=`<tr><td colspan="9" class="text-center py-8 text-t2"><div class="flex flex-col items-center gap-2"><i class="fa-solid fa-spinner fa-spin text-fg text-lg"></i><span class="font-mono text-[0.68rem]">جارٍ التحميل...</span></div></td></tr>`;
+
+  try {
+    const response = await fetch(`/analyzer/history?skip=${skip}&limit=${itemsPerPage}`);
+    const result = await response.json();
+    
+    totalItems = result.total || 0;
+    const data = result.data || [];
+    
+    tbody.innerHTML='';
+
+    if(!Array.isArray(data)||!data.length){
+      tbody.innerHTML=`<tr><td colspan="9" class="text-center py-10 text-t2"><div class="flex flex-col items-center gap-2"><i class="fa-solid fa-inbox text-2xl opacity-30"></i><span class="font-mono text-[0.7rem]">لا توجد تحليلات بعد</span></div></td></tr>`;
+      updatePagination();
+      return;
+    }
+
+    data.forEach(a => {
+      const tr = document.createElement('tr');
+      const rc = RISK_CLS[a.risk_level]||'';
+      const ti = TYPE_ICON[a.analysis_type]||'fa-file text-t2';
+      
+      const status = a.status || 'unknown';
+      const statusClass = status === 'completed' ? 'text-fg' : status === 'pending' ? 'text-amber' : status === 'failed' ? 'text-danger' : 'text-t2';
+      const statusLabel = status === 'completed' ? 'مكتمل' : status === 'pending' ? 'قيد الانتظار' : status === 'failed' ? 'فشل' : status;
+      
+      const dateStr = a.created_at ? new Date(a.created_at).toLocaleString('ar-SA') : '-';
+      
+      tr.innerHTML=`
+        <td class="text-center font-mono text-[0.7rem] text-t2">#${a.id}</td>
+        <td class="font-medium text-t0">${a.analysis_name}</td>
+        <td class="font-mono text-[0.7rem] text-t1 max-w-[140px] truncate" title="${a.original_filename||''}">${a.original_filename||'—'}</td>
+        <td class="text-center"><span class="inline-flex items-center gap-1.5 font-mono text-[0.65rem]"><i class="fa-solid ${ti} text-xs"></i>${TYPE_LBL[a.analysis_type]||a.analysis_type}</span></td>
+        <td class="text-center"><span class="font-mono text-[0.65rem] px-2.5 py-1 rounded ${rc}">${a.risk_level||'—'}</span></td>
+        <td class="text-center"><span class="font-mono text-[0.6rem] px-2 py-1 rounded ${statusClass} bg-${statusClass}/10 border border-${statusClass}/20">${statusLabel}</span></td>
+        <td class="text-center font-mono text-[0.72rem] text-t1">${a.duration_seconds?Number(a.duration_seconds).toFixed(2):'—'}</td>
+        <td class="text-center font-mono text-[0.65rem] text-t1">${dateStr}</td>
+        <td class="text-center">
+          <div class="flex items-center justify-center gap-1">
+            <a href="/result/${a.id}" target="_blank" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-fg/10 text-fg hover:bg-fg/20 transition-all" title="عرض">
+              <i class="fa-solid fa-eye text-xs"></i>
+            </a>
+            <button data-id="${a.id}" class="delete-btn inline-flex items-center justify-center w-8 h-8 rounded-lg bg-danger/10 text-danger hover:bg-danger/20 transition-all" title="حذف">
+              <i class="fa-solid fa-trash text-xs"></i>
+            </button>
+          </div>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+    
+    // إضافة event listener لجميع أزرار الحذف
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const id = parseInt(this.getAttribute('data-id'));
+        deleteAnalysis(id);
+      });
+    });
+    
+    updatePagination();
+  } catch (error) {
+    console.error('Error:', error);
+    tbody.innerHTML=`<tr><td colspan="9" class="text-center py-10 text-danger">خطأ في تحميل البيانات</td></tr>`;
+  }
+}
+
+function updatePagination() {
+  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  const paginationEl = document.getElementById('pagination-controls');
+  
+  if (!paginationEl) return;
+  
+  let html = '';
+  
+  if (currentPage > 1) {
+    html += `<button onclick="changePage(${currentPage - 1})" class="px-3 py-1.5 rounded bg-bg3 text-t1 hover:bg-bg4 transition-all"><i class="fa-solid fa-chevron-right"></i></button>`;
+  }
+  
+  for (let i = 1; i <= totalPages && i <= 5; i++) {
+    const active = i === currentPage ? 'bg-fg/20 text-fg border-fg/30' : 'bg-bg3 text-t1 hover:bg-bg4';
+    html += `<button onclick="changePage(${i})" class="px-3 py-1.5 rounded border border-white/5 ${active} transition-all font-mono text-[0.7rem]">${i}</button>`;
+  }
+  
+  if (totalPages > 5) {
+    html += `<span class="px-2 text-t2">...</span>`;
+    html += `<button onclick="changePage(${totalPages})" class="px-3 py-1.5 rounded border border-white/5 bg-bg3 text-t1 hover:bg-bg4 transition-all font-mono text-[0.7rem]">${totalPages}</button>`;
+  }
+  
+  if (currentPage < totalPages) {
+    html += `<button onclick="changePage(${currentPage + 1})" class="px-3 py-1.5 rounded bg-bg3 text-t1 hover:bg-bg4 transition-all"><i class="fa-solid fa-chevron-left"></i></button>`;
+  }
+  
+  html += `<span class="mr-3 font-mono text-[0.65rem] text-t2">${totalItems} إجمالي</span>`;
+  
+  paginationEl.innerHTML = html;
+}
+
+function changePage(page) {
+  currentPage = page;
+  fetchAnalyses();
+}
+
+function deleteAnalysis(id) {
+  if (!confirm('هل أنت متأكد من حذف هذا التحليل؟\nسيتم حذف الملف أيضاً.')) return;
+  
+  fetch(`/analyzer/${id}`, { method: 'DELETE' })
+    .then(function(response) { 
+      return response.json().then(function(data) {
+        if (response.ok) {
+          alert('تم حذف التحليل بنجاح');
+          fetchAnalyses();
+        } else {
+          alert('حدث خطأ: ' + (data.error || data.detail || 'unknown'));
+        }
+      });
+    })
+    .catch(function(err) { alert('Network error: ' + err.message); });
+}
+
+fetchAnalyses();
+</script>
+
+<script src="/static/theme.js"></script>
+</body>
+</html>

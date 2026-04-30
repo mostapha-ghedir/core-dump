@@ -1,0 +1,32 @@
+{
+  "processes": [
+    {
+      "pid": 4243,
+      "ppid": 600,
+      "name": "svchost.exe",
+      "path": "C:\\\\Windows\\\\Temp\\\\svchost.exe",
+      "actions": [
+        { "type": "file_write", "target": "C:\\\\Users\\\\Admin\\\\Documents\\\\salary.xlsx.lockbit" },
+        { "type": "net_conn", "target": "185.10.10.10:4444" }
+      ],
+      "memory_scan_result": ["Found RWX memory page", "Detected LockBit string in heap"]
+    },
+    {
+      "pid": 6666,
+      "ppid": 4243,
+      "name": "cmd.exe",
+      "path": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+      "cmdline": "cmd.exe /c vssadmin delete shadows /all /quiet",
+      "actions": [
+        { "type": "process_create", "target": "vssadmin.exe", "detail": "vssadmin delete shadows /all /quiet" }
+      ]
+    }
+  ],
+  "network_connections": [
+    {
+      "pid": 4243,
+      "remote_ip": "185.10.10.10",
+      "remote_port": 4444
+    }
+  ]
+}

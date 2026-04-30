@@ -1,0 +1,201 @@
+/* ═══════════════════════════════════════════════════
+   dodo Security — theme-pro.css
+   الثيم الاحترافي (Professional / Corporate)
+   ألوان: أزرق ورمادي على خلفيات فاتحة نظيفة
+═══════════════════════════════════════════════════ */
+
+:root {
+  /* ── Accent ── */
+  --accent:          #0066ff;
+  --accent-dim:      #0052cc;
+  --accent-ice:      #06b6d4;
+  --accent-amber:    #d97706;
+  --accent-danger:   #dc2626;
+
+  /* ── Backgrounds ── */
+  --bg0: #f8fafc;
+  --bg1: #ffffff;
+  --bg2: #f1f5f9;
+  --bg3: #e2e8f0;
+  --bg4: #cbd5e1;
+
+  /* ── Text ── */
+  --t0: #0f172a;
+  --t1: #334155;
+  --t2: #64748b;
+
+  /* ── Pixel logo ── */
+  --px-off: #e2e8f0;
+
+  /* ── Nav ── */
+  --nav-active-bg:     rgba(0,102,255,0.08);
+  --nav-active-border: rgba(0,102,255,0.2);
+
+  /* ── Gradient text ── */
+  --grad-text: linear-gradient(130deg, #0066ff 0%, #3b82f6 50%, #06b6d4 100%);
+
+  /* ── Grid ── */
+  --grid-line: rgba(0,102,255,0.03);
+
+  /* ── Dot grid ── */
+  --dot-color: rgba(0,102,255,0.08);
+
+  /* ── Hero floor lines ── */
+  --floor-line-v: rgba(0,102,255,0.04);
+  --floor-line-h: rgba(0,102,255,0.025);
+
+  /* ── Scanline ── */
+  --scanline-color: rgba(0,102,255,0.12);
+
+  /* ── Pulse rings ── */
+  --ring-color1: rgba(0,102,255,0.18);
+  --ring-color2: rgba(0,102,255,0.10);
+
+  /* ── 3D cards ── */
+  --tcard-hover-border: rgba(0,102,255,0.3);
+  --tcard-hover-glow:   rgba(0,102,255,0.07);
+  --tcard-top-line:     rgba(0,102,255,0.3);
+  --tcard-corner:       rgba(0,102,255,0.2);
+  --tcard-corner-hover: rgba(0,102,255,0.5);
+  --card-glow-color:    rgba(0,102,255,0.05);
+
+  /* ── Tabs ── */
+  --tab-bg:          rgba(0,102,255,0.12);
+  --tab-border:      rgba(0,102,255,0.35);
+  --tab-ice-bg:      rgba(6,182,212,0.12);
+  --tab-ice-border:  rgba(6,182,212,0.35);
+
+  /* ── Form inputs ── */
+  --input-bg:           #ffffff;
+  --input-border:       rgba(0,102,255,0.15);
+  --input-focus-border: rgba(0,102,255,0.45);
+  --input-focus-glow:   rgba(0,102,255,0.08);
+
+  /* ── Dropzone ── */
+  --dropzone-border:   rgba(0,102,255,0.25);
+  --dropzone-hover:    rgba(0,102,255,0.5);
+  --dropzone-hover-bg: rgba(0,102,255,0.04);
+
+  /* ── Progress bar ── */
+  --bar-fill: linear-gradient(90deg,#0052cc,#0066ff,#06b6d4);
+  --bar-glow: rgba(0,102,255,0.4);
+
+  /* ── Risk badges ── */
+  --risk-low-bg:     rgba(0,102,255,0.1);
+  --risk-low-border: rgba(0,102,255,0.25);
+
+  /* ── Threat rows ── */
+  --threat-low-bg: rgba(0,102,255,0.04);
+
+  /* ── Recommendations ── */
+  --rec-border: rgba(0,102,255,0.35);
+  --rec-bg:     rgba(0,102,255,0.04);
+
+  /* ── Table ── */
+  --table-head-bg:    #f1f5f9;
+  --table-border:     rgba(0,102,255,0.08);
+  --table-row-border: rgba(0,0,0,0.05);
+  --table-hover:      rgba(0,102,255,0.03);
+
+  /* ── Loading ring ── */
+  --loading-track: rgba(0,102,255,0.12);
+
+  /* ── Mode cards ── */
+  --card-light-bg:     rgba(0,102,255,0.04);
+  --card-light-border: rgba(0,102,255,0.12);
+  --card-light-line:   rgba(0,102,255,0.3);
+  --card-light-hover:  rgba(0,102,255,0.28);
+  --card-light-glow:   rgba(0,102,255,0.06);
+
+  /* ── Buttons ── */
+  --btn-light-bg:     rgba(0,102,255,0.08);
+  --btn-light-border: rgba(0,102,255,0.28);
+  --btn-light-hover:  rgba(0,102,255,0.16);
+  --btn-light-glow:   rgba(0,102,255,0.2);
+
+  /* ── Scrollbar ── */
+  --scrollbar-thumb:       rgba(0,102,255,0.15);
+  --scrollbar-thumb-hover: rgba(0,102,255,0.30);
+
+  /* ── Toggle button ── */
+  --toggle-bg:           rgba(255,255,255,0.9);
+  --toggle-border:       rgba(0,102,255,0.2);
+  --toggle-color:        #334155;
+  --toggle-shadow:       rgba(0,102,255,0.1);
+  --toggle-hover-bg:     rgba(0,102,255,0.06);
+  --toggle-hover-border: rgba(0,102,255,0.4);
+  --toggle-hover-shadow: rgba(0,102,255,0.15);
+}
+
+/* ── Apply backgrounds & text to Tailwind utility classes ── */
+body { background-color: var(--bg0); color: var(--t0); }
+
+.bg-bg0 { background-color: var(--bg0) !important; }
+.bg-bg1 { background-color: var(--bg1) !important; }
+.bg-bg2 { background-color: var(--bg2) !important; }
+.bg-bg3 { background-color: var(--bg3) !important; }
+.bg-bg4 { background-color: var(--bg4) !important; }
+.text-t0 { color: var(--t0) !important; }
+.text-t1 { color: var(--t1) !important; }
+.text-t2 { color: var(--t2) !important; }
+.text-fg  { color: var(--accent) !important; }
+.text-ice { color: var(--accent-ice) !important; }
+
+/* ── Override border colors that are hardcoded in Tailwind classes ── */
+.border-white\/\[0\.06\] { border-color: rgba(0,0,0,0.08) !important; }
+.border-white\/\[0\.05\] { border-color: rgba(0,0,0,0.06) !important; }
+.border-white\/\[0\.07\] { border-color: rgba(0,0,0,0.07) !important; }
+.border-white\/\[0\.04\] { border-color: rgba(0,0,0,0.05) !important; }
+.border-white\/\[0\.03\] { border-color: rgba(0,0,0,0.04) !important; }
+
+/* ── Override hover bg classes with green encoded in them ── */
+.hover\:bg-fg-trace:hover { background-color: rgba(0,102,255,0.04) !important; }
+.hover\:border-white\/\[0\.07\]:hover { border-color: rgba(0,0,0,0.07) !important; }
+.hover\:bg-fg\/20:hover { background-color: rgba(0,102,255,0.2) !important; }
+.hover\:bg-white\/\[0\.03\]:hover { background-color: rgba(0,102,255,0.03) !important; }
+
+/* ── bg with alpha ── */
+.bg-bg0\/90 { background-color: rgba(248,250,252,0.9) !important; }
+.bg-bg0\/70 { background-color: rgba(248,250,252,0.7) !important; }
+
+/* ── bg/fg opacity classes ── */
+.bg-fg\/10   { background-color: rgba(0,102,255,0.1)  !important; }
+.bg-fg\/\[0\.05\] { background-color: rgba(0,102,255,0.05) !important; }
+.bg-fg\/\[0\.07\] { background-color: rgba(0,102,255,0.07) !important; }
+
+/* ── Border fg classes ── */
+.border-fg\/\[0\.1\]  { border-color: rgba(0,102,255,0.15) !important; }
+.border-fg\/\[0\.12\] { border-color: rgba(0,102,255,0.18) !important; }
+.border-fg\/\[0\.14\] { border-color: rgba(0,102,255,0.2)  !important; }
+.border-fg\/\[0\.15\] { border-color: rgba(0,102,255,0.22) !important; }
+.border-fg\/\[0\.2\]  { border-color: rgba(0,102,255,0.28) !important; }
+.border-fg\/\[0\.06\] { border-color: rgba(0,102,255,0.1)  !important; }
+
+/* ── Text fg/accent ── */
+.text-fg { color: var(--accent) !important; }
+
+/* ── Shadow glow (green encoded in class name) ── */
+.shadow-\[0_0_6px_\#00ff88\] { box-shadow: 0 0 6px var(--accent) !important; }
+.shadow-\[0_0_5px_\#00ff88\] { box-shadow: 0 0 5px var(--accent) !important; }
+
+/* ── Gradient from dark backgrounds ── */
+.from-\[\#0d1419\] { --tw-gradient-from: #f1f5f9 !important; }
+.to-bg1 { --tw-gradient-to: var(--bg1) !important; }
+.bg-gradient-to-b { background:linear-gradient(to bottom, var(--tw-gradient-from, var(--bg2)), var(--tw-gradient-to, var(--bg1))) !important; }
+
+/* ── Pro-specific style tweaks ── */
+.sidebar-vscan::after {
+  background: linear-gradient(180deg,transparent 0%,#0066ff 35%,#0066ff 65%,transparent 100%);
+}
+
+/* Professional card look — cleaner shadows */
+.tcard:hover {
+  box-shadow: 0 16px 48px rgba(0,0,0,0.12), 0 0 32px rgba(0,102,255,0.08) !important;
+}
+
+/* Softer noise for light background */
+body::before { opacity: 0 !important; }
+
+/* Table in light mode */
+.dtable th { background: var(--bg2) !important; border-bottom-color: rgba(0,102,255,0.1) !important; }
+.dtable tr:last-child td { border-bottom: none; }

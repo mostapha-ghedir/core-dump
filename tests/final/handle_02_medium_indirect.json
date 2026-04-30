@@ -1,0 +1,226 @@
+{
+  "source_file": "handle_medium_indirect.mem",
+  "metadata": {
+    "image_date": "2024-07-17 13:00:00",
+    "suggested_profile": "Win10x64_19041"
+  },
+  "processes": [
+    { "pid": 4,    "ppid": 0,   "name": "System",      "create_time": "2024-07-17 08:00:01" },
+    { "pid": 368,  "ppid": 4,   "name": "smss.exe",    "path": "C:\\Windows\\System32\\smss.exe",    "create_time": "2024-07-17 08:00:03" },
+    { "pid": 512,  "ppid": 368, "name": "csrss.exe",   "path": "C:\\Windows\\System32\\csrss.exe",   "create_time": "2024-07-17 08:00:05" },
+    { "pid": 580,  "ppid": 368, "name": "wininit.exe", "path": "C:\\Windows\\System32\\wininit.exe", "create_time": "2024-07-17 08:00:05" },
+    { "pid": 660,  "ppid": 580, "name": "services.exe","path": "C:\\Windows\\System32\\services.exe","create_time": "2024-07-17 08:00:06" },
+    { "pid": 668,  "ppid": 580, "name": "lsass.exe",   "path": "C:\\Windows\\System32\\lsass.exe",   "create_time": "2024-07-17 08:00:06" },
+    { "pid": 776,  "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p",  "create_time": "2024-07-17 08:00:08" },
+    { "pid": 860,  "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p",     "create_time": "2024-07-17 08:00:09" },
+    { "pid": 1020, "ppid": 660, "name": "svchost.exe", "path": "C:\\Windows\\System32\\svchost.exe", "command_line": "C:\\Windows\\system32\\svchost.exe -k LocalService -p","create_time": "2024-07-17 08:00:10" },
+    { "pid": 1200, "ppid": 660, "name": "spoolsv.exe", "path": "C:\\Windows\\System32\\spoolsv.exe", "create_time": "2024-07-17 08:01:00" },
+    { "pid": 1640, "ppid": 776, "name": "explorer.exe","path": "C:\\Windows\\explorer.exe", "command_line": "C:\\Windows\\Explorer.EXE", "create_time": "2024-07-17 08:03:00" },
+    { "pid": 2100, "ppid": 1640,"name": "chrome.exe",  "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "create_time": "2024-07-17 08:20:00" },
+    { "pid": 2400, "ppid": 1640,"name": "OUTLOOK.EXE", "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE", "create_time": "2024-07-17 08:30:00" },
+    { "pid": 2600, "ppid": 1640,"name": "Teams.exe",   "path": "C:\\Users\\Jane\\AppData\\Local\\Microsoft\\Teams\\current\\Teams.exe", "create_time": "2024-07-17 08:35:00" },
+    {
+      "pid": 3100, "ppid": 860, "name": "svchost.exe",
+      "path": "C:\\Windows\\System32\\svchost.exe",
+      "command_line": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p",
+      "create_time": "2024-07-17 12:55:00"
+    },
+    {
+      "pid": 3200, "ppid": 3100, "name": "taskhostw.exe",
+      "path": "C:\\Windows\\System32\\taskhostw.exe",
+      "command_line": "taskhostw.exe $(Arg0)",
+      "create_time": "2024-07-17 12:55:10"
+    }
+  ],
+  "psscan_results": [
+    { "pid": 4,    "name": "System",        "offset": "0x80000000" },
+    { "pid": 668,  "name": "lsass.exe",     "offset": "0x81000000" },
+    { "pid": 1640, "name": "explorer.exe",  "offset": "0x82000000" },
+    { "pid": 3100, "name": "svchost.exe",   "offset": "0x83000000" },
+    { "pid": 3200, "name": "taskhostw.exe", "offset": "0x84000000" }
+  ],
+  "network_connections": [
+    {
+      "pid": 2100, "process_name": "chrome.exe",
+      "local_address": "192.168.1.140", "local_port": 52000,
+      "remote_address": "142.250.80.46", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 860, "process_name": "svchost.exe",
+      "local_address": "192.168.1.140", "local_port": 49300,
+      "remote_address": "20.190.128.100", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 2600, "process_name": "Teams.exe",
+      "local_address": "192.168.1.140", "local_port": 50100,
+      "remote_address": "52.113.194.132", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    },
+    {
+      "pid": 3200, "process_name": "taskhostw.exe",
+      "local_address": "192.168.1.140", "local_port": 56200,
+      "remote_address": "185.220.101.47", "remote_port": 443,
+      "protocol": "TCP", "state": "ESTABLISHED"
+    }
+  ],
+  "dns_cache": [
+    { "name": "win-telemetry-cdn.net", "record_type": 1, "data": "185.220.101.47", "ttl": 120  },
+    { "name": "www.google.com",        "record_type": 1, "data": "142.250.80.46",  "ttl": 3600 },
+    { "name": "teams.microsoft.com",   "record_type": 1, "data": "52.113.194.132", "ttl": 3600 },
+    { "name": "update.microsoft.com",  "record_type": 1, "data": "20.190.128.100", "ttl": 3600 }
+  ],
+  "handles": [
+    {
+      "pid": 3200, "type": "Process",
+      "name": "lsass.exe", "access_mask": "0x0410"
+    },
+    {
+      "pid": 3200, "type": "Process",
+      "name": "svchost.exe", "access_mask": "0x0410"
+    },
+    {
+      "pid": 3200, "type": "Thread",
+      "name": "lsass.exe:TID_668", "access_mask": "0x1F03FF"
+    },
+    {
+      "pid": 3200, "type": "File",
+      "name": "C:\\Windows\\System32\\config\\SECURITY"
+    },
+    {
+      "pid": 3200, "type": "Key",
+      "name": "HKLM\\SECURITY\\Policy\\Secrets"
+    },
+    {
+      "pid": 3200, "type": "Mutant",
+      "name": "\\BaseNamedObjects\\Local\\taskhost_sync_E5F6A7"
+    },
+    {
+      "pid": 2400, "type": "File",
+      "name": "C:\\Users\\Jane\\AppData\\Local\\Microsoft\\Outlook\\outlook.pst"
+    },
+    {
+      "pid": 1640, "type": "Key",
+      "name": "HKCU\\Software\\Microsoft\\Windows\\Shell\\Bags"
+    }
+  ],
+  "vad_regions": [
+    {
+      "pid": 3200, "process_name": "taskhostw.exe",
+      "start": "0x00400000", "end": "0x004FFFFF",
+      "tag": "VadS", "protection": "PAGE_EXECUTE_READWRITE",
+      "private_memory": true, "mapped_file": "", "entropy": 7.50
+    },
+    {
+      "pid": 3100, "process_name": "svchost.exe",
+      "start": "0x00500000", "end": "0x005FFFFF",
+      "tag": "VadS", "protection": "PAGE_EXECUTE_READWRITE",
+      "private_memory": true, "mapped_file": "", "entropy": 7.30
+    },
+    {
+      "pid": 1640, "process_name": "explorer.exe",
+      "start": "0x00700000", "end": "0x008FFFFF",
+      "tag": "Vad", "protection": "PAGE_EXECUTE_READ",
+      "private_memory": false, "mapped_file": "C:\\Windows\\explorer.exe", "entropy": 5.10
+    }
+  ],
+  "suspicious_strings": [
+    { "pid": 3200, "process_name": "taskhostw.exe", "value": "NtQuerySystemInformation SystemHandleInformation enum" },
+    { "pid": 3200, "process_name": "taskhostw.exe", "value": "DuplicateHandle from lsass.exe PID 668" },
+    { "pid": 3200, "process_name": "taskhostw.exe", "value": "HKLM\\SECURITY\\Policy\\Secrets accessed" },
+    { "pid": 3200, "process_name": "taskhostw.exe", "value": "http://win-telemetry-cdn.net/collect" }
+  ],
+  "crypto_materials": [],
+  "modscan": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+  "modules": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+  "ssdt_entries": [
+    { "index": 1,  "service": "NtOpenProcess",       "address": "0xFFFFF80012345678", "module": "ntoskrnl.exe" },
+    { "index": 5,  "service": "NtCreateFile",         "address": "0xFFFFF80012399000", "module": "ntoskrnl.exe" },
+    { "index": 38, "service": "NtReadVirtualMemory",  "address": "0xFFFFF800123CC000", "module": "ntoskrnl.exe" }
+  ],
+  "services": [
+    { "name": "DcomLaunch", "display_name": "DCOM Server Process Launcher", "state": "Running", "binary_path": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p", "start_type": "Auto" },
+    { "name": "Spooler",    "display_name": "Print Spooler",                 "state": "Running", "binary_path": "C:\\Windows\\System32\\spoolsv.exe",                  "start_type": "Auto" },
+    { "name": "Schedule",   "display_name": "Task Scheduler",                "state": "Running", "binary_path": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p",    "start_type": "Auto" }
+  ],
+  "registry_keys": [
+    {
+      "path": "HKLM\\SECURITY\\Policy\\Secrets",
+      "value_name": "_SC_credentials",
+      "value_data": "[encrypted]"
+    },
+    {
+      "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RecentDocs",
+      "value_name": "outlook.pst", "value_data": "outlook.pst"
+    }
+  ],
+  "scheduled_tasks": [
+    { "task_name": "GoogleUpdateTaskMachineCore", "path": "\\", "state": "Ready", "command": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe /c" }
+  ],
+  "wmi_subscriptions": [],
+  "filescan": [
+    { "offset": "0x1000", "name": "\\Device\\HarddiskVolume3\\Windows\\System32\\taskhostw.exe",         "type": "File" },
+    { "offset": "0x2000", "name": "\\Device\\HarddiskVolume3\\Windows\\System32\\config\\SECURITY",      "type": "File" },
+    { "offset": "0x3000", "name": "\\Device\\HarddiskVolume3\\Windows\\System32\\lsass.exe",             "type": "File" }
+  ],
+  "yarascan": [
+    { "rule": "Handle_DuplicateHandle_LSASS",   "component": "Process:3200", "offset": "0x00400000", "data": "DuplicateHandle from lsass pattern"   },
+    { "rule": "Handle_Thread_FullAccess_LSASS", "component": "Process:3200", "offset": "0x00410000", "data": "Thread handle with THREAD_ALL_ACCESS" }
+  ],
+  "mbrscan": [{ "offset": "0x0", "signature": "Windows Boot Manager (valid)", "stage": "Stage 1" }],
+  "dlls": [
+    { "pid": 3200, "dll_name": "ntdll.dll",   "path": "C:\\Windows\\System32\\ntdll.dll"   },
+    { "pid": 3200, "dll_name": "advapi32.dll", "path": "C:\\Windows\\System32\\advapi32.dll"},
+    { "pid": 1640, "dll_name": "ntdll.dll",   "path": "C:\\Windows\\System32\\ntdll.dll"   },
+    { "pid": 1640, "dll_name": "shell32.dll",  "path": "C:\\Windows\\System32\\shell32.dll" }
+  ],
+  "mft": [
+    { "offset": "0x1000", "record": 15010, "path": "C:\\Windows\\System32\\taskhostw.exe", "created": "2022-01-10 08:00:00", "link": 1 }
+  ],
+  "idt":  [{ "index": 14, "address": "0xFFFFF80004000000", "module": "ntoskrnl.exe", "section": ".text" }],
+  "gdt":  [{ "selector": "0x10", "base": "0x00000000", "limit": "0xFFFFFFFF", "type": "Code" }],
+  "shimcache": [
+    { "path": "C:\\Windows\\System32\\taskhostw.exe", "modified": "2022-01-10 08:00:00", "size": 73728 }
+  ],
+  "userassist": [
+    { "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",     "count": 28, "last_run": "2024-07-17 08:20:00" },
+    { "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE","count": 22, "last_run": "2024-07-17 08:30:00" }
+  ],
+  "callbacks": [{ "type": "PsSetCreateProcessNotifyRoutine", "callback": "0xFFFFF80012C10000", "module": "ntoskrnl.exe" }],
+  "drivers": [
+    { "name": "ntoskrnl.exe", "base": "0xFFFFF80012340000", "size": 1024000, "path": "C:\\Windows\\System32\\ntoskrnl.exe" },
+    { "name": "hal.dll",      "base": "0xFFFFF80013000000", "size": 98304,   "path": "C:\\Windows\\System32\\hal.dll" }
+  ],
+  "timers":  [{ "offset": "0x100", "timer": "0xFFFFF80000000001", "module": "ntoskrnl.exe", "due_time": "5000", "period": 0 }],
+  "arp_cache": [
+    { "ip_address": "192.168.1.1",   "mac_address": "C8:7F:54:AA:BB:01", "type": "Dynamic", "interface": "Ethernet0" },
+    { "ip_address": "192.168.1.140", "mac_address": "00:0C:29:A7:B8:C9", "type": "Static",  "interface": "Ethernet0" }
+  ],
+  "environment_variables": [
+    { "key": "PATH",     "value": "C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem" },
+    { "key": "TEMP",     "value": "C:\\Users\\Jane\\AppData\\Local\\Temp" },
+    { "key": "USERNAME", "value": "Jane" }
+  ],
+  "entropy_regions": [
+    { "pid": 3200, "process_name": "taskhostw.exe", "base_address": "0x00400000", "entropy": 7.50, "protection": "PAGE_EXECUTE_READWRITE" },
+    { "pid": 3100, "process_name": "svchost.exe",   "base_address": "0x00500000", "entropy": 7.30, "protection": "PAGE_EXECUTE_READWRITE" },
+    { "pid": 1640, "process_name": "explorer.exe",  "base_address": "0x00700000", "entropy": 4.95, "protection": "PAGE_EXECUTE_READ"      }
+  ],
+  "threads": [
+    { "pid": 3200, "tid": 3201, "process_name": "taskhostw.exe", "start_address": "0x00401000", "priority": 8, "state": "Running" },
+    { "pid": 3100, "tid": 3101, "process_name": "svchost.exe",   "start_address": "0x00501000", "priority": 8, "state": "Waiting" },
+    { "pid": 1640, "tid": 1641, "process_name": "explorer.exe",  "start_address": "0x00701000", "priority": 6, "state": "Waiting" }
+  ],
+  "process_privileges": [
+    { "privilege": "SeDebugPrivilege",        "description": "Debug programs",          "state": "Enabled"  },
+    { "privilege": "SeShutdownPrivilege",     "description": "Shut down the system",    "state": "Disabled" },
+    { "privilege": "SeChangeNotifyPrivilege", "description": "Bypass traverse checking","state": "Enabled"  }
+  ]
+}
